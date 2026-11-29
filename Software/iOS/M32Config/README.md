@@ -24,13 +24,12 @@ The web tool is **not forked**. `sync-webtool.sh` copies it out of
 `Software/Utilities/` at build time, so the browser version and the app version
 can never drift apart.
 
-> **Status: 1.1 (build 2) is live in the App Store** (approved 2026-10). **1.2 (build 5) prepared**
-> 2026-11-09: carries the Config Tool as of master `c94c865` plus its stale-device fix and, since build 5, the snapshot bundle import `8675a30` (snapshot fix,
-> protocol 1.6 footer, link-lost notice, Bluetooth Use / USB Keying in General, Remote Keying pass phrase
-> card); `bridge.js` re-checked against it and fixed in three places; JavaScript dialogs
-> (`confirm()`/`alert()`) now work — they never did before. Bench-tested by Willi on an iPhone
-> 2026-11-09; not yet archived or uploaded — the upload steps are in
-> [`devdocs/ios-app/RELEASE_1.2.md`](../../../devdocs/ios-app/RELEASE_1.2.md).
+> **Status: 1.3 (build 1) is live in the App Store** (2026-11-29), under the new name **Morserino**:
+> the Trainer tab, one Bluetooth link shared by both tabs, and no network requests (fonts and
+> libraries bundled in `Resources/Web/vendor`). 1.2 (build 5, snapshot bundle import, working
+> JavaScript dialogs) went before it; its upload steps are in
+> [`devdocs/ios-app/RELEASE_1.2.md`](../../../devdocs/ios-app/RELEASE_1.2.md) and still describe the
+> release routine. Design: [`devdocs/ios-app/DESIGN.md`](../../../devdocs/ios-app/DESIGN.md).
 >
 > **1.0 history:** version 1.0, build 1, submitted 2026-09-12. On
 > 2026-09-13 App Review asked for more information under guideline 2.1, the

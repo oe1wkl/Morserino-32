@@ -4308,6 +4308,18 @@ and click **Connect**. The page starts the **CW Keyer** on the Morserino and
 plays through it; press **Enter** (or **Start**) to begin. A section
 *How the trainer works* at the top of the page sums up everything below.
 
+**On an iPhone.** The same trainer is also the **Trainer** tab of the
+**Morserino** app for iPhone, from the App Store. The app connects over
+Bluetooth instead of the USB cable: set **Bluetooth Use** to **BLE
+Serial** (see **Using the M32 Serial Protocol over Bluetooth (BLE
+Serial)**), tap **Connect** and allow the connection on the Morserino
+with **FN**. One connection serves both of the app's tabs, Config and
+Trainer. You answer on the phone's keyboard or on the paddle, and
+everything below works as on a computer, except for the keyboard
+shortcuts. Your practice history stays in the app on that phone; to move
+it to a computer or back, export it on one side and import it on the
+other.
+
 **What is played.** Under **Characters** you choose the set:
 
 -   **Koch lesson** — the characters of your current Koch lesson, exactly

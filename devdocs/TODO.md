@@ -373,9 +373,10 @@ without Node via `/System/Library/Frameworks/JavaScriptCore.framework/Versions/A
   `devdocs/ios-app/RELEASE_1.2.md`.
 - **Trainer tab — merged to master 2026-11-25 (1bfc314):** the M32 Trainer as a tab of this app (Willi's
   choice over a second app); the Bluetooth link follows the web tab on screen, never mid-operation. Phone
-  bench passed except VoiceOver (step 12, `devdocs/ios-app/BENCH_TRAINER.md`). **1.3 (build 1) submitted for review
-  2026-11-27** (Morserino name, Trainer tab, bundled libraries 6ba5582, new screenshots + recording). **Owed once
-  1.3 is live:** manuals EN+DE ("or the Morserino app on an iPhone" in the M32 Trainer section). **Name decided 2026-11-25: Morserino** (was M32 Config), done in the repo.
+  bench passed except VoiceOver (step 12, `devdocs/ios-app/BENCH_TRAINER.md`). **1.3 (build 1) live in the
+  App Store 2026-11-29** (submitted 2026-11-27: Morserino name, Trainer tab, bundled libraries 6ba5582, new
+  screenshots + recording). Manuals EN+DE now name the app in the M32 Trainer section ("On an iPhone").
+  **Name decided 2026-11-25: Morserino** (was M32 Config), done in the repo.
 - Re-encoded demo videos are in `~/Documents/My Videos`; the 207 MB master screen recording
   is still in Downloads (Willi's call whether to keep).
 

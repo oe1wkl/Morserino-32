@@ -4895,6 +4895,18 @@ und spielt über ihn; mit **Enter** (oder **Start**) geht es los. Ein
 Abschnitt *How the trainer works* oben auf der Seite fasst alles hier
 Beschriebene zusammen (die Seite ist englisch).
 
+**Auf dem iPhone.** Derselbe Trainer ist auch der Reiter **Trainer** der
+App **Morserino** für das iPhone, aus dem App Store. Die App verbindet
+sich über Bluetooth statt über das USB-Kabel: Stelle **Bluetooth Use**
+auf **BLE Serial** (siehe **Das M32-Serielle-Protokoll über Bluetooth
+nutzen (BLE Serial)**), tippe auf **Connect** und erlaube die Verbindung
+am Morserino mit **FN**. Eine Verbindung dient beiden Reitern der App,
+Config und Trainer. Du antwortest auf der Tastatur des Telefons oder mit
+dem Paddle, und alles Folgende funktioniert wie am Computer, nur die
+Tastenkürzel nicht. Dein Übungsverlauf bleibt in der App auf diesem
+Telefon; um ihn auf einen Computer oder zurück zu bringen, exportierst
+du ihn auf der einen Seite und importierst ihn auf der anderen.
+
 **Was gespielt wird.** Unter **Characters** wählst du den Zeichenvorrat:
 
 -   **Koch lesson** – die Zeichen deiner aktuellen Koch-Lektion, genau wie
