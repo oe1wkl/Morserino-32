@@ -133,20 +133,122 @@ static void sample(const char* typeName, int qsos, uint32_t seed) {
     }
 }
 
-// The state a US call sign may give, by its call area (MorseQsoGen.cpp's regionOf()), or "" for none.
-static std::string regionsFor(const std::string& call) {
-    size_t d = call.find_first_of("0123456789");
-    if (d == std::string::npos || d == 0 || d > 2) return "";
-    const char c0 = call[0], c1 = d == 2 ? call[1] : ' ';
-    static const char* const us[10] = { "coiaksmnmonendsd", "ctmemanhrivt", "njny", "mdpadc", "alflgakyncsctnva",
-                                        "arlamsnmoktx", "ca", "azidmtnvorutwawy", "miohwv", "ilinwi" };
-    static const char* const ve[10] = { "", "ns", "qc", "on", "mb", "sk", "ab", "bc", "nt", "nb" };
-    if (c0 == 'v' && (c1 == 'e' || c1 == 'a')) return ve[call[d] - '0'];
-    if (!(c0 == 'k' || c0 == 'n' || c0 == 'w' || (c0 == 'a' && c1 >= 'a' && c1 <= 'l'))) return "";
-    if (c1 == 'l') return "ak";
-    if (c1 == 'h') return (call[d] == '6' || call[d] == '7') ? "hi" : "";
-    if (c1 == 'p') return "";
-    return us[call[d] - '0'];
+// ---- the place of a station: everything it says about itself must fit its call ----------------
+#include "../../src/Version 6 and newer/qso_countries.h"
+
+static std::string fieldOf(const char* text, int idx) {
+    std::string t = text;
+    size_t a = 0;
+    for (int i = 0; i < idx; i++) a = t.find('|', a) + 1;
+    size_t b = t.find('|', a);
+    return t.substr(a, b == std::string::npos ? std::string::npos : b - a);
+}
+
+static bool hasToken(const std::string& list, const std::string& w) {
+    return !w.empty() && hasWord(list, w.c_str());
+}
+
+// The country (and the CQ zone, call-area digit) a call belongs to, from the tables directly.
+static int countryOfCall(const std::string& call, uint8_t& zone, char& area) {
+    const int e = prefixEntryOf(call.c_str(), &area, &zone);
+    if (e < 0) return -1;
+    int c = kQsoPrefixCountry[e];
+    for (int i = 0; i < QSO_EXCEPTION_COUNT; i++)
+        if (kQsoPrefixExceptions[i].entry == e && kQsoPrefixExceptions[i].area == area) {
+            c = kQsoPrefixExceptions[i].country;
+            zone = kQsoPrefixExceptions[i].zone;
+        }
+    return c;
+}
+
+// A region line's prefixes against a call: "*3" / "*" (exact = false) or the start of the call (exact = true).
+static bool fitsRegion(const std::string& prefixes, const std::string& call, char area, bool exact) {
+    for (size_t i = 0; i < prefixes.size(); ) {
+        size_t j = prefixes.find(' ', i); if (j == std::string::npos) j = prefixes.size();
+        const std::string pf = prefixes.substr(i, j - i);
+        if (pf[0] == '*' ? !exact && (pf.size() == 1 || pf[1] == area) : exact && call.compare(0, pf.size(), pf) == 0)
+            return true;
+        i = j + 1;
+    }
+    return false;
+}
+
+// Does some region of country c fit the call by its start ("vo1", "7k")? Then only those count.
+static bool exactRegion(int c, const std::string& call) {
+    for (int r = 0; r < QSO_REGION_COUNT; r++)
+        if (kQsoRegions[r].country == c && fitsRegion(fieldOf(kQsoRegions[r].text, 0), call, 0, true))
+            return true;
+    return false;
+}
+
+static int placesChecked = 0, refsChecked = 0;
+
+// Name, QTH, weather, state, CQ zone and summit / park of a station against the lists of its own
+// country - or call-area region (US state, VE province, JA/VK/ZL/OE call area).
+static void checkPlace(const Station& s, const char* who) {
+    std::string call = s.call;
+    if (call.find('/') != std::string::npos) call.erase(call.find('/'));
+    uint8_t zone = 0; char area = 0;
+    const int c = countryOfCall(call, zone, area);
+    CHECK(c == s.place.country, "%s %s: country %d, want %d", who, s.call, s.place.country, c);
+    if (c < 0 || c != s.place.country) return;
+    ++placesChecked;
+    const char* ct = kQsoCountries[c];
+    std::string flags = fieldOf(ct, 0), names = fieldOf(ct, 1), qth = fieldOf(ct, 2), sota = fieldOf(ct, 3), state;
+    if (s.place.region >= 0) {
+        const QsoRegion& r = kQsoRegions[s.place.region];
+        const std::string pf = fieldOf(r.text, 0);
+        CHECK(r.country == c, "%s %s: region of another country", who, s.call);
+        CHECK(fitsRegion(pf, call, area, exactRegion(c, call)), "%s %s: region %s does not fit", who, s.call, pf.c_str());
+        zone = r.zone;
+        state = fieldOf(r.text, 1);
+        if (!fieldOf(r.text, 2).empty()) names = fieldOf(r.text, 2);
+        if (!fieldOf(r.text, 3).empty()) qth = fieldOf(r.text, 3);
+        sota = fieldOf(r.text, 4);
+    } else {
+        for (int r = 0; r < QSO_REGION_COUNT; r++) {             // no region although one fits?
+            const std::string pf = fieldOf(kQsoRegions[r].text, 0);
+            CHECK(kQsoRegions[r].country != c || !fitsRegion(pf, call, area, exactRegion(c, call)),
+                  "%s %s: no region, but %s fits", who, s.call, pf.c_str());
+        }
+    }
+    CHECK(s.zone == zone, "%s %s: zone %d, want %d", who, s.call, s.zone, zone);
+    CHECK(state == s.region, "%s %s: state '%s', want '%s'", who, s.call, s.region, state.c_str());
+    bool nameFits = false;
+    for (size_t i = 0; i < names.size(); i += 3)
+        for (int g = 0; g < QSO_NAME_GROUP_COUNT; g++)
+            if (!std::strncmp(kQsoNameGroups[g], names.c_str() + i, 2) && hasToken(kQsoNameGroups[g] + 3, s.name))
+                nameFits = true;
+    CHECK(nameFits, "%s %s: name %s is not from %s", who, s.call, s.name, names.c_str());
+    CHECK(hasToken(qth, s.qth), "%s %s: QTH %s is not one of %s", who, s.call, s.qth, qth.c_str());
+    const std::string wx = s.wx;
+    if (flags.find('t') != std::string::npos)
+        CHECK(wx != "snow" && wx != "cold" && wx != "frost" && wx != "ice" && wx != "hail", "%s %s: %s in the tropics", who, s.call, s.wx);
+    if (flags.find('p') != std::string::npos)
+        CHECK(wx != "hot" && wx != "warm" && wx != "humid", "%s %s: %s near the pole", who, s.call, s.wx);
+    if (!s.ref[0]) return;
+    ++refsChecked;
+    const std::string ref = s.ref;
+    const size_t dash = ref.rfind('-');
+    const int num = std::atoi(ref.c_str() + dash + 1);
+    const std::string base = ref.substr(0, dash);
+    if (ref.find('/') != std::string::npos) {                    // a summit of its own region / country
+        int count = 0;
+        for (size_t i = 0; i <= sota.size(); ) {
+            size_t j = sota.find(' ', i); if (j == std::string::npos) j = sota.size();
+            const std::string tok = sota.substr(i, j - i);
+            const size_t colon = tok.find(':');
+            if (tok.substr(0, colon) == base) count = colon == std::string::npos ? 99 : std::atoi(tok.c_str() + colon + 1);
+            i = j + 1;
+        }
+        CHECK(count > 0, "%s %s: summit %s is not from %s", who, s.call, s.ref, sota.c_str());
+        CHECK(num >= 1 && num <= count && ref.size() - dash - 1 == 3, "%s %s: summit number %s", who, s.call, s.ref);
+    } else {                                                     // a park of its own country's program
+        const std::string pota = fieldOf(ct, 4);
+        CHECK(pota.compare(0, base.size() + 1, base + ":") == 0, "%s %s: park %s is not from %s", who, s.call, s.ref, pota.c_str());
+        CHECK(num >= 1 && num <= std::atoi(pota.c_str() + base.size() + 1) && ref.size() - dash - 1 >= 4,
+              "%s %s: park number %s", who, s.call, s.ref);
+    }
 }
 
 // SOTA/POTA, per Willi's guidelines of 2026-12-08.
@@ -156,13 +258,12 @@ static void checkSotaQso(const Qso& q, int& sotaStints, int& sotaCqRef, int& act
                          int& qrzFinals, int& rptQ) {
     const bool sota = gSota;
     const std::string act = gOcc.call, hunter = gCal.call, actRef = gOcc.ref;
-    const std::string actRegion = gOcc.region, hunterRegion = gCal.region;
+    const std::string actRegion = gOcc.region;
     // a SOTA activator signs /p; its summit is in most first CQs, behind "on"
     if (sota) CHECK(act.size() > 2 && act.compare(act.size() - 2, 2, "/p") == 0, "sota: activator %s not /p", act.c_str());
-    // the state matches the call area
-    CHECK(actRegion.empty() || regionsFor(act).find(actRegion) != std::string::npos, "region %s for %s", actRegion.c_str(), act.c_str());
-    CHECK(hunterRegion.empty() || regionsFor(hunter).find(hunterRegion) != std::string::npos, "region %s for %s", hunterRegion.c_str(), hunter.c_str());
-    CHECK(regionsFor(act).empty() == actRegion.empty(), "no region for %s", act.c_str());
+    // the activator has a reference of its own country / region (checkPlace()), the hunter one if it is out too
+    CHECK(!actRef.empty(), "sota/pota: activator %s without a reference", act.c_str());
+    CHECK(gChaserOut == (gCal.ref[0] != '\0'), "sota/pota: hunter %s out %d, ref '%s'", hunter.c_str(), gChaserOut, gCal.ref);
     if (q.stintStart && sota) {
         for (const Over& o : q.overs)
             if (o.text.compare(0, 2, "cq") == 0) {
@@ -205,6 +306,120 @@ static void checkSotaQso(const Qso& q, int& sotaStints, int& sotaCqRef, int& act
     rptQ += sawRptQ;
 }
 
+// Repeat requests (Willi, 2026-12-09): what one station asks for comes back in its partner's next
+// over, as it was sent the first time; a station does not use a name it lost until it has it again.
+struct RepeatStats { int qsos = 0, withRepeat = 0, callQ = 0, all = 0, item = 0, nr = 0, ref = 0; };
+
+static std::string twice(const std::string& w) { return w + " " + w; }
+
+static std::vector<std::string> wordsOf(const std::string& t) {
+    std::vector<std::string> v;
+    size_t i = 0;
+    while (i < t.size()) {
+        size_t e = t.find(' ', i);
+        if (e == std::string::npos) e = t.size();
+        if (e > i) v.push_back(t.substr(i, e - i));
+        i = e + 1;
+    }
+    return v;
+}
+
+// A request for a repeat: "pse rpt", "pse agn", "missed", or a question other than hw? / qrl? / qrz?.
+static bool isRequest(const std::string& t) {
+    if (t.find("pse rpt") != std::string::npos || t.find("pse agn") != std::string::npos || hasWord(t, "missed"))
+        return true;
+    for (const std::string& w : wordsOf(t))
+        if (w.back() == '?' && w != "hw?" && w != "cpy?" && w != "now?" && w != "qrl?" && w != "qrz?")
+            return true;
+    return false;
+}
+
+static void checkAnswer(Miss m, const Station& s, const char* rst, const std::string& next, const char* what) {
+    switch (m) {
+        case MISS_NAME: CHECK(next.find(twice(s.name)) != std::string::npos, "%s: name %s not repeated: %s", what, s.name, next.c_str()); break;
+        case MISS_QTH:  CHECK(next.find(twice(s.qth))  != std::string::npos, "%s: qth %s not repeated: %s",  what, s.qth,  next.c_str()); break;
+        case MISS_RST:  CHECK(next.find(twice(rst))    != std::string::npos, "%s: rst %s not repeated: %s",  what, rst,    next.c_str()); break;
+        default: break;
+    }
+}
+
+static void checkRepeats(const Qso& q, Type t, RepeatStats& st) {
+    CHECK(q.overs.size() == gStepCount, "%d overs for %d steps", (int) q.overs.size(), gStepCount);
+    if (q.overs.size() != gStepCount) return;
+    st.qsos++;
+    bool any = false;
+    const std::string cal = gCal.call;
+    for (size_t i = 0; i < q.overs.size(); i++) {
+        const std::string& o = q.overs[i].text;
+        const std::string next = i + 1 < q.overs.size() ? q.overs[i + 1].text : "";
+        const Step s = gSteps[i], ns = i + 1 < gStepCount ? gSteps[i + 1] : QRL;
+        bool request = false;
+        switch (s) {
+            case S_CALLQ: case C_AGN: case P_AGN:                   // a half-copied call: its start, then the call again
+                any = true; st.callQ++;
+                for (const std::string& w : wordsOf(o))
+                    if (w.back() == '?' && w != "qrz?" && w != "agn?" && w != "?")
+                        CHECK(w.size() > 1 && cal.compare(0, w.size() - 1, w, 0, w.size() - 1) == 0,
+                              "partial %s is not the start of %s", w.c_str(), cal.c_str());
+                CHECK(next.find(t == STANDARD ? twice(cal) : cal) != std::string::npos, "call query not answered: %s | %s",
+                      o.c_str(), next.c_str());
+                break;
+            case S_AGNQ_CAL: case S_AGNQ_OCC:
+                any = true; st.all++; request = true;
+                CHECK(ns == (s == S_AGNQ_CAL ? S_RPT_OCC : S_RPT_CAL), "pse agn without the report again");
+                break;
+            case S_RPT_OCC: case S_RPT_CAL: {
+                const bool byCal = s == S_RPT_CAL;
+                const Station& who = byCal ? gCal : gOcc;
+                checkAnswer(MISS_NAME, who, byCal ? gRstCal : gRstOcc, o, "pse agn");
+                checkAnswer(MISS_QTH,  who, byCal ? gRstCal : gRstOcc, o, "pse agn");
+                checkAnswer(MISS_RST,  who, byCal ? gRstCal : gRstOcc, o, "pse agn");
+                break;
+            }
+            case REPORT_CAL:                                        // the caller asks inside its report ...
+            case INFO_OCC: {                                        // ... the occupier inside its info over
+                const bool byCal = s == REPORT_CAL;
+                const Miss m = itemOf(byCal ? gCalMiss : gOccMiss);
+                if (!m) break;
+                any = true; st.item++; request = true;
+                const Station& lost = byCal ? gOcc : gCal;          // whose item was lost
+                const Station& asker = byCal ? gCal : gOcc;
+                CHECK(byCal ? (ns == INFO_OCC || ns == BYE_OCC) : ns == INFO_CAL, "a request in the last over");
+                checkAnswer(m, lost, byCal ? gRstOcc : gRstCal, next, "item");
+                if (m == MISS_NAME && std::strcmp(lost.name, asker.name) && std::strcmp(lost.name, asker.qth))
+                    CHECK(!hasWord(o, lost.name), "uses the name it asks for: %s", o.c_str());
+                break;
+            }
+            case C_NRQ_CAL: case C_NRQ_OCC: {
+                any = true; st.nr++;
+                CHECK(ns == (s == C_NRQ_CAL ? C_NR_OCC : C_NR_CAL), "nr? without the number again");
+                const Station& who = s == C_NRQ_CAL ? gOcc : gCal;
+                char v[8];
+                std::snprintf(v, sizeof v, gRunContestType ? "%03u" : "%u", gRunContestType ? who.serial : who.zone);
+                CHECK(next.find(twice(v)) != std::string::npos, "nr? answered with %s, not %s twice", next.c_str(), v);
+                std::string first = wordsOf(q.overs[i - 1].text).back();   // the exchange as first sent, perhaps cut
+                for (char& c : first) if (c == 't') c = '0';
+                CHECK(std::atoi(first.c_str()) == std::atoi(v), "repeat %s differs from the exchange %s", v, q.overs[i - 1].text.c_str());
+                break;
+            }
+            case P_RST_Q:
+                any = true;
+                if (gAskRef) {
+                    st.ref++;
+                    CHECK(next.find(twice(gOcc.ref)) != std::string::npos, "ref? answered with %s", next.c_str());
+                    for (size_t k = 0; k < i; k++)
+                        if (gSteps[k] == P_REPORT_OCC)
+                            CHECK(q.overs[k].text.find(gOcc.ref) == std::string::npos, "ref? after the ref: %s", q.overs[k].text.c_str());
+                }
+                break;
+            default: break;
+        }
+        if (t == STANDARD && s != S_CALLQ)
+            CHECK(request == isRequest(o), "request %d, but: %s", request, o.c_str());
+    }
+    st.withRepeat += any;
+}
+
 static void checkType(const char* typeName, uint32_t seed) {
     uint8_t ct; Type t = typeOf(typeName, ct);
     rngState = seed;
@@ -215,10 +430,14 @@ static void checkType(const char* typeName, uint32_t seed) {
     int minStint = 99, maxStint = 0;
     int callerEe = 0, eeFinals = 0, answers = 0, answersAr = 0, outAcks = 0, chasersOut = 0;
     int sotaStints = 0, sotaCqRef = 0, actReports = 0, actWithWhere = 0, qrzFinals = 0, rptQ = 0;
+    RepeatStats rs;
     for (int i = 0; i < 3000; i++) {
         Qso q = nextQso();
         qsoCount++;
         CHECK(!q.overs.empty(), "%s: empty QSO", typeName);
+        checkPlace(gOcc, "occupier");
+        checkPlace(gCal, "caller");
+        checkRepeats(q, t, rs);
         // the frequency changes hands exactly when its holder said it would leave
         if (i > 0) {
             bool changed = q.stintStart;
@@ -248,13 +467,16 @@ static void checkType(const char* typeName, uint32_t seed) {
         if (t == SOTA_POTA) checkSotaQso(q, sotaStints, sotaCqRef, actReports, actWithWhere, qrzFinals, rptQ);
         bool says = hasWord(last.text, "qsy") || hasWord(last.text, "qrt");
         CHECK(says == q.leaving, "%s: leaving=%d but last over is '%s'", typeName, q.leaving, last.text.c_str());
-        for (const Over& o : q.overs) {                         // the answer to a CQ: k, or <ar> k (Willi)
+        for (size_t k = 0; k < q.overs.size(); k++) {          // the answer to a CQ: k, or <ar> k (Willi)
+            const Over& o = q.overs[k];
             if (o.pitch != 0 && o.text.find(" de ") != std::string::npos && o.text.find('=') == std::string::npos) {
-                ++answers;
                 bool ar = o.text.size() > 4 && o.text.compare(o.text.size() - 4, 4, " + k") == 0;
                 CHECK(ar || (o.text.size() > 2 && o.text.compare(o.text.size() - 2, 2, " k") == 0),
                       "%s: answer ends neither k nor <ar> k: %s", typeName, o.text.c_str());
-                answersAr += ar;
+                if (t != STANDARD || (k < gStepCount && gSteps[k] == ANSWER)) {   // not a repeat or a request
+                    ++answers;
+                    answersAr += ar;
+                }
             }
             if (o.pitch == 0 && t == SOTA_POTA && (hasWord(o.text, "s2s") || hasWord(o.text, "p2p")))
                 ++outAcks;
@@ -296,6 +518,16 @@ static void checkType(const char* typeName, uint32_t seed) {
         std::printf("          summit ref in %d of %d first SOTA CQs, location in %d%% of activator reports, "
                     "tu qrz? %d%%, rst? %d%%\n", sotaCqRef, sotaStints, actReports ? actWithWhere * 100 / actReports : 0,
                     qrzFinals * 100 / qsoCount, rptQ * 100 / qsoCount);
+    std::printf("          repeat requests in %d%% of QSOs: call %d, whole report %d, one item %d, nr %d, ref %d\n",
+                rs.qsos ? rs.withRepeat * 100 / rs.qsos : 0, rs.callQ, rs.all, rs.item, rs.nr, rs.ref);
+    switch (t) {                                                // Standard ~27 %, Contest ~25 %, SOTA/POTA ~22 %
+        case STANDARD:  CHECK(rs.withRepeat > rs.qsos * 18 / 100 && rs.withRepeat < rs.qsos * 36 / 100, "standard: repeats in %d of %d", rs.withRepeat, rs.qsos);
+                        CHECK(rs.callQ && rs.all && rs.item, "standard: a kind of repeat missing"); break;
+        case CONTEST:   CHECK(rs.withRepeat > rs.qsos * 18 / 100 && rs.withRepeat < rs.qsos * 32 / 100, "contest: repeats in %d of %d", rs.withRepeat, rs.qsos);
+                        CHECK(rs.nr, "contest: no nr?"); break;
+        case SOTA_POTA: CHECK(rs.withRepeat > rs.qsos * 14 / 100 && rs.withRepeat < rs.qsos * 32 / 100, "sota: repeats in %d of %d", rs.withRepeat, rs.qsos);
+                        CHECK(rs.ref, "sota: no ref?"); break;
+    }
     if (t != CONTEST) CHECK(callerEe > eeFinals * 4 / 10 && callerEe < eeFinals * 6 / 10, "%s: caller e e in %d of %d", typeName, callerEe, eeFinals);
     else              CHECK(callerEe == 0, "contest: caller e e");
     if (t == SOTA_POTA) {
@@ -348,6 +580,16 @@ int main(int argc, char** argv) {
         sample(argv[2], argc >= 4 ? std::atoi(argv[3]) : 6, argc >= 5 ? (uint32_t) std::atoi(argv[4]) : 1);
         return 0;
     }
+    // qso_countries.h maps the entries of callsign_prefixes.h by index: rebuilt together, or not at all
+    uint32_t h = 0x811C9DC5u;
+    for (int i = 0; i < PREFIX_COUNT; i++) {
+        const PrefixEntry& e = prefixTable[i];
+        for (const char* c = e.prefix; ; c++) { h = (h ^ (uint8_t) *c) * 0x01000193u; if (!*c) break; }
+        h = (h ^ e.continent) * 0x01000193u;
+        for (int b = 0; b < 5; b++) h = (h ^ e.digits[b]) * 0x01000193u;
+    }
+    CHECK(h == QSO_PREFIX_TABLE_HASH && PREFIX_COUNT == QSO_PREFIX_ENTRIES,
+          "qso_countries.h was built for another callsign_prefixes.h: run Software/tools/qso-content/build_qso_countries.py");
     for (uint32_t seed = 1; seed <= 3; seed++) {
         checkType("standard", seed);
         checkType("contest", seed);
@@ -359,7 +601,14 @@ int main(int argc, char** argv) {
     MorsePreferences::pliste[posCallCommon].value = 1;
     checkType("standard", 9);
     checkType("sota", 9);
+    MorsePreferences::pliste[posCallLength].value = 0;      // every Calls Region (VK/ZL = 7) finds activators
+    MorsePreferences::pliste[posCallCommon].value = 0;
+    for (uint8_t region = 2; region <= 7; region++) {
+        MorsePreferences::pliste[posCallContinent].value = region;
+        checkType("sota", 20 + region);
+    }
     checkRewind();
+    std::printf("places checked: %d stations, %d summit / park references\n", placesChecked, refsChecked);
     std::printf(faults ? "%d FAULTS\n" : "all checks passed\n", faults);
     return faults ? 1 : 0;
 }

@@ -5,7 +5,8 @@
 # BT is "=", AR is "+". "## tag" groups the lines below it. [SLOT]s are filled at practice time:
 #   [CALL]  the station being worked (generated like the M32's getRandomCall())
 #   [CALL2] this station (another generated call)
-#   [NAME] [QTH] [RIG] [ANT] [WX] [AGE] [SOTA] [POTA]   from the QSO Bot (qso_content.h)
+#   [NAME] [QTH] [RIG] [ANT] [WX] [AGE] [SOTA] [POTA]   as the QSO Bot's (qso_countries.h, qso_content.cpp):
+#           name, town, weather, summit and park of one country - the sender's when the line has a call
 #   the @pool lines below define the rest.
 # Seeded from the QSO Bot's lines (MorseQsoBot.cpp); its long overs are cut at "=" into
 # the pieces that are copied as a unit.

@@ -8,7 +8,7 @@ CXX      ?= c++
 CXXFLAGS ?= -std=c++14 -Wall -Wno-unused-function -O0
 FW        = ../../src/Version\ 6\ and\ newer
 
-gen_fixture: gen_fixture.cpp extracted.inc $(FW)/callsign_prefixes.h
+gen_fixture: gen_fixture.cpp extracted.inc $(FW)/callsign_prefixes.h $(FW)/qso_countries.h
 	$(CXX) $(CXXFLAGS) gen_fixture.cpp -o gen_fixture
 
 extracted.inc: extract.py $(FW)/m32_v6.ino

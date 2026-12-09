@@ -1,0 +1,326 @@
+# Countries for Random QSO (CW Generator), the QSO Bot and the M32 Trainer: what a station from each DXCC
+# entity says about itself. build_qso_countries.py turns this into qso_countries.h; the Trainer's corpus
+# builder reads it too. One line per entity that the call sign generator can produce (callsign_prefixes.h),
+# keyed by its cty.dat name. Fields, separated by '|':
+#
+#   entity     the cty.dat entity name, exactly
+#   names      name groups from names.txt; the first one gets half the picks, the others share the rest
+#   flags      t = tropical (no snow, frost, ice, cold or hail), p = polar (not hot, warm or humid)
+#   qth        1-7 one-word towns, lowercase ASCII, as the station would send them in an English QSO;
+#              for small islands the island's own name. Countries in regions.txt use these only for
+#              calls no region line fits.
+#   sota       summit regions "assoc/region" (count >= 99: numbers 001-099) or "assoc/region:count"
+#              (numbers 001-count), or '-' when the entity has no SOTA association. Regions: the biggest
+#              ones of the entity's associations, from the SOTA API (api2.sota.org.uk), 2026-12-09.
+#   pota       "program:parks" (numbers 0001-parks), or '-'. Programs and park counts from the POTA API
+#              (api.pota.app/programs/locations), 2026-12-09; ISO prefixes since 2024 (US-, CA-, DE- ...).
+#
+Japan                    | ja    |   | tokyo osaka nagoya sapporo | ja/hs ja/hg ja/gf ja/yg ja6/kg | jp:1241
+Fed. Rep. of Germany     | de    |   | berlin hamburg munich cologne frankfurt stuttgart dresden | dm/bw:93 dm/bm:84 dl/al:69 dm/he:67 dm/rp:60 | de:1265
+European Russia          | ru    |   | moscow petersburg kazan samara voronezh | r3/cf:7 r3/vf:2 | ru:10524
+United States            | us    |   | chicago denver boston dallas seattle | w6/ss w6/nc w6/sd w6/sc w0c/fr | us:13075
+Brazil                   | pt    | t | rio recife curitiba brasilia salvador | py4/jq py4/vl py4/ml py4/vm py6/jv | br:813
+Indonesia                | id    | t | jakarta bandung surabaya medan | ybs/ac ybs/sb ybs/su ybj/jb ybj/ji | id:107
+Netherlands              | nl    |   | amsterdam rotterdam utrecht eindhoven | pa/pa:2 | nl:315
+Sweden                   | sc    |   | stockholm gothenburg malmo uppsala | sm/jl sm/vb sm/vn sm/nb | se:2286
+England                  | uk    |   | london manchester bristol leeds york | g/ld:55 g/np:29 g/wb:23 g/sp:16 | gb:7092
+Ukraine                  | ua    |   | kyiv lviv odesa kharkiv dnipro | ut/ca ut/cr:52 | ua:114
+China                    | zh    |   | beijing shanghai chengdu wuhan xian | - | cn:1853
+Spain                    | es    |   | madrid barcelona valencia sevilla bilbao | ea1/at ea2/hu ea1/le ea3/ll ea7/ja | es:2497
+Poland                   | pl    |   | warsaw krakow gdansk wroclaw poznan | sp/bz:74 sp/bs:33 sp/bi:29 sp/ss:17 | pl:3031
+Asiatic Russia           | ru    |   | novosibirsk omsk tomsk irkutsk vladivostok | r9u/so r9u/ce:69 r9u/no:40 | ru:10524
+Argentina                | es    |   | cordoba rosario mendoza salta | lur/as lur/tg luv/ba luy/lg lus/fa | ar:394
+Canada                   | us    |   | toronto montreal vancouver calgary | ve7/tn ve7/cp ve7/fv ve7/cs ve2/sc | ca:5900
+Philippines              | ph    | t | manila cebu davao quezon | du2/ib du2/nv:95 du2/ca:87 du2/ap:83 duc/qu:76 | ph:266
+Belgium                  | nl fr |   | brussels antwerp gent liege | on/on:18 | be:597
+Chile                    | es    |   | santiago valparaiso concepcion | ce3/co ce3/sa:19 ce3/ch:2 | cl:422
+France                   | fr    |   | paris lyon marseille toulouse lille | f/am f/ab f/pe f/cr fl/vo | fr:12245
+Norway                   | sc    |   | oslo bergen trondheim stavanger | la/mr la/sf la/nl la/he | no:3337
+Italy                    | it    |   | rome milan turin naples florence bologna | i/pm i/lo i/si i/ve | it:2166
+Romania                  | ro    |   | bucharest cluj iasi timisoara | yo/ec yo/mc yo/wc yo/mm:9 | ro:1334
+Denmark                  | sc    |   | copenhagen aarhus odense aalborg | oz/oz:12 | dk:291
+Scotland                 | uk    |   | glasgow edinburgh aberdeen dundee | gm/ws gm/ss gm/si gm/ns | gb:7092
+Australia                | oz    |   | sydney melbourne brisbane perth adelaide | vk3/ve vk4/cw vk4/nt vk2/mn vk2/nw | au:11312
+Greece                   | gr    |   | athens thessaloniki patras larissa | sv/pl sv/st sv/ep sv/mc:89 | gr:293
+Czech Republic           | cz    |   | prague brno ostrava plzen | ok/us:36 ok/li:35 ok/jc:32 ok/mo:31 | cz:232
+Finland                  | fi    |   | helsinki tampere turku oulu | oh/ki:81 oh/sl:72 oh/js:70 oh/ku:51 | fi:1838
+Hungary                  | hu    |   | budapest debrecen szeged pecs | ha/em ha/kd:53 ha/km:33 ha/dd:18 | hu:246
+Serbia                   | yu    |   | belgrade subotica nis kragujevac | yu/zs yu/is yu/js:96 yu/cs:49 | rs:243
+Republic of Korea        | ko    |   | seoul busan daegu incheon | hl/gb hl/gw hl/jn hl/gn | kr:1287
+Portugal                 | pt    |   | lisbon porto braga coimbra | ct/mn:59 ct/tm:55 ct/bb:35 ct/ba:31 | pt:410
+Belarus                  | ru    |   | minsk gomel brest vitebsk | - | by:149
+Asiatic Turkey           | tr    |   | ankara izmir antalya bursa | - | tr:468
+Northern Ireland         | uk    |   | belfast derry newry | gi/sm:24 gi/mm:16 gi/ah:11 gi/sw:9 | gb:7092
+Colombia                 | es    | t | bogota medellin cali | - | co:546
+Venezuela                | es    | t | caracas maracaibo valencia | - | ve:60
+Wales                    | uk    |   | cardiff swansea newport | gw/nw:78 gw/sw:41 gw/mw:40 | gb:7092
+Israel                   | he    |   | haifa jerusalem netanya | 4x/ni:15 4x/si:10 | il:94
+Uruguay                  | es    |   | montevideo salto | cx/cg:11 cx/ne:4 cx/ch:3 | uy:101
+Mexico                   | es    |   | guadalajara monterrey puebla merida | xe2/dn xe2/bc xe1/jl xe2/sl xe2/sc | mx:536
+Thailand                 | th    | t | bangkok phuket pattaya | - | th:872
+Taiwan                   | zh    |   | taipei taichung kaohsiung | bv/na:86 bv/tt:79 bv/hl:76 bv/ka:63 | tw:64
+Kazakhstan               | ru cc |   | almaty astana karaganda | - | kz:25
+India                    | in    | t | delhi mumbai chennai bangalore | - | in:196
+Switzerland              | de fr it |   | zurich bern basel geneva lucerne | hb/gr hb/vs hb/ti hb/be | ch:320
+Slovenia                 | yu    |   | ljubljana maribor celje | s5/ja:68 s5/bi:63 s5/ks:55 s5/rg:54 | si:814
+Bulgaria                 | bg    |   | sofia plovdiv varna burgas | lz/ro lz/cb lz/wb lz/eb:73 | bg:212
+Croatia                  | yu    |   | zagreb split rijeka osijek | 9a/gh 9a/dh 9a/ph:61 9a/zh:49 | hr:381
+Hawaii                   | us    | t | honolulu hilo kona | kh6/oh:29 kh6/ku:11 kh6/ma:10 kh6/hw:9 | us:13075
+Slovak Republic          | cz    |   | bratislava kosice zilina | om/za om/po:86 om/bb:67 om/tn:45 | sk:353
+Austria                  | de    |   | vienna graz linz salzburg innsbruck | oe/ti oe/st oe/kt oe/sb | at:420
+New Zealand              | oz    |   | auckland wellington christchurch | zl3/cb zl3/fl zl3/wc zl3/ot zl1/bp | nz:908
+West Malaysia            | my    | t | penang ipoh malacca | 9m2/ph:88 9m2/pk:63 9m2/tr:42 9m2/kd:37 | my:122
+Cyprus                   | gr    |   | nicosia limassol larnaca | 5b/cy:48 | cy:151
+East Malaysia            | my    | t | kuching miri sibu sandakan | 9m6/kb:1 | my:122
+Saudi Arabia             | ar    |   | riyadh jeddah dammam | - | sa:75
+Canary Islands           | es    |   | tenerife lanzarote fuerteventura | ea8/fu:42 ea8/gc:27 ea8/la:27 ea8/tf:19 | es:2497
+Lithuania                | bt    |   | vilnius kaunas klaipeda | ly/ly:3 | lt:38
+Cuba                     | es    | t | havana santiago camaguey | - | cu:284
+Ireland                  | uk    |   | dublin cork galway limerick | ei/is ei/in:97 ei/iw:87 ei/ie:73 | ie:319
+Estonia                  | bt    |   | tallinn tartu parnu | es/es:3 | ee:155
+Bosnia-Herzegovina       | yu    |   | sarajevo tuzla zenica mostar | e7/bo e7/ha | ba:197
+Latvia                   | bt    |   | riga daugavpils liepaja | yl/yl:3 | lv:14
+Madeira Islands          | pt    |   | funchal | ct3/mi:11 ct3/ps:7 ct3/id:3 | pt:410
+South Africa             | za uk |   | pretoria durban joburg | zs/wc zs/ec zs/nc zs/lp | za:143
+Balearic Islands         | es    |   | palma mallorca ibiza | ea6/ma:79 ea6/ib:15 ea6/me:3 ea6/ca:1 | es:2497
+Azores                   | pt    |   | terceira horta | cu/sm:9 cu/fl:5 cu/te:4 cu/gr:3 | pt:410
+Costa Rica               | es    | t | alajuela heredia cartago | ti/gu ti/pu:90 ti/li:62 ti/sj:61 | cr:42
+Sardinia                 | it    |   | cagliari sassari olbia | is0/is | it:2166
+Isle of Man              | uk    |   | douglas ramsey | gd/gd:5 | im:8
+Guernsey                 | uk    |   | guernsey | gu/gu:2 | gg:8
+North Macedonia          | yu    |   | skopje bitola ohrid | z3/wm z3/em:75 | mk:116
+Dominican Republic       | es    | t | santiago lavega | hi/va hi/no:80 hi/ca:73 hi/ci:63 | do:200
+Crete                    | gr    |   | heraklion chania | sv/pl sv/st sv/ep sv/mc:89 | gr:293
+Kaliningrad              | ru    |   | kaliningrad | - | ru:10524
+Luxembourg               | fr de |   | luxembourg | lx/lx:4 | lu:46
+Moldova                  | ro ru |   | chisinau balti | er/md:26 | md:232
+Vietnam                  | vn    | t | hanoi saigon | - | vn:54
+Trinidad & Tobago        | uk    | t | trinidad tobago | - | tt:147
+Hong Kong                | zh    | t | kowloon shatin | vr/hk:72 | hk:29
+Iceland                  | sc    |   | reykjavik akureyri | tf/al tf/sl tf/nl tf/vf:85 | is:116
+Paraguay                 | es    | t | asuncion | - | py:39
+Morocco                  | ar fr |   | rabat casablanca marrakesh | - | ma:20
+Cayman Islands           | us    | t | caymans georgetown | - | ky:50
+Alaska                   | us    | p | anchorage fairbanks juneau | kla/vw kla/mw kla/ve kla/cw klf/tt | us:13075
+Georgia                  | cc    |   | tbilisi batumi kutaisi | - | ge:38
+United Arab Emirates     | ar    |   | dubai sharjah fujairah | a6/rk:51 a6/fu:39 a6/sh:15 a6/du:3 | -
+Dodecanese               | gr    |   | rhodes kos | - | gr:293
+Ceuta & Melilla          | es    |   | ceuta melilla | ea9/ce:1 | es:2497
+Panama                   | es    | t | panama colon | - | pa:58
+Peru                     | es    |   | lima arequipa cusco | - | pe:55
+Oman                     | ar    |   | muscat salalah | - | om:23
+Aland Islands            | sc fi |   | mariehamn | - | ax:14
+Malta                    | it uk |   | valletta | 9h/go:1 9h/ma:1 | mt:44
+Kuwait                   | ar    |   | kuwait | - | kw:19
+Aruba                    | nl es | t | aruba | p4/ar:1 | aw:1
+Corsica                  | fr    |   | ajaccio bastia | tk/tk | fr:12245
+Fiji                     | uk    | t | suva nadi | - | fj:11
+Bonaire                  | nl    | t | bonaire | pj4/bo:1 | bq:13
+Ecuador                  | es    | t | quito guayaquil | - | ec:35
+Republic of Kosovo       | yu    |   | pristina | - | -
+Kyrgyzstan               | ru cc |   | bishkek osh | - | kg:5
+Namibia                  | za af |   | windhoek swakopmund | v5/nk v5/ka v5/sk v5/er | na:4
+Egypt                    | ar    |   | cairo alexandria | - | eg:24
+Uzbekistan               | ru cc |   | tashkent samarkand | - | -
+Jamaica                  | uk    | t | kingston | - | jm:15
+Malawi                   | af    | t | lilongwe blantyre | - | mw:33
+Qatar                    | ar    |   | doha | - | qa:16
+Mongolia                 | mn    |   | ulaanbaatar | - | mn:15
+Singapore                | my zh | t | singapore | 9v/sg:1 | sg:64
+Azerbaijan               | cc    |   | baku ganja | - | az:19
+Tajikistan               | ru cc |   | dushanbe | - | -
+Albania                  | yu    |   | tirana durres | - | al:23
+Curacao                  | nl    | t | curacao willemstad | pj2/cu:3 | cw:6
+Jersey                   | uk    |   | jersey | gj/je:1 | je:5
+Algeria                  | ar fr |   | algiers oran | - | dz:17
+Andorra                  | es fr |   | andorra | c3/ad:10 | ad:3
+Montenegro               | yu    |   | podgorica budva | 4o/zc 4o/jc 4o/ic:80 | me:7
+Barbados                 | uk    | t | bridgetown | 8p/bb:1 | bb:45
+Bahamas                  | us    | t | nassau freeport | - | bs:49
+Bangladesh               | pk    | t | dhaka chittagong | - | bd:55
+Brunei Darussalam        | my    | t | brunei | - | bn:26
+St. Helena               | uk    |   | jamestown | zd/sh:4 zd/ai:3 zd/tc:3 zd/gi:2 | sh:12
+New Caledonia            | fr    | t | noumea | fk/np fk/sp | nc:56
+Lebanon                  | ar    |   | beirut tripoli | od/be:5 od/by:5 od/jo:4 od/ce:2 | lb:11
+Faroe Islands            | sc    |   | torshavn | oy/oy | fo:5
+Suriname                 | nl    | t | paramaribo | - | sr:19
+Palau                    | us    | t | koror | - | pw:17
+Guatemala                | es    | t | guatemala antigua | - | gt:18
+Liechtenstein            | de    |   | vaduz | hb0/li:9 | li:18
+Cabo Verde               | pt    | t | praia mindelo | d4/ib:62 d4/is:25 | cv:39
+European Turkey          | tr    |   | istanbul edirne | - | tr:468
+San Marino               | it    |   | serravalle | - | sm:1
+Gibraltar                | uk    |   | gibraltar | zb2/gi:1 | gi:1
+Sint Maarten             | nl    | t | philipsburg | pj7/sm:3 | sx:3
+Falkland Islands         | uk    |   | stanley | vp8/wf:59 vp8/ef:17 | fk:9
+Mauritius                | fr in | t | curepipe | 3b8/mu:29 | mu:21
+Tunisia                  | ar fr |   | tunis sfax | - | tn:21
+Uganda                   | af    | t | kampala entebbe | - | ug:22
+El Salvador              | es    | t | soyapango | - | sv:6
+Galapagos Islands        | es    | t | galapagos | - | ec:35
+Pakistan                 | pk    |   | karachi lahore islamabad | - | pk:25
+Guam                     | us    | t | guam hagatna | kh2/gu:3 | gu:7
+Turks & Caicos Islands   | uk    | t | providenciales | - | tc:7
+Madagascar               | fr    | t | antananarivo | - | mg:40
+Tanzania                 | af    | t | arusha dodoma | - | tz:29
+Honduras                 | es    | t | tegucigalpa | hr/fm hr/ep hr/yo hr/sb:78 | hn:58
+Greenland                | sc    | p | nuuk | - | gl:12
+Haiti                    | fr    | t | jacmel | - | -
+Kenya                    | af    | t | nairobi mombasa | - | ke:31
+Samoa                    | uk    | t | apia | - | ws:11
+Reunion Island           | fr    | t | reunion | fr/re:19 | re:20
+Svalbard                 | sc    | p | longyearbyen | jw/vs jw/ss jw/ms jw/es | sj:31
+San Andres & Providencia | es    | t | providencia | - | co:546
+Easter Island            | es    |   | easter | - | cl:422
+Chatham Islands          | oz    |   | chatham | zl7/ci:8 | nz:908
+Sri Lanka                | in    | t | colombo kandy | - | lk:28
+Norfolk Island           | oz    |   | norfolk | - | nf:11
+Wallis & Futuna Islands  | fr    | t | wallis | fw/wf:3 | -
+Zambia                   | af    | t | lusaka | - | zm:20
+Ogasawara                | ja    | t | ogasawara | - | jp:1241
+Marshall Islands         | us    | t | majuro | - | mh:12
+Kingdom of Eswatini      | af    |   | mbabane | 3da/hh:17 3da/sh:7 3da/ma:1 | sz:14
+Maldives                 | in    | t | maldives | - | mv:12
+Guyana                   | uk    | t | georgetown | - | gy:9
+Ghana                    | af    | t | accra kumasi | - | gh:12
+Bolivia                  | es    |   | cochabamba sucre | - | bo:22
+French Guiana            | fr    | t | cayenne kourou | - | gf:35
+Benin                    | fr    | t | cotonou | - | bj:4
+Cambodia                 | th    | t | kampot | - | kh:6
+Laos                     | th    | t | vientiane | - | la:25
+Macao                    | zh    | t | macao | - | mo:5
+Vanuatu                  | fr uk | t | efate | - | vu:22
+Nicaragua                | es    | t | managua | - | ni:69
+UK Base Areas on Cyprus  | uk    |   | akrotiri dhekelia | - | cy:151
+Bermuda                  | uk    |   | hamilton | - | bm:28
+Sicily                   | it    |   | palermo catania messina | - | it:2166
+American Samoa           | us    | t | tutuila | kh8/ti:7 kh8/mi:4 | as:4
+Micronesia               | us    | t | pohnpei | - | fm:45
+Western Sahara           | ar    |   | laayoune | - | eh:1
+Palmyra & Jarvis Islands | us    | t | palmyra | - | um:9
+Mariana Islands          | us    | t | saipan tinian | kh0/ni:15 kh0/ti:2 kh0/ro:1 kh0/sa:1 | mp:13
+Baker & Howland Islands  | us    | t | baker | - | um:9
+Johnston Island          | us    | t | johnston | - | um:9
+Midway Island            | us    | t | midway | - | um:9
+Wake Island              | us    | t | wake | - | um:9
+Grenada                  | uk    | t | grenada | - | gd:16
+St. Lucia                | uk    | t | castries | - | lc:47
+Dominica                 | uk    | t | roseau | - | dm:17
+St. Vincent              | uk    | t | kingstown | j8/vc:12 | vc:36
+Revillagigedo            | es    | t | socorro | xf4/rv:3 | mx:536
+Antarctica               | uk    | p | antarctica | - | aq:77
+Antigua & Barbuda        | uk    | t | antigua | - | ag:5
+Belize                   | uk es | t | belize | - | bz:69
+St. Kitts & Nevis        | uk    | t | basseterre | - | kn:3
+Kermadec Islands         | oz    |   | raoul | zl8/ri:2 zl8/mi:1 | nz:908
+South Shetland Islands   | es    | p | antarctica | - | aq:77
+Liberia                  | af    | t | monrovia | - | lr:6
+Dem. Rep. of the Congo   | fr    | t | kinshasa | - | cd:18
+Lakshadweep Islands      | in    | t | lakshadweep | - | in:196
+Aves Island              | es    | t | aves | - | ve:60
+Iran                     | fa    |   | tehran isfahan | - | ir:68
+DPR of Korea             | ko    |   | pyongyang | - | -
+Puerto Rico              | es us | t | ponce mayaguez arecibo | kp4/cc:40 kp4/ce:29 kp4/cw:23 kp4/cu:1 | pr:90
+Pr. Edward & Marion Is.  | za    |   | marion | zs8/mi:2 | -
+Sudan                    | ar    | t | khartoum | - | sd:4
+Ethiopia                 | af    | t | adama | - | et:19
+Navassa Island           | us    | t | navassa | - | um:9
+Mozambique               | pt    | t | maputo | - | mz:15
+Agalega & St. Brandon    | fr    | t | agalega | - | mu:21
+Nauru                    | oz    | t | nauru | - | nr:2
+Nigeria                  | af    | t | lagos abuja | - | ng:10
+Syria                    | ar    |   | damascus | - | sy:2
+Somalia                  | ar    | t | mogadishu | - | so:7
+Senegal                  | fr    | t | dakar | - | sn:20
+Botswana                 | af    |   | gaborone | - | bw:8
+Angola                   | pt    | t | luanda | - | ao:10
+Iraq                     | ar    |   | baghdad erbil | - | iq:6
+Myanmar                  | th    | t | yangon | - | mm:15
+African Italy            | it    |   | lampedusa | ia/pa:2 ia/li:1 | it:2166
+Saba & St. Eustatius     | nl    | t | saba statia | pj5/se:2 pj6/sa:2 | bq:13
+Pitcairn Island          | uk    | t | pitcairn | - | -
+Chagos Islands           | uk    | t | chagos | - | -
+Martinique               | fr    | t | lamentin | fm/fm:15 | mq:10
+Djibouti                 | fr ar | t | djibouti | - | dj:3
+Guinea-Bissau            | pt    | t | bissau | - | gw:12
+The Gambia               | af    | t | banjul | - | gm:10
+Ascension Island         | uk    | t | ascension | zd/sh:4 zd/ai:3 zd/tc:3 zd/gi:2 | sh:12
+Tristan da Cunha & Gough | uk    |   | tristan | - | sh:12
+Rodriguez Island         | fr    | t | rodrigues | - | mu:21
+Guantanamo Bay           | us    | t | guantanamo | - | us:13075
+Annobon Island           | es    | t | annobon | - | gq:14
+Temotu Province          | uk    | t | temotu | - | sb:22
+Tokelau Islands          | oz    | t | tokelau | - | tk:3
+Spratly Islands          | zh    | t | spratly | - | -
+Market Reef              | sc fi |   | market | - | ax:14
+Western Kiribati         | uk    | t | tarawa | - | ki:4
+Central Kiribati         | uk    | t | kanton | - | ki:4
+Eastern Kiribati         | uk    | t | kiritimati | - | ki:4
+Banaba Island            | uk    | t | banaba | - | ki:4
+N.Z. Subantarctic Is.    | oz    |   | campbell | zl9/ci:11 zl9/ai:7 zl9/an:4 zl9/ad:2 | nz:908
+Sov Mil Order of Malta   | it    |   | rome | - | -
+Monaco                   | fr it |   | monaco | - | mc:3
+Guinea                   | fr    | t | conakry | - | gn:8
+Timor - Leste            | pt    | t | dili | - | tl:47
+Libya                    | ar    |   | tripoli benghazi | - | ly:11
+Mauritania               | ar fr |   | nouakchott | - | mr:1
+Niger                    | fr    | t | niamey | - | ne:8
+Togo                     | fr    | t | lome | - | tg:5
+Yemen                    | ar    |   | sanaa | - | ye:1
+Lesotho                  | af    |   | maseru | 7p/bb:40 7p/pp:24 7p/sb:18 7p/bd:17 | ls:7
+Sierra Leone             | af    | t | freetown | - | sl:17
+Nepal                    | in    |   | kathmandu | - | np:12
+Burundi                  | fr    | t | bujumbura | - | bi:7
+Rwanda                   | fr af | t | kigali | - | rw:5
+Tonga                    | oz    | t | tongatapu | - | to:8
+Bhutan                   | in    |   | thimphu | - | bt:8
+Bahrain                  | ar    |   | manama | - | bh:8
+Comoros                  | fr ar | t | moroni | - | km:6
+Eritrea                  | af    | t | asmara | - | er:5
+Palestine                | ar    |   | gaza ramallah | - | -
+South Cook Islands       | oz    | t | rarotonga | e5/ra:6 e5/mg:1 | ck:16
+Niue                     | oz    | t | niue | - | nu:2
+Armenia                  | cc    |   | yerevan gyumri | - | am:40
+Turkmenistan             | ru cc |   | ashgabat | - | -
+Guadeloupe               | fr    | t | guadeloupe | fg/bt:14 fg/tb:3 fg/ld:1 fg/mg:1 | gp:29
+Mayotte                  | fr    | t | mamoudzou | fh/gt:8 fh/mb:1 fh/mt:1 fh/pt:1 | yt:3
+French Polynesia         | fr    | t | tahiti papeete | - | pf:50
+St. Pierre & Miquelon    | fr    |   | miquelon | fp/fp:4 | pm:28
+St. Martin               | fr    | t | marigot | fs/sm:2 | mf:22
+Crozet Island            | fr    | p | crozet | - | tf:2
+Kerguelen Islands        | fr    | p | kerguelen | - | tf:2
+Amsterdam & St. Paul Is. | fr    |   | amsterdam | - | tf:2
+Vatican City             | it    |   | vatican | - | -
+Jan Mayen                | sc    | p | mayen | jx/jm:4 | sj:31
+Jordan                   | ar    |   | amman aqaba | - | jo:15
+Kure Island              | us    | t | kure | - | us:13075
+Papua New Guinea         | uk    | t | lae madang | - | pg:11
+Fernando de Noronha      | pt    | t | noronha | pyf/fn:2 | br:813
+St. Peter & St. Paul     | pt    | t | penedos | - | -
+Trindade & Martim Vaz    | pt    | t | trindade | pyt/tm:2 | -
+Seychelles               | fr uk | t | mahe victoria | s7/sc:23 | sc:15
+Sao Tome & Principe      | pt    | t | principe | - | st:3
+Tuvalu                   | uk    | t | funafuti | - | -
+Cameroon                 | fr    | t | yaounde douala | - | cm:21
+Central African Republic | fr    | t | bangui | - | cf:14
+Republic of the Congo    | fr    | t | brazzaville | - | cg:8
+Gabon                    | fr    | t | libreville | - | ga:17
+Chad                     | fr ar | t | ndjamena | - | td:10
+Cote d'Ivoire            | fr    | t | abidjan | - | ci:20
+Mali                     | fr    | t | bamako | - | ml:8
+Cocos (Keeling) Islands  | oz    | t | cocos | - | cc:2
+Mellish Reef             | oz    | t | mellish | - | au:11312
+Willis Island            | oz    | t | willis | - | au:11312
+Christmas Island         | oz    | t | christmas | vk9/lh:4 vk9/no:2 vk9/ch:1 | cx:1
+Burkina Faso             | fr    | t | ouagadougou | - | bf:8
+Afghanistan              | fa    |   | kabul | - | af:7
+Zimbabwe                 | af    | t | harare bulawayo | - | zw:22
+Republic of South Sudan  | af    | t | juba | - | ss:6
+Equatorial Guinea        | es    | t | malabo | - | gq:14
+Solomon Islands          | uk    | t | honiara | - | sb:22
+US Virgin Islands        | us    | t | christiansted | - | vi:15
+Sable Island             | us    |   | sable | - | ca:5900
+St. Paul Island          | us    |   | cabot | - | ca:5900
+Andaman & Nicobar Is.    | in    | t | andaman | - | -
+Cocos Island             | es    | t | cocos | - | cr:42
+Desecheo Island          | us    | t | desecheo | - | -

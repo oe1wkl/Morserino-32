@@ -11,8 +11,10 @@ const real = require(path.join(U, 'm32_trainer_corpus.json'));
 const tiny = {
   schema: 1, lang: 'en',
   words: ['tea', 'eat', 'ate', 'sea', 'set', 'east', 'seat', 'tease', 'state', 'taste', 'stem', 'meat'],
-  pools: { NAME: [['tom', 0x02], ['otto', 0x01]], RIG: ['k3', 'ft817'] },
+  pools: { NAME: ['tom', 'otto'], RIG: ['k3', 'ft817'] },
   prefixes: [['k', 0x02, 5, 200, 1, '1111111111'], ['dl', 0x01, 14, 200, 1, '1111111111']],
+  places: { names: { us: ['tom'], de: ['otto'] }, regions: [], prefixCountry: [0, 1], exceptions: [],
+            countries: [['', ['us'], ['denver'], [], 'us:100'], ['', ['de'], ['berlin'], [], 'de:50']] },
   phrases: [
     { tier: 'B', src: 'authored', text: 'eat tea' }, { tier: 'B', src: 'authored', text: 'set a seat' },
     { tier: 'C', src: 'realqsos', text: 'tnx fer call' }, { tier: 'B', src: 'authored', text: 'the end' }
@@ -39,18 +41,71 @@ test('the strict filter: only items made of the active characters, counted per l
   assert.deepEqual(c.available(chars('teasmnoft817rigk3dlc'), 4).items.C.map((x) => x.text), ['rig [RIG] es ant']);
 });
 
-test('templates are filled with values of the active characters, names suiting the call\'s continent', () => {
+test('templates are filled with values of the active characters, names suiting the call\'s country', () => {
   const c = new E.Corpus(tiny);
   const act = chars('abcdefghijklmnopqrstuvwxyz0123456789');
   const call = c.items.find((x) => x.text === '[CALL] de [CALL2]');
   for (let i = 0; i < 20; i++) assert.match(c.fill(call, act, E.mulberry32(i)), /^(k|dl)[0-9][a-z]{1,3}(\/[mp])? de (k|dl)[0-9][a-z]{1,3}(\/[mp])?$/);
   const name = c.items.find((x) => x.text === 'name [NAME]');
   assert.match(c.fill(name, act, E.mulberry32(1)), /^name (tom|otto)$/);        // no call: any name
-  // with a call, the name suits its continent: k (NA) -> tom, dl (EU) -> otto
+  // with a call, the name suits its country: k (US) -> tom, dl (Germany) -> otto
   const both = c.items.find((x) => x.text === '[CALL] name [NAME]');
   for (let i = 0; i < 30; i++) {
     const t = c.fill(both, act, E.mulberry32(100 + i));
     assert.ok(/^k[0-9]/.test(t) ? /name tom$/.test(t) : /^dl[0-9].* name otto$/.test(t), t);
+  }
+});
+
+test('a line\'s name, town, weather, summit and park all come from one country (qso_countries.h)', () => {
+  const c = new E.Corpus(real);
+  const P = real.places;
+  const act = E.ALL_CHARS;
+  const item = (text) => {
+    const slots = (text.match(/\[[A-Z0-9]+\]/g) || []).map((x) => x.slice(1, -1));
+    return { tier: 'C', text, n: text.split(' ').length, slots };
+  };
+  // the places a value may come from: [country, region]
+  const placesOf = (pred) => {
+    const out = [];
+    P.countries.forEach((k, i) => { if (pred(k, null)) out.push(i + ':-1'); });
+    P.regions.forEach((r, i) => { if (pred(P.countries[r[0]], r)) out.push(r[0] + ':' + i); });
+    return out;
+  };
+  const names = (k, r) => [].concat(...(r && r[4].length ? r[4] : k[1]).map((g) => P.names[g]));
+  const towns = (k, r) => (r && r[5].length ? r[5] : k[2]);
+  const twice = item('name [NAME] [NAME] = qth [QTH] [QTH]');
+  for (let i = 0; i < 300; i++) {
+    const t = c.fill(twice, act, E.mulberry32(i)).split(' ');
+    assert.equal(t[1], t[2], 'one name, said twice: ' + t.join(' '));
+    assert.equal(t[5], t[6], 'one town, said twice: ' + t.join(' '));
+    const both = placesOf((k, r) => names(k, r).includes(t[1]) && towns(k, r).includes(t[5]));
+    assert.ok(both.length, 'name and town of one place: ' + t.join(' '));
+  }
+  // with a call: the sender's (after "de") country, its region's towns; the summit of its own region
+  const withCall = item('[CALL] de [CALL2] qth [QTH] [SOTA]');
+  let summits = 0;
+  for (let i = 0; i < 300; i++) {
+    const t = c.fill(withCall, act, E.mulberry32(1000 + i)).split(' ');
+    const p = E.placeOf(P, real.prefixes, t[2], E.mulberry32(1));
+    const k = P.countries[p.country];
+    const regionsHere = P.regions.filter((r) => r[0] === p.country);
+    const okTown = regionsHere.length ? regionsHere.some((r) => towns(k, r).includes(t[4])) || k[2].includes(t[4])
+                                      : k[2].includes(t[4]);
+    assert.ok(okTown, 'town of the sender ' + t[2] + ': ' + t.join(' '));
+    if (/^[a-z0-9]+\/[a-z]{2}-\d{3}$/.test(t[5]) && (k[3].length || regionsHere.some((r) => r[6].length))) {
+      const base = t[5].slice(0, -4);
+      const lists = [k[3]].concat(regionsHere.map((r) => r[6]));
+      assert.ok(lists.some((l) => l.some((x) => x.split(':')[0] === base)), 'summit of ' + t[2] + ': ' + t[5]);
+      summits++;
+    }
+  }
+  assert.ok(summits > 50, summits + ' summits');
+  // weather: no snow in the tropics
+  const wx = item('wx [WX] = qth [QTH]');
+  for (let i = 0; i < 500; i++) {
+    const t = c.fill(wx, act, E.mulberry32(5000 + i)).split(' ');
+    const hot = placesOf((k, r) => towns(k, r).includes(t[4])).every((x) => P.countries[+x.split(':')[0]][0].includes('t'));
+    if (hot) assert.ok(!['snow', 'cold', 'frost', 'ice', 'hail'].includes(t[1]), t.join(' '));
   }
 });
 

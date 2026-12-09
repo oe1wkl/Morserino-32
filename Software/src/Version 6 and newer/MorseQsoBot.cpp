@@ -58,7 +58,6 @@ extern void         updateTopLine();
 extern void         repaintModeScreen();
 extern boolean      speedChanged;
 extern encoderMode  encoderState;
-extern uint8_t      lastGeneratedCallContinent;   // set by getRandomCall
 extern uint8_t      lastGeneratedCallCqZone;       // set by getRandomCall
 
 namespace {
@@ -176,25 +175,39 @@ uint8_t   gBotWpm           = 0;
 constexpr uint8_t kQrsStep  = 3;       // WpM step per qrs/qrq request
 
 // (Re)pick the bot's per-QSO identity: a fresh callsign and everything
-// derived from it (continent-matched ref, CQ zone), a name, the S2S
+// derived from it (name, QTH, weather, summit / park ref, CQ zone), the S2S
 // chance, a per-QSO sending speed, and — for contests — a fresh random serial
 // (each CQ is a different station). Called at session start and at every
 // contest QSO loop so the user works/copies a new station each time.
 void pickBotIdentity() {
-    String call = getRandomCall(0);                    // sets lastGeneratedCall*
-    const uint8_t cont = lastGeneratedCallContinent;
-    gBotZone = lastGeneratedCallCqZone;
+    // Name, QTH, weather, zone and summit / park follow the call (qso_content's placeOf): an OE6 is
+    // in Graz on OE/ST, a W6 in zone 3. A station whose country has no summits takes a park instead;
+    // the few without either (no POTA program) make way for another call.
+    String call;
+    QsoContent::Place place;
+    char ref[16] = "";
+    gActivity = random(2);
+    for (int tries = 0; tries < 20; tries++) {
+        call  = getRandomCall(0);                      // sets lastGeneratedCall*
+        place = QsoContent::placeOf(call.c_str(), gActivity == 0);
+        if (gActivity == 0 && QsoContent::pickSotaRef(place, ref, sizeof ref))
+            break;
+        if (QsoContent::pickPotaRef(place, ref, sizeof ref)) {
+            gActivity = 1;
+            break;
+        }
+    }
+    gBotZone = place.zone ? place.zone : lastGeneratedCallCqZone;
     if (gBotZone < 1 || gBotZone > 40) gBotZone = random(1, 41);
     call.toUpperCase();
     gActors.botCall  = call;
-    gActivity        = random(2);
-    gActors.botRef   = String(gActivity == 0 ? QsoContent::pickSotaRef(cont)
-                                             : QsoContent::pickPotaRef(cont));
-    gActors.botName  = String(QsoContent::pickName(cont));   // continent-matched
-    gActors.botQth   = String(QsoContent::pickQth(cont));    // continent-matched
+    gActors.botRef   = String(ref);
+    char buf[16];
+    QsoContent::pickName(place, buf, sizeof buf);  gActors.botName = String(buf);
+    QsoContent::pickQth(place, buf, sizeof buf);   gActors.botQth  = String(buf);
     gActors.botRig   = String(QsoContent::kRigs[random(QsoContent::kRigsCount)]);
     gActors.botAnt   = String(QsoContent::kAnts[random(QsoContent::kAntsCount)]);
-    gActors.botWx    = String(QsoContent::kWxs[random(QsoContent::kWxsCount)]);
+    QsoContent::pickWx(place, buf, sizeof buf);    gActors.botWx   = String(buf);
     gActors.botAge   = String(QsoContent::kAges[random(QsoContent::kAgesCount)]);
     gBotAlsoActivator = (random(100) < 15);
     gBotSerial       = random(1, 600);                 // random per station

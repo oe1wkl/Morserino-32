@@ -15,6 +15,7 @@
 //   %R  the sender's signal report, the same all QSO      %5  5nn, or 599
 //   %G  the QSO's greeting (gm, ga, ...)   %A  sota / pota   %S  s2s / p2p
 //   %P  the receiver's call up to its call-area digit (a contest partial)
+//   %Q  why the sender asks for a repeat (qsb, hvy qrn, ...), one per station and QSO
 //
 // Anything after the code in the same word is kept ("%P?" -> "dl2?").
 // Prosigns are their one-character codes: K = <sk>, N = <kn>, + = <ar>.
@@ -38,14 +39,15 @@ template <size_t N> inline const char* pick(const char* const (&a)[N]) { return 
 
 struct Station {
     char        call[18];
-    const char* name;           // the content pools are upper case: lowered as they are said
-    const char* qth;
-    const char* rig;
+    char        name[12];       // name, QTH, weather and reference: lower case, from qso_content (placeOf the call)
+    char        qth[16];
+    const char* rig;            // the rig, antenna and age pools are upper case: lowered as they are said
     const char* ant;
-    const char* wx;
+    char        wx[10];
     const char* age;
-    const char* ref;            // SOTA summit / POTA park: the activator's, or a chaser's who is out too (S2S/P2P)
+    char        ref[16];        // SOTA summit / POTA park: the activator's, or a chaser's who is out too (S2S/P2P)
     char        region[3];      // US state / Canadian province, from the call area; "" elsewhere
+    QsoContent::Place place;    // country, call-area region and CQ zone of the call
     uint8_t     continent;
     uint8_t     zone;           // CQ zone, the CQ WW exchange
     uint16_t    serial;         // this QSO's serial number, the WPX/Sprint exchange
@@ -58,37 +60,9 @@ void makePortable(char* call, size_t cap) {
     strncat(call, "/p", cap - strlen(call) - 1);
 }
 
-// A US or Canadian station's state / province, from its call area: what a POTA activator or
-// hunter gives as its QTH ("ur 5nn mo bk"). US calls follow their call area loosely since
-// vanity calls, but mostly still do. Leaves `out` empty for any other call. Delaware is
-// left out: its "de" would read as the procedural word ("ur 5nn de de bk").
-void regionOf(const char* call, char out[3]) {
-    static const char* const us[10] = {                     // two letters each, by call-area digit
-        "coiaksmnmonendsd", "ctmemanhrivt", "njny", "mdpadc", "alflgakyncsctnva",
-        "arlamsnmoktx", "ca", "azidmtnvorutwawy", "miohwv", "ilinwi" };
-    static const char* const ve[10] = { "", "ns", "qc", "on", "mb", "sk", "ab", "bc", "nt", "nb" };
-    out[0] = '\0';
-    size_t d = strcspn(call, "0123456789");
-    if (!call[d] || d == 0 || d > 2) return;
-    const int area = call[d] - '0';
-    const char c0 = call[0], c1 = d == 2 ? call[1] : ' ';
-    if (c0 == 'v' && (c1 == 'e' || c1 == 'a')) {              // VE / VA
-        if (ve[area][0]) memcpy(out, ve[area], 3);
-        return;
-    }
-    if (!(c0 == 'k' || c0 == 'n' || c0 == 'w' || (c0 == 'a' && c1 >= 'a' && c1 <= 'l')))
-        return;
-    if (c1 == 'l') { memcpy(out, "ak", 3); return; }          // KL7, AL7: Alaska
-    if (c1 == 'h') { if (area == 6 || area == 7) memcpy(out, "hi", 3); return; }   // KH6: Hawaii, the rest Pacific
-    if (c1 == 'p') return;                                    // KP4 and friends: the Caribbean
-    const char* list = us[area];
-    const long n = (long) strlen(list) / 2;
-    memcpy(out, list + 2 * random(n), 2);
-    out[2] = '\0';
-}
-
-// `other` is the occupier when `s` is to be its caller, else nullptr.
-void newStation(Station& s, const Station* other) {
+// `other` is the occupier when `s` is to be its caller, else nullptr. wantSota: where the call
+// area has several regions (US states), take one with summits - for a SOTA activator.
+void newStation(Station& s, const Station* other, bool wantSota = false) {
     for (int tries = 0; tries < 4; tries++) {
         qsoGenRandomCall(s.call, sizeof s.call, s.continent, s.zone);
         if (!other || strcmp(s.call, other->call) != 0)
@@ -100,18 +74,22 @@ void newStation(Station& s, const Station* other) {
     char* slash = strchr(s.call, '/');
     if (slash && (!other || chance(50)))
         *slash = '\0';
+    // Name, QTH, weather, state and zone follow the call: an OE6 is in Graz, a W6 in zone 3.
+    s.place = QsoContent::placeOf(s.call, wantSota);
+    if (s.place.zone)
+        s.zone = s.place.zone;
     if (s.zone == 0 || s.zone > 40)
         s.zone = between(1, 40);
-    s.name = QsoContent::pickName(s.continent);
+    QsoContent::pickName(s.place, s.name, sizeof s.name);
     if (other && strcmp(s.name, other->name) == 0)                 // two HANSes would make a confusing QSO
-        s.name = QsoContent::pickName(s.continent);
-    s.qth  = QsoContent::pickQth(s.continent);
+        QsoContent::pickName(s.place, s.name, sizeof s.name);
+    QsoContent::pickQth(s.place, s.qth, sizeof s.qth);
     s.rig  = QsoContent::kRigs[random(QsoContent::kRigsCount)];
     s.ant  = QsoContent::kAnts[random(QsoContent::kAntsCount)];
-    s.wx   = QsoContent::kWxs[random(QsoContent::kWxsCount)];
+    QsoContent::pickWx(s.place, s.wx, sizeof s.wx);
     s.age  = QsoContent::kAges[random(QsoContent::kAgesCount)];
-    s.ref  = "";
-    regionOf(s.call, s.region);
+    s.ref[0] = '\0';
+    QsoContent::stateOf(s.place, s.region, sizeof s.region);
     s.serial = 1;
 }
 
@@ -122,7 +100,10 @@ enum Step : uint8_t {
     ANSWER, REPORT_OCC, REPORT_CAL, INFO_OCC, INFO_CAL,             // Standard
     BYE_OCC, BYE_CAL, FINAL_OCC,
     EE_CAL,                                                         // the caller's "e e" back (Standard, SOTA/POTA)
+    S_CALLQ, S_CALL_RPT,                                            // Standard repeats: a half-copied call ("dl2? de ..."),
+    S_AGNQ_CAL, S_RPT_OCC, S_AGNQ_OCC, S_RPT_CAL,                   // a lost report ("sri qsb pse agn") and the report again
     C_CALL, C_AGN, C_CALL_AGN, C_EXCH_OCC, C_EXCH_CAL, C_TU,        // Contest
+    C_NRQ_CAL, C_NR_OCC, C_NRQ_OCC, C_NR_CAL,                       // ... a lost exchange ("nr?") and the number again
     P_CALL, P_AGN, P_CALL_AGN, P_REPORT_OCC, P_RST_Q, P_RST_RPT,    // SOTA/POTA
     P_REPORT_CAL, P_FINAL_OCC,
 };
@@ -130,7 +111,8 @@ enum Step : uint8_t {
 bool sentByCaller(Step s) {
     switch (s) {
         case ANSWER: case REPORT_CAL: case INFO_CAL: case BYE_CAL:
-        case C_CALL: case C_CALL_AGN: case C_EXCH_CAL:
+        case S_CALL_RPT: case S_AGNQ_CAL: case S_RPT_CAL:
+        case C_CALL: case C_CALL_AGN: case C_EXCH_CAL: case C_NRQ_CAL: case C_NR_CAL:
         case P_CALL: case P_CALL_AGN: case P_RST_Q: case P_REPORT_CAL: case EE_CAL:
             return true;
         default:
@@ -138,7 +120,11 @@ bool sentByCaller(Step s) {
     }
 }
 
-constexpr uint8_t MAX_STEPS = 16;
+constexpr uint8_t MAX_STEPS = 24;
+
+// Standard: what a station lost of its partner's report - all of it (asked for at once, in an over of
+// its own), or one item (asked for inside its next over, and repeated in the partner's next).
+enum Miss : uint8_t { MISS_NONE, MISS_ALL, MISS_NAME, MISS_QTH, MISS_RST };
 
 // ---- state --------------------------------------------------------------------------------
 
@@ -165,12 +151,20 @@ bool     gAckOut      = false;          // SOTA/POTA: ... and the activator ackn
 bool     gFinalQrz    = false;          // SOTA/POTA: the activator closes with "tu qrz?", not "e e"
 char     gRstOcc[4]   = "599";          // the reports the two stations give each other
 char     gRstCal[4]   = "599";
+Miss     gCalMiss     = MISS_NONE;      // Standard: what the caller lost of the occupier's report
+Miss     gOccMiss     = MISS_NONE;      // ... and the occupier of the caller's
+Miss     gOwedOcc     = MISS_NONE;      // an item the occupier was asked for and repeats in its next over
+Miss     gOwedCal     = MISS_NONE;      // ... and the caller
+const char* gWhyOcc   = "qsb";          // %Q: why a station asks for a repeat, the conditions at its end
+const char* gWhyCal   = "qsb";
+bool     gRefGiven    = false;          // SOTA/POTA: the activator's report named its summit / park
+bool     gAskRef      = false;          // ... it did not, and the hunter asks for it ("ref?"), not for the report
 
 Step     gSteps[MAX_STEPS];
 uint8_t  gStepCount   = 0;
 uint8_t  gStepIdx     = 0;              // the next step to build
 
-char     gOver[200];                    // the over being handed out
+char     gOver[256];                    // the over being handed out
 size_t   gOverLen     = 0;
 size_t   gOverPos     = 0;
 bool     gOverByCaller = false;
@@ -225,6 +219,7 @@ size_t expand(const char* code, const Station& me, const Station& you) {
         case 'A': append(gSota ? "sota" : "pota", 4, false);        return 1;
         case 'S': append(gSota ? "s2s" : "p2p", 3, false);          return 1;
         case 'P': appendPartial(you.call);                          return 1;
+        case 'Q': append(gOverByCaller ? gWhyCal : gWhyOcc, 8, false); return 1;
         case 'm':
         case 'y': {
             const Station& st = code[0] == 'm' ? me : you;
@@ -272,6 +267,44 @@ void say(const char* t) {
 // Wording and mix reviewed by Willi, 2026-12-08 (devdocs/random-qso/DESIGN.md) - he is the authority on
 // CW procedure (UX_CONVENTIONS §6).
 
+// Repeat requests (Willi, 2026-12-09): a station that lost one item of its partner's report asks for
+// it inside its next over, with its reason (%Q); the partner sends it again in the over after that.
+inline Miss itemOf(Miss m) { return m >= MISS_NAME ? m : MISS_NONE; }
+
+void askFor(Miss m) {
+    static const char* const name[] = { "sri %Q pse rpt ur name =", "pse rpt ur name =",
+                                        "sri %Q missed ur name pse rpt =", "ur name? =" };
+    static const char* const qth[]  = { "sri %Q pse rpt ur qth =", "pse rpt ur qth =",
+                                        "sri %Q missed ur qth pse rpt =", "ur qth? =" };
+    static const char* const rst[]  = { "sri %Q pse rpt rst =", "pse rpt rst =",
+                                        "sri %Q missed ur rprt pse rpt =", "rst? =" };
+    switch (m) {
+        case MISS_NAME: say(pick(name)); break;
+        case MISS_QTH:  say(pick(qth));  break;
+        case MISS_RST:  say(pick(rst));  break;
+        default: break;
+    }
+}
+
+void answerItem(Miss m) {
+    static const char* const name[] = { "name %mn %mn =", "name %mn %mn %mn =", "ok name %mn %mn =", "name is %mn %mn =" };
+    static const char* const qth[]  = { "qth %mq %mq =", "qth %mq %mq %mq =", "ok qth %mq %mq =", "qth is %mq %mq =" };
+    static const char* const rst[]  = { "ur rst %R %R =", "ur rst %R %R %R =", "ok ur rst %R %R =", "ur %R %R =" };
+    switch (m) {
+        case MISS_NAME: say(pick(name)); break;
+        case MISS_QTH:  say(pick(qth));  break;
+        case MISS_RST:  say(pick(rst));  break;
+        default: break;
+    }
+}
+
+// The item the sender of this over owes its partner, sent now (and no longer owed).
+void answerOwed(bool byCaller) {
+    Miss& owed = byCaller ? gOwedCal : gOwedOcc;
+    answerItem(owed);
+    owed = MISS_NONE;
+}
+
 void overStandard(Step s) {
     switch (s) {
         case CQ: {
@@ -294,30 +327,46 @@ void overStandard(Step s) {
                                                      "tnx fer ur call =", "r %G om tnx fer call =" };
             static const char* const thanksCal[] = { "r %G %yn es tnx fer rprt =", "r r tnx %yn fer fb rprt =",
                                                      "fb %yn tnx fer rprt =", "%G dr %yn tnx fer rprt =" };
+            static const char* const thanksNoName[] = { "r %G om es tnx fer rprt =", "r r tnx fer fb rprt =",  // the name was lost
+                                                        "%G om tnx fer rprt =", "r %G es tnx fer rprt =" };
+            static const char* const thanksNoRst[]  = { "r %G %yn =", "r r %G dr %yn =", "%G %yn es tnx =" }; // ... the report
             static const char* const rst[]  = { "ur rst %R %R =", "ur rst %R %R =", "ur %R %R =", "rst %R %R =" };
             static const char* const name[] = { "name %mn %mn =", "name %mn %mn =", "op %mn %mn =", "name hr %mn %mn =" };
             static const char* const qth[]  = { "qth %mq %mq =", "qth %mq %mq =", "qth hr %mq %mq =", "qth is %mq %mq =" };
             static const char* const end[]  = { "hw? %yc de %mc k", "hw cpy? %yc de %mc k",   // <kn> 2 in 4 (Willi)
                                                 "hw cpy? %yc de %mc N", "hw? %yc de %mc N" };
+            const Miss ask = s == REPORT_CAL ? itemOf(gCalMiss) : MISS_NONE;   // the caller lost a piece of the report
+            const bool askFirst = chance(60);
             say("%yc de %mc =");
-            say(s == REPORT_OCC ? pick(thanksOcc) : pick(thanksCal));
+            if (s == REPORT_OCC)        say(pick(thanksOcc));
+            else if (ask == MISS_NAME)  say(pick(thanksNoName));
+            else if (ask == MISS_RST)   say(pick(thanksNoRst));
+            else                        say(pick(thanksCal));
+            if (askFirst) askFor(ask);
             say(pick(rst));
             if (chance(70)) { say(pick(name)); say(pick(qth)); }
             else            { say(pick(qth));  say(pick(name)); }
+            if (!askFirst) askFor(ask);
+            if (ask) gOwedOcc = ask;                                // the occupier repeats it in its next over
             say(pick(end));
             break;
         }
         case INFO_OCC:
         case INFO_CAL: {
             static const char* const ack[] = { "r fb %yn =", "r r %yn tnx fer info =", "r ok %yn =", "fb %yn =" };
+            static const char* const ackNoName[] = { "r fb om =", "r r tnx fer info =", "r ok =", "fb om =" };
             static const char* const rig[] = { "rig %mr =", "rig hr %mr =", "rig hr is %mr =" };
             static const char* const ant[] = { "ant %ma =", "ant is %ma =", "ant hr %ma =" };
             static const char* const wx[]  = { "wx %mw =", "wx hr %mw =", "wx is %mw =" };
             static const char* const age[] = { "age %mg =", "age hr %mg =" };
             static const char* const end[] = { "hw? %yc de %mc k", "%yc de %mc k",            // <kn> 2 in 4 (Willi)
                                                "hw? %yc de %mc N", "%yc de %mc N" };
+            const Miss ask = s == INFO_OCC ? itemOf(gOccMiss) : MISS_NONE;     // the occupier lost a piece of the report
             say("%yc de %mc =");
-            say(pick(ack));
+            say(ask == MISS_NAME ? pick(ackNoName) : pick(ack));
+            answerOwed(s == INFO_CAL);                              // what the partner asked for in its last over
+            askFor(ask);
+            if (ask) gOwedCal = ask;
             say(pick(rig));
             if (chance(90)) say(pick(ant));
             if (chance(80)) say(pick(wx));
@@ -333,6 +382,7 @@ void overStandard(Step s) {
                                                   "r r tnx fer qso %yn =" };
             static const char* const bye[]    = { "73 es gl =", "vy 73 =", "73 es gd dx =", "73 73 =" };
             say("%yc de %mc =");
+            answerOwed(s == BYE_CAL);                               // asked for in the report, and no info round between
             say(s == BYE_OCC ? pick(tnxOcc) : pick(tnxCal));
             if (chance(45)) say("hpe cuagn =");
             say(pick(bye));
@@ -343,6 +393,39 @@ void overStandard(Step s) {
             static const char* const stay[]  = { "e e", "tu e e", "73 e e", "tu 73 e e" };
             static const char* const leave[] = { "73 %yc qsy e e", "tu 73 qsy e e", "tu 73 qrt e e", "73 es gl qsy e e" };
             say(gLeaving ? pick(leave) : pick(stay));
+            break;
+        }
+        case S_CALLQ: {                                             // the occupier half copied the answer to its CQ
+            static const char* const t[] = { "%P? %P? de %mc k", "%P? de %mc k", "qrz? de %mc k", "%P? pse rpt ur call k" };
+            say(pick(t));
+            break;
+        }
+        case S_CALL_RPT: {
+            static const char* const t[] = { "%yc de %mc %mc %mc k", "%yc de %mc %mc k", "de %mc %mc %mc k" };
+            say(pick(t));
+            break;
+        }
+        case S_AGNQ_CAL:                                            // a whole report lost
+        case S_AGNQ_OCC: {
+            static const char* const t[] = { "sri %Q pse agn %yc de %mc k", "%yc de %mc sri %Q pse rpt k",
+                                             "pse agn %yc de %mc k", "sri %Q pse agn k" };
+            say(pick(t));
+            break;
+        }
+        case S_RPT_OCC:                                             // ... and sent again, the essentials only
+        case S_RPT_CAL: {
+            static const char* const ok[]   = { "ok ok =", "r r ok =", "ok =" };
+            static const char* const rst[]  = { "ur rst %R %R =", "ur rst %R %R %R =", "rst %R %R =" };
+            static const char* const name[] = { "name %mn %mn =", "name %mn %mn %mn =", "op %mn %mn =" };
+            static const char* const qth[]  = { "qth %mq %mq =", "qth %mq %mq %mq =" };
+            static const char* const end[]  = { "hw cpy? %yc de %mc k", "hw now? %yc de %mc k",
+                                                "hw? %yc de %mc N", "%yc de %mc k" };
+            say("%yc de %mc =");
+            say(pick(ok));
+            say(pick(rst));
+            say(pick(name));
+            say(pick(qth));
+            say(pick(end));
             break;
         }
         default: break;
@@ -370,6 +453,19 @@ void overContest(Step s) {
             static const char* const stay[]  = { "tu %mc", "tu %mc", "tu %mc test", "tu" };
             static const char* const leave[] = { "tu qrt", "tu %mc qsy", "tu 73 qrt" };
             say(gLeaving ? pick(leave) : pick(stay));
+            break;
+        }
+        case C_NRQ_CAL:                                             // the exchange lost: ask for the number
+        case C_NRQ_OCC: {
+            static const char* const serial[] = { "nr?", "nr?", "agn?", "?" };
+            static const char* const zone[]   = { "agn?", "agn?", "nr?", "?" };
+            say(gRunContestType ? pick(serial) : pick(zone));
+            break;
+        }
+        case C_NR_OCC:                                              // ... and get it again, twice, uncut (buildOver)
+        case C_NR_CAL: {
+            static const char* const t[] = { "%mx %mx", "%mx %mx", "%5 %mx %mx", "%mx %mx %mx" };
+            say(pick(t));
             break;
         }
         default: break;
@@ -432,21 +528,25 @@ void overSotaPota(Step s) {
             else if (!gBusy && chance(60))    say(pick(greet));
             else if (chance(60))              say("tu");
             say(chance(85) ? "ur %R %R" : "ur %R");
+            gRefGiven = false;
             if (chance(55)) {                                       // often its summit, park or state as well
-                if (gSota || chance(50)) say(pick(ref));
-                else                     say(pick(where));
+                gRefGiven = gSota || chance(50);
+                say(gRefGiven ? pick(ref) : pick(where));
             }
             say("bk");
             break;
         }
-        case P_RST_Q: {
-            static const char* const t[] = { "rst?", "rst?", "agn?", "rpt rst?" };
-            say(pick(t));
+        case P_RST_Q: {                                             // the hunter lost the report - or never got the reference
+            static const char* const rst[] = { "rst?", "rst?", "agn?", "rpt rst?" };
+            static const char* const ref[] = { "ref?", "ref?", "pse ref?" };
+            gAskRef = !gRefGiven && chance(50);
+            say(gAskRef ? pick(ref) : pick(rst));
             break;
         }
         case P_RST_RPT: {
-            static const char* const t[] = { "ur %R %R bk", "%R %R bk", "%R %R %R bk", "r ur %R %R bk" };
-            say(pick(t));
+            static const char* const rst[] = { "ur %R %R bk", "%R %R bk", "%R %R %R bk", "r ur %R %R bk" };
+            static const char* const ref[] = { "ref %mf %mf bk", "%mf %mf bk", "r ref %mf %mf bk", "ref %mf %mf %mf bk" };
+            say(gAskRef ? pick(ref) : pick(rst));
             break;
         }
         case P_REPORT_CAL: {
@@ -475,6 +575,30 @@ void overSotaPota(Step s) {
     }
 }
 
+// How hard a station copies its partner, judged by the report it gives: 1 for a strong signal,
+// 2 for a fair one, 3 for a weak or hard to read one. It multiplies the chance of a repeat request.
+int copyWeight(const char rst[4]) {
+    const char s = rst[1] == 'n' ? '9' : rst[1];
+    if (rst[0] < '5' || s <= '5') return 3;
+    return s <= '7' ? 2 : 1;
+}
+
+// What a station lost of its partner's report: all of it with allPermille * weight, one item with
+// itemPermille * weight (only when `items` - it can be asked for in a later over).
+Miss pickMiss(int weight, int allPermille, int itemPermille, bool items) {
+    static const Miss item[] = { MISS_NAME, MISS_NAME, MISS_QTH, MISS_QTH, MISS_RST };
+    const long r = random(1000);
+    if (r < allPermille * weight)                           return MISS_ALL;
+    if (items && r < (allPermille + itemPermille) * weight) return item[random((long) (sizeof item / sizeof item[0]))];
+    return MISS_NONE;
+}
+
+// %Q - QSB, QRM or QRN at the station's end; "hvy" only where it gives a fair or weak report.
+const char* whyRepeat(int weight) {
+    static const char* const t[] = { "qsb", "qrm", "qrn", "hvy qsb", "hvy qrm", "hvy qrn" };
+    return t[random(weight > 1 ? 6 : 3)];
+}
+
 // A report, as one station gives it. SOTA/POTA: 599 almost always as 5nn, other 9s often cut too.
 void pickRst(char out[4]) {
     static const char* const rstRagchew[] = { "599", "599", "599", "589", "579", "579", "569", "559", "549", "449", "479" };
@@ -493,7 +617,7 @@ void buildOver(Step s) {
     gOver[0] = '\0';
     gOverByCaller = sentByCaller(s);
     gOver5nn = chance(85) ? "5nn" : "599";
-    gOverCut = chance(50);
+    gOverCut = chance(50) && s != C_NR_OCC && s != C_NR_CAL;    // a number asked for goes out in full
 
     if (s == QRL) {
         say(chance(35) ? "qrl? de %mc" : "qrl?");
@@ -517,9 +641,31 @@ void push(Step s) {
         gSteps[gStepCount++] = s;
 }
 
+// A summit (gSota) or park reference for `s`, from its own country or region; false when it has none.
+bool pickRef(Station& s) {
+    return gSota ? QsoContent::pickSotaRef(s.place, s.ref, sizeof s.ref)
+                 : QsoContent::pickPotaRef(s.place, s.ref, sizeof s.ref);
+}
+
 // Somebody new takes the frequency, for a run of QSOs.
 void newOccupier() {
-    newStation(gOcc, nullptr);
+    if (gType == SOTA_POTA) {
+        // An activator from a country with summits (or parks): the reference must fit its call.
+        // Nearly every country has POTA parks; after a few draws without either, take a park.
+        gSota = chance(50);
+        for (int tries = 0; ; tries++) {
+            newStation(gOcc, nullptr, gSota);
+            if (pickRef(gOcc))
+                break;
+            if (tries == 8)
+                gSota = false;
+            if (tries == 40) {                                  // not reached with any Calls Region
+                strcpy(gOcc.ref, "us-0001");
+                break;
+            }
+        }
+    } else
+        newStation(gOcc, nullptr);
     gRunContestType = gContestType;
     switch (gType) {
         case STANDARD: {
@@ -533,12 +679,10 @@ void newOccupier() {
             break;
         case SOTA_POTA:
             gStintLeft = between(3, 8);
-            gSota = chance(50);
             gBusy = chance(50);
             gPrevQrz = false;
             if (gSota || chance(30))
                 makePortable(gOcc.call, sizeof gOcc.call);
-            gOcc.ref = gSota ? QsoContent::pickSotaRef(gOcc.continent) : QsoContent::pickPotaRef(gOcc.continent);
             break;
     }
     gStintStart = true;
@@ -552,24 +696,59 @@ void startQso() {
     gLeaving = (gStintLeft == 1);
     gStintLeft--;
 
-    newStation(gCal, &gOcc);
+    if (gType == SOTA_POTA) {
+        // A hunter who is out too (S2S/P2P) needs a summit / park of its own country.
+        gChaserOut = chance(15);
+        for (int tries = 0; ; tries++) {
+            newStation(gCal, &gOcc, gChaserOut && gSota);
+            if (!gChaserOut || pickRef(gCal))
+                break;
+            if (tries == 8) {
+                gChaserOut = false;
+                break;
+            }
+        }
+    } else
+        newStation(gCal, &gOcc);
     gCallerStep = chance(50) ? 1 : -1;
     static const char* const greetings[] = { "gm", "ga", "ge", "gd" };
     gGreeting = pick(greetings);
     gStepCount = gStepIdx = 0;
     pickRst(gRstOcc);
     pickRst(gRstCal);
+    // Repeat requests come more often from the station that gives the weaker report (Willi, 2026-12-09).
+    // gRstOcc is what the occupier makes of the caller's signal, gRstCal the other way round.
+    const int copyOcc = copyWeight(gRstOcc), copyCal = copyWeight(gRstCal);
+    gWhyOcc = whyRepeat(copyOcc);
+    gWhyCal = whyRepeat(copyCal);
+    gCalMiss = gOccMiss = gOwedOcc = gOwedCal = MISS_NONE;
+    gRefGiven = gAskRef = false;
 
     switch (gType) {
-        case STANDARD:
+        case STANDARD: {
+            // Per QSO, with a 599 / 579 / 449 report (weight 1 / 2 / 3): the occupier asks for the caller's
+            // call 4 / 8 / 12 %; the caller asks for the whole report 2.5 / 5 / 7.5 %, for one item of it
+            // 5 / 10 / 15 %; the occupier for the caller's whole report 1.5 / 3 / 4.5 %, for one item
+            // 4 / 8 / 12 % of the QSOs with an info round (it asks there).
+            const bool info = chance(45);                       // a longer QSO
+            gCalMiss = pickMiss(copyCal, 25, 50, true);
+            gOccMiss = pickMiss(copyOcc, 15, 40, info);
+            if (gOccMiss == MISS_ALL && itemOf(gCalMiss))       // a request inside a lost report is lost with it
+                gCalMiss = MISS_NONE;
             if (gStintStart) { push(QRL); if (chance(30)) push(QRL); }
             push(CQ);
             if (chance(25)) push(CQ);                           // nobody answered the first one
-            push(ANSWER); push(REPORT_OCC); push(REPORT_CAL);
-            if (chance(45)) { push(INFO_OCC); push(INFO_CAL); } // a longer QSO
+            push(ANSWER);
+            if (random(1000) < 40 * copyOcc) { push(S_CALLQ); push(S_CALL_RPT); }
+            push(REPORT_OCC);
+            if (gCalMiss == MISS_ALL) { push(S_AGNQ_CAL); push(S_RPT_OCC); }
+            push(REPORT_CAL);
+            if (gOccMiss == MISS_ALL) { push(S_AGNQ_OCC); push(S_RPT_CAL); }
+            if (info) { push(INFO_OCC); push(INFO_CAL); }
             push(BYE_OCC); push(BYE_CAL); push(FINAL_OCC);
             if (chance(50)) push(EE_CAL);                       // the caller answers the occupier's e e (Willi)
             break;
+        }
         case CONTEST:
             gOcc.serial = gNextSerial++;
             gCal.serial = between(1, 999);
@@ -581,22 +760,23 @@ void startQso() {
                 push(CQ);                                       // otherwise the next caller is already there
             push(C_CALL);
             if (chance(15)) { push(C_AGN); push(C_CALL_AGN); }
-            push(C_EXCH_OCC); push(C_EXCH_CAL); push(C_TU);
+            push(C_EXCH_OCC);
+            if (chance(6)) { push(C_NRQ_CAL); push(C_NR_OCC); } // the caller lost the number ...
+            push(C_EXCH_CAL);
+            if (chance(6)) { push(C_NRQ_OCC); push(C_NR_CAL); } // ... or the run station did
+            push(C_TU);
             break;
         case SOTA_POTA:
-            gChaserOut = chance(15);
             gAckOut    = gChaserOut && chance(50);
             gFinalQrz  = gBusy && !gLeaving && chance(70);
-            if (gChaserOut) {
+            if (gChaserOut)
                 makePortable(gCal.call, sizeof gCal.call);
-                gCal.ref = gSota ? QsoContent::pickSotaRef(gCal.continent) : QsoContent::pickPotaRef(gCal.continent);
-            }
             if (gStintStart) { push(QRL); push(CQ); if (chance(25)) push(CQ); }
             else if (!gPrevQrz && chance(60)) push(CQ);         // after "tu qrz?" the next hunter is already there
             push(P_CALL);
             if (chance(gBusy ? 20 : 8)) { push(P_AGN); push(P_CALL_AGN); }
             push(P_REPORT_OCC);
-            if (chance(8)) { push(P_RST_Q); push(P_RST_RPT); }
+            if (random(1000) < 50 * copyCal) { push(P_RST_Q); push(P_RST_RPT); }  // 5 / 10 / 15 % (was 8 %)
             push(P_REPORT_CAL); push(P_FINAL_OCC);
             if (!gFinalQrz && chance(50)) push(EE_CAL);         // the hunter's "73 e e" (Willi: half the time)
             gPrevQrz = gFinalQrz;

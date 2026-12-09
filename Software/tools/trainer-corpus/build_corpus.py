@@ -5,7 +5,9 @@ document (devdocs/training-addon/CORPUS_REVIEW.md) from:
   tier_b_en.txt     plain-language phrases, one per line (authored, Willi reviews)
   tier_c_en.txt     QSO lines with [SLOT]s, and @pool lines for the slots the firmware has no pool for
   english_words.h   the common-words list (FrequencyWords, CC BY-SA 4.0; tier A: words and word chains), frequency order
-  qso_content.h     the QSO Bot's pools: names, QTHs, rigs, antennas, weather, ages, SOTA/POTA refs
+  qso_countries.h   names, towns, summits and parks per country and call-area region (generated from
+                    Software/tools/qso-content/, shared with the QSO Bot and Random QSO)
+  qso_content.cpp   rigs, antennas, ages and weather
   MorsePreferences.h  the four Koch sequences, for the coverage table
 
 Run it after editing either text file:   python3 build_corpus.py
@@ -66,22 +68,54 @@ def read_words():
     return out
 
 def read_pools():
-    t = (FW / 'qso_content.h').read_text(encoding='utf-8')
-    masks = {k: int(v, 16) for k, v in re.findall(r'#define (CONT_[A-Z]{2})\s+(0x[0-9A-Fa-f]+)', t)}
-    def cont_array(name):
-        body = re.search(r'kNAME\[\] = \{(.*?)\n\};'.replace('NAME', name), t, re.S).group(1)
-        out = []
-        for v, m in re.findall(r'\{ *"([^"]+)", *([A-Z_|]+) *\}', body):
-            out.append([v.lower(), sum(masks[x] for x in m.split('|'))])
-        return out
+    """-> (pools, places). pools: every value of each slot, for the strict filter (rigs, antennas, ages and
+    weather from qso_content.cpp; names, towns, summits and parks from qso_countries.h - a summit or park
+    region stands for itself with number 1). places: what the engine's fill() picks from, so a name, town,
+    weather, summit and park fit each other and the call (as in qso_content.cpp's placeOf())."""
+    cpp = (FW / 'qso_content.cpp').read_text(encoding='utf-8')
     def plain_array(name):
-        body = re.search(r'kNAME\[\] = \{(.*?)\n\};'.replace('NAME', name), t, re.S).group(1)
+        body = re.search(r'\b%s\[\] = \{(.*?)\n *\};' % name, cpp, re.S).group(1)
         return [v.lower() for v in re.findall(r'"([^"]+)"', body)]
-    return {
-        'NAME': cont_array('Names'), 'QTH': cont_array('Qths'),
-        'SOTA': cont_array('SotaRefs'), 'POTA': cont_array('PotaRefs'),
-        'RIG': plain_array('Rigs'), 'ANT': plain_array('Ants'), 'WX': plain_array('Wxs'), 'AGE': plain_array('Ages'),
-    }, {k.replace('CONT_', '').lower(): v for k, v in masks.items()}
+    h = (FW / 'qso_countries.h').read_text(encoding='utf-8')
+    def block(name):
+        return re.search(r'\b%s\[[A-Z_]+\] = \{(.*?)\n\};' % name, h, re.S).group(1)
+    groups = {}
+    for line in re.findall(r'"([a-z]{2} [a-z ]+)"', block('kQsoNameGroups')):
+        groups[line[:2]] = line[3:].split()
+    def splitw(x):
+        return x.split() if x else []
+    countries = []
+    for text in re.findall(r'^ +"([^"]*)",', block('kQsoCountries'), re.M):
+        flags, names, qth, sota, pota = text.split('|')
+        countries.append([flags, splitw(names), splitw(qth), splitw(sota), pota])
+    regions = []
+    for c, z, text in re.findall(r'\{ *(\d+), *(\d+), *"([^"]*)" *\}', block('kQsoRegions')):
+        pfx, state, names, qth, sota = text.split('|')
+        regions.append([int(c), int(z), splitw(pfx), state, splitw(names), splitw(qth), splitw(sota)])
+    prefix_country = [int(x) for x in re.findall(r'\d+', block('kQsoPrefixCountry'))]
+    exceptions = [[int(e), a, int(c), int(z)] for e, c, a, z in
+                  re.findall(r"\{ *(\d+), *(\d+), *'(\d)', *(\d+) *\}", block('kQsoPrefixExceptions'))]
+    n = {k: int(v) for k, v in re.findall(r'#define (QSO_[A-Z_]+) +(\d+)\b', h)}
+    if (len(countries), len(regions), len(prefix_country), len(exceptions)) != \
+            (n['QSO_COUNTRY_COUNT'], n['QSO_REGION_COUNT'], n['QSO_PREFIX_ENTRIES'], n['QSO_EXCEPTION_COUNT']):
+        sys.exit('build_corpus.py: qso_countries.h did not read back whole')
+    def uniq(xs):
+        seen, out = set(), []
+        for x in xs:
+            if x not in seen:
+                seen.add(x); out.append(x)
+        return out
+    sotas = [t.split(':')[0] for c in countries for t in c[3]] + [t.split(':')[0] for r in regions for t in r[6]]
+    pools = {
+        'NAME': uniq(x for g in groups.values() for x in g),
+        'QTH': uniq([x for c in countries for x in c[2]] + [x for r in regions for x in r[5]]),
+        'SOTA': uniq(t + '-001' for t in sotas),
+        'POTA': uniq(c[4].split(':')[0] + '-0001' for c in countries if c[4]),
+        'RIG': plain_array('kRigs'), 'ANT': plain_array('kAnts'), 'WX': plain_array('wx'), 'AGE': plain_array('kAges'),
+    }
+    places = {'names': groups, 'countries': countries, 'regions': regions,
+              'prefixCountry': prefix_country, 'exceptions': exceptions}
+    return pools, places
 
 def read_prefixes():
     """callsign_prefixes.h -> [[prefix (lower case), continent mask, CQ zone, weight, common (0/1),
@@ -240,7 +274,7 @@ def main():
     check_only = '--check' in sys.argv
     problems = []
     words = read_words()
-    pools, continents = read_pools()
+    pools, places = read_pools()
     seqs = read_sequences()
 
     # tier C: @pool lines first (pools the firmware has none for), then the templates
@@ -321,8 +355,9 @@ def main():
             'willi': 'a phrase list generated with Google Gemini, supplied by Willi, OE1WKL',
             'realqsos': 'from RealQSOs.TXT by Bill, G0ELZ, and Gordon, G3DVW (SK), used with Bill\'s permission',
         },
-        'continents': continents,
         'pools': all_pools,
+        'places': places,
+        'placesSource': 'qso_countries.h (Software/tools/qso-content/): name groups, countries [flags, name groups, towns, SOTA regions, POTA program:parks], call-area regions [country, CQ zone, prefixes, state, name groups, towns, SOTA regions], the country of each prefix-table entry and the entry + digit exceptions [entry, digit, country, zone] - for fill(), as the firmware\'s placeOf()',
         'prefixes': read_prefixes(),
         'prefixesSource': 'callsign_prefixes.h (prefix, continent mask, CQ zone, weight, common, call-area digit weights 0-9 in hex), for the trainer\'s copy of getRandomCall()',
         'phrases': phrases,
@@ -460,7 +495,8 @@ def review_doc(corpus, seqs, stats):
     L.append('#### Slots\n')
     L.append('| Slot | Values |')
     L.append('|---|---|')
-    L.append('| `[CALL]`, `[CALL2]` | generated like the M32 does (`getRandomCall()`), continent-tagged |')
+    L.append('| `[CALL]`, `[CALL2]` | generated like the M32 does (`getRandomCall()`) |')
+    L.append('| (place) | `[NAME]` `[QTH]` `[WX]` `[SOTA]` `[POTA]` fit one country - the call\'s, or a hidden one - and its call-area region (qso_countries.h); a summit or park gets a random number of its region or program |')
     for k in sorted(pools):
         vals = [v[0] if isinstance(v, list) else v for v in pools[k]]
         L.append('| `[%s]` | %s |' % (k, ' '.join(vals)))

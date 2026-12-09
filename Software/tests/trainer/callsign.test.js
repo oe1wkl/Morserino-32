@@ -9,6 +9,7 @@ const path = require('path');
 const E = require(path.join(__dirname, '..', '..', 'Utilities', 'm32_trainer_engine.js'));
 const corpus = require(path.join(__dirname, '..', '..', 'Utilities', 'm32_trainer_corpus.json'));
 const fixture = require('./fixtures/random_calls.json');
+const places = require('./fixtures/call_places.json');
 const MASKS = [0x7F, 0x01, 0x02, 0x04, 0x08, 0x10, 0x20];      // getContinentMask(), prefs 0..6
 
 test('randomCall() makes the firmware\'s calls for the same random numbers', () => {
@@ -85,4 +86,17 @@ test('the call-area digit follows the table\'s weights, and only learned digits 
   const r = E.randomCall(table, { rng, active: ['o', 'e', 'a', '0'] });
   assert.equal(r.continent, 0x7F);
   assert.match(r.call, /^[oea]0[oea]+$/, r.call);
+});
+
+test('prefixEntryOf() and placeOf() find the firmware\'s prefix entry, country and CQ zone for each call', () => {
+  assert.ok(places.length >= 4000);
+  for (const [call, entry, area, country, zone] of places) {
+    const e = E.prefixEntryOf(corpus.prefixes, call);
+    assert.deepEqual(e ? [e.index, e.area] : [-1, ''], [entry, area], call);
+    if (entry < 0) continue;
+    const p = E.placeOf(corpus.places, corpus.prefixes, call, E.mulberry32(1));
+    assert.equal(p.country, country, call);
+    if (p.region < 0) assert.equal(p.zone, zone, call);
+    else assert.equal(p.zone, corpus.places.regions[p.region][1], call);
+  }
 });

@@ -34,12 +34,14 @@ comments, suggestions, criticism, reviews, blog entries, Youtube videos
 and other means–to making the Morserino-32 a successful and
 outstanding product. Among the many contributors, one deserves special mention: Hari, OE6HKE — without him the M32 Pocket wouldn't exist!
 
-<!-- WHATSNEW:BEGIN en=c52cbf1e9574 v=10 -->
+<!-- WHATSNEW:BEGIN en=e9b6894742bb v=10 -->
 What is new in Version 10?
 
 **V 10.0.1**
 
--   **CW Generator** has a new entry, **Random QSO**: you listen in on a band. Two stations work each other, with signal reports, names, QTHs and the usual abbreviations and pro signs. One of them holds the frequency for a while, so you hear it again and again while its partners change, until it says that it is leaving (*qsy* or *qrt*) and somebody else takes the frequency, often after asking *qrl?*. Choose the kind of traffic in the submenu: **SOTA/POTA**, **Standard** (the longer QSOs also with rig, antenna, weather and age) or **Contest** (exchange as set with **Contest Type**). The station holding the frequency is heard at your **Tone Pitch**, its partner one step higher or lower, and each transmission starts on a new line of the display. **Length Calls**, **Calls Region** and **Call Prefixes** apply to the call signs. **Max \# of Words** still counts words, but a run never ends in the middle of a QSO: it ends after the QSO in which the limit is reached.
+-   **CW Generator** has a new entry, **Random QSO**: you listen in on a band. Two stations work each other, with signal reports, names, QTHs and the usual abbreviations and pro signs. One of them holds the frequency for a while, so you hear it again and again while its partners change, until it says that it is leaving (*qsy* or *qrt*) and somebody else takes the frequency, often after asking *qrl?*. Choose the kind of traffic in the submenu: **SOTA/POTA**, **Standard** (the longer QSOs also with rig, antenna, weather and age) or **Contest** (exchange as set with **Contest Type**). The station holding the frequency is heard at your **Tone Pitch**, its partner one step higher or lower, and each transmission starts on a new line of the display. **Length Calls**, **Calls Region** and **Call Prefixes** apply to the call signs. **Max \# of Words** still counts words, but a run never ends in the middle of a QSO: it ends after the QSO in which the limit is reached. What a station says about itself fits its call sign: its name, QTH, weather and summit or park come from its own country, and for US, Canadian, Japanese, Australian, New Zealand and Austrian calls from its call area – a W6 is in California and sends CQ zone 3, an OE6 is in Styria. As on the air, a station sometimes loses part of a transmission to QSB, QRM or QRN and asks for it again – a half-copied call (*dl2?*), the name, QTH or report (*sri qsb pse rpt ur name*), the whole transmission (*pse agn*), the contest number (*nr?*) or the summit or park (*ref?*) – and its partner repeats it; the weaker the signal, the more often.
+-   **QSO Bot**: the bot's name, QTH, weather and summit or park now fit its call sign in the same way – they come from its own country, and for US, Canadian, Japanese, Australian, New Zealand and Austrian calls from its call area, which also gives its CQ zone in a CQ WW contest. Until now they were only matched to the continent, so a German call could give Warsaw as its QTH, and a station in Nairobi could report snow.
+-   **M32 Trainer**: in a QSO phrase, the name, town, weather and summit or park come from one country – the sending station's when the phrase has a call sign – so a phrase no longer pairs a Japanese name with a town in Peru.
 
 **V 10.0**
 
@@ -916,7 +918,19 @@ You can choose between the following at the second level of the menu:
     to the station on the frequency and the one calling it is a little
     off. Each transmission starts on a new line of the display. The call
     signs follow the preferences **Length Calls**, **Calls Region** and
-    **Call Prefixes**. **Max \# of Words** still counts words, but a run
+    **Call Prefixes**, and what a station says about itself fits its call
+    sign: its name, QTH, weather and summit or park come from its own
+    country, and for US, Canadian, Japanese, Australian, New Zealand and
+    Austrian calls from its call area – a W6 is in California, sends CA
+    as its state in a POTA contact and zone 3 in a contest, an OE6 is in
+    Styria and activates OE/ST summits. As on the air, a station
+    sometimes loses part of a transmission to QSB, QRM or QRN and asks
+    for it again – a call it copied only in part (*dl2?*), the name, QTH
+    or report (*sri qsb pse rpt ur name*), the whole transmission
+    (*pse agn*), the contest number (*nr?*) or the summit or park
+    (*ref?*) – and its partner repeats it, often two or three times. The
+    weaker the report a station gives, the more often it asks.
+    **Max \# of Words** still counts words, but a run
     never ends in the middle of a QSO: the Morserino finishes the QSO in
     which the limit is reached, and then sends the closing "+". If you
     pause in the middle of a transmission, that transmission starts again
@@ -2215,8 +2229,9 @@ use the full callsign framing.
 
 The bot plays a summit or park activation. If it calls CQ, it is the
 activator and sends a summit/park reference chosen to match the country of
-its callsign (`oe/st-002` for an Austrian call, `w6/ss-001` for a US call,
-and so on); you call in as the chaser and exchange signal reports. If **you**
+its callsign – for US, Canadian, Japanese, Australian, New Zealand and
+Austrian calls also its call area (`oe/st-002` for an OE6 call, `w6/ss-001`
+for a W6 call, `at-0123` for an Austrian park, and so on); you call in as the chaser and exchange signal reports. If **you**
 call CQ, you are the activator and the bot chases you. Occasionally the bot
 that answers your CQ turns out to be an activator too, and sends its own
 reference — a Summit-to-Summit / Park-to-Park contact (it can even be
@@ -2227,7 +2242,8 @@ when it is done.
 
 This is a full "rag-chew"-style rubber-stamp QSO in three rounds: first
 signal report, name and QTH; then station details (rig, antenna, weather,
-age); then the sign-off. The bot sends realistic details of its own and
+age); then the sign-off. The bot sends realistic details of its own – name,
+QTH and weather fit its callsign's country (and call area, as above) – and
 copies yours. It parses your information from the **field keywords** — `name`,
 `qth`, `rig`, `ant`, `wx`, `age` — so it does not matter whether you separate
 them with `=`, with `es`, or with nothing at all, and values may be more than
@@ -2240,7 +2256,8 @@ before going on.
 
 Contest practice is a continuous session of very short QSOs. Set **Contest
 Type** first: **CQ WW** exchanges a signal report plus CQ zone (the bot uses
-the real zone for its callsign's country), **WPX/Sprint** exchanges a signal
+the real zone for its callsign's country – and call area, so a W6 sends 3 and a
+VK6 29), **WPX/Sprint** exchanges a signal
 report plus a serial number. As soon as one QSO finishes, the running station
 calls CQ again — if the bot is running it calls CQ with a new callsign; if you
 are running, a new station answers your next CQ. The session keeps going as

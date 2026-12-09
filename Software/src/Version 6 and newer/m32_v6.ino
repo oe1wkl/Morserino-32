@@ -2676,6 +2676,58 @@ String getRandomPrefix() {      //// a random prefix (oe3, kd9, vk2): the start 
     return String(pfx);
 }
 
+// The prefix-table entry a call sign comes from, for qso_content's placeOf() (the country, region and CQ zone
+// of a Random QSO station or the QSO Bot): the longest base prefix the call starts with - followed by a
+// call-area digit, unless the entry is a whole prefix (3B8, KH6) - and among the entries of one base (UA in
+// Europe and in Asia) the one that draws that digit. *area = the digit ('\0' for a whole prefix), *zone = the
+// entry's CQ zone; -1 when no entry fits.
+int prefixEntryOf(const char* call, char* area, uint8_t* zone) {
+    const int len = strlen(call);
+    char pfx[5];
+    uint8_t cont, weight, flags;
+    for (int n = 4; n >= 1; n--) {
+        if (n > len)
+            continue;
+        int fallback = -1;
+        for (int i = 0; i < PREFIX_COUNT; i++) {
+            readPrefix(i, pfx, &cont, &weight, &flags);
+            if ((int) strlen(pfx) != n)
+                continue;
+            int k = 0;
+            while (k < n && toupper((unsigned char) call[k]) == pfx[k])
+                k++;
+            if (k < n)
+                continue;
+            uint8_t digits[5];
+            uint16_t sum = 0;
+            for (int b = 0; b < 5; b++)
+                sum += (digits[b] = pgm_read_byte(&prefixTable[i].digits[b]));
+            const char d = call[n];
+            if (sum == 0) {                                   // a whole prefix: 3B8AB
+                *area = '\0';
+                *zone = pgm_read_byte(&prefixTable[i].cqZone);
+                return i;
+            }
+            if (d < '0' || d > '9')
+                continue;
+            const uint8_t b = digits[(d - '0') / 2];
+            if ((d - '0') % 2 ? b >> 4 : b & 0x0F) {           // this entry draws the digit
+                *area = d;
+                *zone = pgm_read_byte(&prefixTable[i].cqZone);
+                return i;
+            }
+            if (fallback < 0)
+                fallback = i;
+        }
+        if (fallback >= 0) {                                  // a digit no entry draws (vk9 from the VK/ZL generator)
+            *area = call[n];
+            *zone = pgm_read_byte(&prefixTable[fallback].cqZone);
+            return fallback;
+        }
+    }
+    return -1;
+}
+
 // Random QSO (MorseQsoGen) draws its stations from here, so they follow Length Calls, Calls Region and Call
 // Prefixes like the Call Signs entry; the continent and CQ zone come along for the name, QTH and contest exchange.
 void qsoGenRandomCall(char* out, size_t cap, uint8_t& continent, uint8_t& cqZone) {

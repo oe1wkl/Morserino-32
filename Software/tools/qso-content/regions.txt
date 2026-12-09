@@ -1,0 +1,113 @@
+# Call-area regions: where the call-area digit tells a station's region (W/K, VE, JA, VK, ZL, OE), the
+# region decides its towns, SOTA regions, CQ zone - and for the US (with Alaska, Hawaii and Puerto Rico) and
+# Canada the state or province it gives as its QTH in a SOTA/POTA QSO. Fields, separated by '|':
+#
+#   country    the cty.dat entity name (a line in countries.txt)
+#   prefix     "*3" = any prefix of that country with call-area digit 3; "*" = any; "vo1", "7k" = calls that
+#              start so (an exact match wins over "*"); several, separated by spaces. Several lines may fit one
+#              call: one of them at random (the US states of a call area). Japan's 7K-7N series is Kanto (JA1)
+#              whatever its digit.
+#   code       the state / province a US or Canadian station sends ("ur 5nn co bk"), '-' elsewhere.
+#              Delaware is left out: its "de" would read as the procedural word ("ur 5nn de de bk").
+#   zone       CQ zone (the CQ WW exchange)
+#   names      name groups instead of the country's, or '-'
+#   qth        towns, as in countries.txt
+#   sota       summit regions, as in countries.txt ('-' = none: a SOTA activator then takes another
+#              region of the same call area, see qso_content.cpp)
+#
+United States | *0  | co |  4 | -  | denver boulder pueblo | w0c/fr w0c/sr w0c/sj w0c/rg
+United States | *0  | ia |  4 | -  | davenport ames dubuque | w0i/ia:2
+United States | *0  | ks |  4 | -  | wichita topeka lawrence | -
+United States | *0  | mn |  4 | -  | minneapolis duluth rochester | k0m/ne:27 k0m/se:4 k0m/cw:2
+United States | *0  | mo |  4 | -  | springfield columbia joplin | w0m/sf:49 w0m/es:4 w0m/sp:4
+United States | *0  | ne |  4 | -  | omaha lincoln kearney | w0n/ph:12 w0n/sh:3
+United States | *0  | nd |  4 | -  | fargo bismarck minot | w0d/nd:41 w0d/mr:12
+United States | *0  | sd |  4 | -  | pierre spearfish aberdeen | w0d/bb w0d/nw:63 w0d/es:2
+United States | *1  | ct |  5 | -  | hartford stamford waterbury | w1/hh:4 w1/mr:3 w1/cb:13 w1/cr:16
+United States | *1  | me |  5 | -  | portland bangor augusta | w1/am w1/em:62 w1/di:8
+United States | *1  | ma |  5 | -  | boston worcester springfield | w1/mb:23 w1/mv:8
+United States | *1  | nh |  5 | -  | concord manchester nashua | w1/ha w1/nl:26
+United States | *1  | ri |  5 | -  | providence newport warwick | -
+United States | *1  | vt |  5 | -  | burlington montpelier rutland | w1/gm w1/nk:30
+United States | *2  | nj |  5 | -  | newark trenton princeton | w2/nj:12
+United States | *2  | ny |  5 | -  | buffalo albany rochester syracuse | w2/ga w2/gc w2/we:98 w2/eh:22
+United States | *3  | md |  5 | -  | baltimore annapolis frederick | w3/cr:3
+United States | *3  | pa |  5 | -  | pittsburgh philadelphia harrisburg erie | w3/pw:81 w3/sv:78 w3/po:43 w3/pd:34 w3/we:19
+United States | *3  | dc |  5 | -  | washington | -
+United States | *4  | al |  4 | -  | birmingham huntsville mobile montgomery | w4a/vr:26 w4a/cp:22 w4a/hr:14 w4a/pt:9
+United States | *4  | fl |  5 | -  | miami orlando tampa jacksonville | -
+United States | *4  | ga |  5 | -  | atlanta savannah macon athens | w4g/ng:86 w4g/hc:46 w4g/ce:4
+United States | *4  | ky |  4 | -  | louisville lexington frankfort | w4k/ec w4k/ka:14 w4k/pr:5
+United States | *4  | nc |  5 | -  | raleigh charlotte asheville durham | w4c/cm w4c/wm w4c/em w4c/wp:12 w4c/ep:7
+United States | *4  | sc |  5 | -  | columbia charleston greenville | w4c/us:33
+United States | *4  | tn |  4 | -  | nashville memphis knoxville chattanooga | w4t/su w4t/rv:89 w4t/ca:55 w4t/nb:13
+United States | *4  | va |  5 | -  | richmond norfolk roanoke | w4v/lx:74 w4v/ab:71 w4v/wv:64 w4v/br:62
+United States | *5  | ar |  4 | -  | fayetteville jonesboro conway | w5a/cs:23 w5a/br:17 w5a/ca:17 w5a/oa:16
+United States | *5  | la |  4 | -  | shreveport lafayette monroe | -
+United States | *5  | ms |  4 | -  | jackson biloxi tupelo | w5m/ms:1
+United States | *5  | nm |  4 | -  | albuquerque roswell taos | w5n/bu:53 w5n/mg:51 w5n/se:50 w5n/sc:49
+United States | *5  | ok |  4 | -  | tulsa norman lawton | w5o/ou:34 w5o/ki:33 w5o/wi:32 w5o/so:29
+United States | *5  | tx |  4 | -  | houston dallas austin amarillo | w5t/st:43 w5t/nt:39 w5t/ci:36 w5t/cr:32
+United States | *6  | ca |  3 | -  | sacramento fresno oakland pasadena | w6/ss w6/nc w6/sd w6/sc
+United States | *7  | az |  3 | -  | phoenix tucson flagstaff | w7a/yu w7a/yv w7a/co w7a/sm
+United States | *7  | id |  3 | -  | boise pocatello lewiston | w7i/cu w7i/ic w7i/ni w7i/si
+United States | *7  | mt |  4 | -  | billings missoula bozeman helena | w7m/fn w7m/sf w7m/li w7m/fs
+United States | *7  | nv |  3 | -  | reno henderson elko | w7n/ln w7n/ck w7n/nn w7n/ns
+United States | *7  | or |  3 | -  | portland eugene salem bend | w7o/sc w7o/ce w7o/ne w7o/cs
+United States | *7  | ut |  3 | -  | ogden provo logan | w7u/ws w7u/sj w7u/mi w7u/bo:92
+United States | *7  | wa |  3 | -  | seattle spokane tacoma olympia | w7w/ok w7w/no w7w/ch w7w/wh
+United States | *7  | wy |  4 | -  | cheyenne casper laramie | w7y/pa w7y/sw w7y/ft w7y/tt
+United States | *8  | mi |  4 | -  | detroit lansing flint | w8m/up:64 w8m/lp:33
+United States | *8  | oh |  4 | -  | columbus cleveland cincinnati dayton | w8o/se:33 w8o/sw:12 w8o/ne:9 w8o/ct:3
+United States | *8  | wv |  5 | -  | charleston morgantown huntington | w8v/ph w8v/nr:95 w8v/hm:37 w8v/ml:26
+United States | *9  | il |  4 | -  | chicago peoria springfield | w9/il:9
+United States | *9  | in |  4 | -  | indianapolis bloomington evansville | w9/in:3
+United States | *9  | wi |  4 | -  | milwaukee madison oshkosh | w9/wi:42
+Canada        | *1  | ns |  5 | -  | halifax dartmouth truro | ve1/cb:20 ve1/ns:12
+Canada        | *2  | qc |  5 | fr | montreal quebec gatineau sherbrooke | ve2/sc ve2/sg ve2/bu ve2/jh
+Canada        | *3  | on |  4 | -  | toronto ottawa hamilton sudbury | ve3/ne ve3/nw ve3/so
+Canada        | *4  | mb |  4 | -  | winnipeg brandon | ve4/ms:13 ve4/mp:7
+Canada        | *5  | sk |  4 | -  | regina saskatoon | ve5/ts:38 ve5/sp:30 ve5/bs:20 ve5/bp:16
+Canada        | *6  | ab |  4 | -  | calgary edmonton lethbridge | ve6/js ve6/hc ve6/st ve6/ra
+Canada        | *7  | bc |  3 | -  | vancouver victoria kelowna kamloops | ve7/tn ve7/cp ve7/fv ve7/cs
+Canada        | *8  | nt |  1 | -  | yellowknife inuvik | -
+Canada        | *9  | nb |  5 | -  | moncton fredericton bathurst | ve9/nd:35 ve9/rg:32 ve9/vt:19 ve9/kg:10
+Canada        | vo1 | nl |  5 | -  | gander | vo1/wc vo1/sc:83 vo1/ce:51 vo1/np:39
+Canada        | vo2 | nl |  2 | -  | labrador | vo2/tm:1
+Canada        | vy0 | nu |  2 | -  | iqaluit | -
+Canada        | vy1 | yt |  1 | -  | whitehorse dawson | vy1/wh vy1/ll
+Canada        | vy2 | pe |  5 | -  | charlottetown summerside | vy2/pe:2
+Japan         | *1 7k 7l 7m 7n | -  | 25 | -  | tokyo yokohama chiba saitama | ja/tg ja/gm ja/yn ja/tk:39 ja/kn:33
+Japan         | *2  | -  | 25 | -  | nagoya shizuoka gifu | ja/gf ja/so ja/me ja/ac:51
+Japan         | *3  | -  | 25 | -  | osaka kyoto kobe nara | ja/hg ja/kt ja/wk ja/si:86 ja/nr:74
+Japan         | *4  | -  | 25 | -  | hiroshima okayama yamaguchi | ja/hs ja/yg ja/oy ja/sn ja/tt:66
+Japan         | *5  | -  | 25 | -  | matsuyama takamatsu kochi | ja5/kc ja5/eh ja5/ts ja5/ka:87
+Japan         | *6  | -  | 25 | -  | fukuoka kumamoto nagasaki kagoshima | ja6/kg ja6/mz ja6/ot ja6/ns
+Japan         | *7  | -  | 25 | -  | sendai aomori akita | ja/fs ja/it ja/at ja/ym ja/mg
+Japan         | *8  | -  | 25 | -  | sapporo asahikawa hakodate | ja8/kk ja8/tc ja8/hd ja8/oh
+Japan         | *9  | -  | 25 | -  | kanazawa toyama fukui | ja/fi ja/ty:69 ja/ik:32
+Japan         | *0  | -  | 25 | -  | niigata nagano matsumoto | ja/nn ja/ni
+Australia     | *1  | -  | 30 | -  | canberra | vk1/ac:48
+Australia     | *2  | -  | 30 | -  | sydney newcastle wollongong | vk2/mn vk2/nw vk2/nt vk2/ct
+Australia     | *3  | -  | 30 | -  | melbourne geelong ballarat bendigo | vk3/ve vk3/vg vk3/vt:88 vk3/vs:59
+Australia     | *4  | -  | 30 | -  | brisbane cairns townsville | vk4/cw vk4/nt vk4/se vk4/nh
+Australia     | *5  | -  | 30 | -  | adelaide | vk5/nw vk5/ne vk5/sw:39 vk5/se:19
+Australia     | *6  | -  | 29 | -  | perth bunbury | vk6/pi vk6/ki:84 vk6/sw:83 vk6/cg:62
+Australia     | *7  | -  | 30 | -  | hobart launceston | vk7/wc vk7/sw vk7/ch vk7/ne:83
+Australia     | *8  | -  | 29 | -  | darwin katherine | vk8/al vk8/ul:52 vk8/da:18
+New Zealand   | *1  | -  | 32 | -  | auckland hamilton whangarei | zl1/ak:30 zl1/wk zl1/bp zl1/nl
+New Zealand   | *2  | -  | 32 | -  | wellington napier palmerston | zl1/wl zl1/mw zl1/hb zl1/tn:23 zl1/gi
+New Zealand   | *3  | -  | 32 | -  | christchurch nelson blenheim | zl3/cb zl3/mb zl3/tm zl3/wc
+New Zealand   | *4  | -  | 32 | -  | dunedin invercargill queenstown | zl3/ot zl3/sl zl3/fl
+Austria       | *1  | -  | 15 | -  | vienna | oe/wi:1 oe/no
+Austria       | *2  | -  | 15 | -  | salzburg hallein | oe/sb
+Austria       | *3  | -  | 15 | -  | krems baden moedling tulln | oe/no
+Austria       | *4  | -  | 15 | -  | eisenstadt | oe/bl:2
+Austria       | *5  | -  | 15 | -  | linz wels steyr | oe/oo
+Austria       | *6  | -  | 15 | -  | graz leoben | oe/st
+Austria       | *7  | -  | 15 | -  | innsbruck kufstein lienz | oe/ti oe/tl:58
+Austria       | *8  | -  | 15 | -  | klagenfurt villach | oe/kt
+Austria       | *9  | -  | 15 | -  | bregenz dornbirn feldkirch | oe/vb
+Alaska        | *   | ak |  1 | -  | anchorage fairbanks juneau | kla/vw kla/cw kla/ve klf/tt
+Hawaii        | *   | hi | 31 | -  | honolulu hilo kona | kh6/oh:29 kh6/ku:11 kh6/ma:10 kh6/hw:9
+Puerto Rico   | *   | pr |  8 | -  | ponce mayaguez arecibo | kp4/cc:40 kp4/ce:29 kp4/cw:23

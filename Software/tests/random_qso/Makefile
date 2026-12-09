@@ -10,7 +10,7 @@ CXXFLAGS ?= -std=c++14 -Wall -Wno-unused-function -O0 -Ishim
 FW        = ../../src/Version\ 6\ and\ newer
 
 test_random_qso: test_random_qso.cpp ../callsign_gen/extracted.inc $(FW)/MorseQsoGen.cpp $(FW)/MorseQsoGen.h \
-                 $(FW)/qso_content.cpp $(FW)/qso_content.h $(FW)/callsign_prefixes.h
+                 $(FW)/qso_content.cpp $(FW)/qso_content.h $(FW)/qso_countries.h $(FW)/callsign_prefixes.h
 	$(CXX) $(CXXFLAGS) test_random_qso.cpp $(FW)/qso_content.cpp -o test_random_qso
 
 ../callsign_gen/extracted.inc: ../callsign_gen/extract.py $(FW)/m32_v6.ino

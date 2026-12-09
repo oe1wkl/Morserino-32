@@ -315,7 +315,7 @@ device can generate a call like `4u_i5abc`, with an underscore. It's rare, but w
 
 **Engine and page side written (2026-11-02), tested in Node and with the simulated M32; not benched.**
 - Engine: `Corpus` (the strict filter per lesson and phrase length, tier counts, the eligible tiers with ≥ 10
-  items, template filling with continent-matched names, QTHs and references, and your own lines as tier U);
+  items, template filling with names, QTHs, weather and references of one country (since 2026-12-09; continent-matched before), and your own lines as tier U);
   `Scheduler` with modes `groups`, `words` and `phrases`; `ladderOffer()`; `NoItemsError`. Attempts now carry
   `kind` (group|word|phrase) and `tier`. 95 Node tests (`phrases.test.js` is new); deliberate breaks of the
   length filter, the recent-item skip, the tier minimum, the continent match, the item weight and both ladder

@@ -36,12 +36,14 @@ und herausragenden Produkt zu machen. Unter den vielen Mitwirkenden
 verdient einer besondere Erwähnung: Hari, OE6HKE – ohne ihn gäbe es den
 M32Pocket nicht!
 
-<!-- WHATSNEW:BEGIN en=c52cbf1e9574 v=10 -->
+<!-- WHATSNEW:BEGIN en=e9b6894742bb v=10 -->
 Was ist neu in Version 10?
 
 **V 10.0.1**
 
--   Der **CW Generator** hat einen neuen Eintrag, **Random QSO**: Du hörst einem Band zu. Zwei Stationen arbeiten einander, mit Rapport, Namen, QTH und den üblichen Abkürzungen und Betriebszeichen. Eine von beiden belegt die Frequenz eine Weile, sodass du sie immer wieder hörst, während ihre Partner wechseln, bis sie ankündigt, dass sie geht (*qsy* oder *qrt*), und jemand anderer die Frequenz übernimmt, oft erst nach der Frage *qrl?*. Die Art des Funkverkehrs wählst du im Untermenü: **SOTA/POTA**, **Standard** (die längeren QSOs auch mit Rig, Antenne, Wetter und Alter) oder **Contest** (Austausch wie mit **Contest Type** eingestellt). Die Station, die die Frequenz belegt, hörst du in deiner **Tone Pitch**, ihren Partner einen Schritt höher oder tiefer, und jede Aussendung beginnt auf dem Display in einer neuen Zeile. Für die Rufzeichen gelten **Length Calls**, **Calls Region** und **Call Prefixes**. **Max \# of Words** zählt weiterhin Wörter, aber ein Durchgang endet nie mitten in einem QSO: Er endet nach dem QSO, in dem die Grenze erreicht wird.
+-   Der **CW Generator** hat einen neuen Eintrag, **Random QSO**: Du hörst einem Band zu. Zwei Stationen arbeiten einander, mit Rapport, Namen, QTH und den üblichen Abkürzungen und Betriebszeichen. Eine von beiden belegt die Frequenz eine Weile, sodass du sie immer wieder hörst, während ihre Partner wechseln, bis sie ankündigt, dass sie geht (*qsy* oder *qrt*), und jemand anderer die Frequenz übernimmt, oft erst nach der Frage *qrl?*. Die Art des Funkverkehrs wählst du im Untermenü: **SOTA/POTA**, **Standard** (die längeren QSOs auch mit Rig, Antenne, Wetter und Alter) oder **Contest** (Austausch wie mit **Contest Type** eingestellt). Die Station, die die Frequenz belegt, hörst du in deiner **Tone Pitch**, ihren Partner einen Schritt höher oder tiefer, und jede Aussendung beginnt auf dem Display in einer neuen Zeile. Für die Rufzeichen gelten **Length Calls**, **Calls Region** und **Call Prefixes**. **Max \# of Words** zählt weiterhin Wörter, aber ein Durchgang endet nie mitten in einem QSO: Er endet nach dem QSO, in dem die Grenze erreicht wird. Was eine Station über sich sagt, passt zu ihrem Rufzeichen: Name, QTH, Wetter und Gipfel oder Park stammen aus ihrem eigenen Land, bei Rufzeichen aus den USA, Kanada, Japan, Australien, Neuseeland und Österreich aus ihrem Rufzeichenbezirk – eine W6 ist in Kalifornien und sendet CQ-Zone 3, eine OE6 in der Steiermark. Wie auf dem Band geht einer Station manchmal ein Teil einer Aussendung durch QSB, QRM oder QRN verloren, und sie fragt nach – ein halb aufgenommenes Rufzeichen (*dl2?*), Name, QTH oder Rapport (*sri qsb pse rpt ur name*), die ganze Aussendung (*pse agn*), die Contest-Nummer (*nr?*) oder Gipfel bzw. Park (*ref?*) –, und ihr Partner wiederholt es; je schwächer das Signal, desto öfter.
+-   **QSO Bot**: Name, QTH, Wetter und Gipfel oder Park des Bots passen jetzt ebenso zu seinem Rufzeichen – sie stammen aus seinem eigenen Land, bei Rufzeichen aus den USA, Kanada, Japan, Australien, Neuseeland und Österreich aus seinem Rufzeichenbezirk, der in einem CQ-WW-Contest auch seine CQ-Zone bestimmt. Bisher passten sie nur zum Kontinent, sodass ein deutsches Rufzeichen Warschau als QTH nennen und eine Station in Nairobi Schnee melden konnte.
+-   **M32 Trainer**: In einer QSO-Phrase stammen Name, Ort, Wetter und Gipfel oder Park aus einem Land – dem der sendenden Station, wenn die Phrase ein Rufzeichen enthält –, sodass eine Phrase keinen japanischen Namen mehr mit einem Ort in Peru kombiniert.
 
 **V 10.0**
 
@@ -955,7 +957,20 @@ wählen:
     abstimmst und die anrufende ein wenig daneben liegt. Jede Aussendung
     beginnt auf dem Display in einer neuen Zeile. Die Rufzeichen folgen
     den Einstellungen **Length Calls**, **Calls Region** und **Call
-    Prefixes**. **Max \# of Words** zählt weiterhin Wörter, aber ein
+    Prefixes**, und was eine Station über sich sagt, passt zu ihrem
+    Rufzeichen: Name, QTH, Wetter und Gipfel oder Park stammen aus ihrem
+    eigenen Land, bei Rufzeichen aus den USA, Kanada, Japan, Australien,
+    Neuseeland und Österreich aus ihrem Rufzeichenbezirk – eine W6 ist in
+    Kalifornien, nennt in einer POTA-Verbindung CA als Bundesstaat und im
+    Contest Zone 3, eine OE6 ist in der Steiermark und aktiviert Gipfel
+    OE/ST. Wie auf dem Band geht einer Station manchmal ein Teil einer
+    Aussendung durch QSB, QRM oder QRN verloren, und sie fragt nach – ein
+    nur halb aufgenommenes Rufzeichen (*dl2?*), Name, QTH oder Rapport
+    (*sri qsb pse rpt ur name*), die ganze Aussendung (*pse agn*), die
+    Contest-Nummer (*nr?*) oder Gipfel bzw. Park (*ref?*) –, und ihr
+    Partner wiederholt es, oft zwei- oder dreimal. Je schwächer der
+    Rapport, den eine Station gibt, desto öfter fragt sie nach.
+    **Max \# of Words** zählt weiterhin Wörter, aber ein
     Durchgang endet nie mitten in einem QSO: Der Morserino beendet das
     QSO, in dem die Grenze erreicht wird, und sendet dann das
     abschließende "+". Hältst du mitten in einer Aussendung an, beginnt
@@ -2319,8 +2334,10 @@ Rufzeichen-Rahmung.
 
 Der Bot spielt eine Gipfel- oder Parkaktivierung. Ruft er CQ, ist er der
 Aktivierer und sendet eine Gipfel-/Parkreferenz, die zum Land seines
-Rufzeichens passt (`oe/st-002` für ein österreichisches Rufzeichen,
-`w6/ss-001` für ein US-Rufzeichen usw.); du rufst als Jäger (Chaser) an und
+Rufzeichens passt – bei Rufzeichen aus den USA, Kanada, Japan, Australien,
+Neuseeland und Österreich auch zu seinem Rufzeichenbezirk (`oe/st-002` für
+ein OE6-Rufzeichen, `w6/ss-001` für ein W6-Rufzeichen, `at-0123` für einen
+österreichischen Park usw.); du rufst als Jäger (Chaser) an und
 tauschst Rapporte aus. Rufst **du** CQ, bist du der Aktivierer und der Bot
 jagt dich. Gelegentlich entpuppt sich die Station, die auf deinen CQ-Ruf
 antwortet, ebenfalls als Aktivierer und sendet ihre eigene Referenz – eine
@@ -2332,8 +2349,9 @@ verabschiedet sich, wenn sie beendet ist.
 
 Dies ist ein vollständiges „Rubber-Stamp"-QSO im Plauderstil, in drei Runden:
 zuerst Rapport, Name und QTH; dann Stationsangaben (Rig, Antenne, Wetter,
-Alter); dann die Verabschiedung. Der Bot sendet realistische eigene Angaben
-und schreibt deine mit. Er erkennt deine Informationen an den
+Alter); dann die Verabschiedung. Der Bot sendet realistische eigene Angaben –
+Name, QTH und Wetter passen zum Land (und Rufzeichenbezirk, wie oben) seines
+Rufzeichens – und schreibt deine mit. Er erkennt deine Informationen an den
 **Feld-Schlüsselwörtern** – `name`, `qth`, `rig`, `ant`, `wx`, `age` – sodass
 es egal ist, ob du sie mit `=`, mit `es` oder gar nicht trennst, und Werte
 dürfen aus mehreren Wörtern bestehen (`rig icom 7300`). Er merkt sich deinen
@@ -2346,7 +2364,8 @@ fortfährt.
 
 Contest-Übung ist eine fortlaufende Folge sehr kurzer QSOs. Stelle zuerst
 **Contest Type** ein: **CQ WW** tauscht Rapport plus CQ-Zone aus (der Bot
-verwendet die echte Zone für das Land seines Rufzeichens), **WPX/Sprint**
+verwendet die echte Zone für das Land und den Rufzeichenbezirk seines
+Rufzeichens, eine W6 sendet also 3 und eine VK6 29), **WPX/Sprint**
 tauscht Rapport plus Seriennummer aus. Sobald ein QSO beendet ist, ruft die
 rufende Station erneut CQ – ruft der Bot, tut er dies mit einem neuen
 Rufzeichen; rufst du, antwortet eine neue Station auf deinen nächsten CQ-Ruf.

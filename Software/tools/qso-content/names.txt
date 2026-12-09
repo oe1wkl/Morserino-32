@@ -1,0 +1,42 @@
+# Operator name groups for countries.txt / regions.txt: the group code, then the names - short,
+# lowercase ASCII as sent on the air (juergen, not jürgen), about one in ten a woman's name.
+#
+us: john mike bob jim bill steve dave tom ed ray al rick dan gary joe larry chuck randy mary linda
+uk: john peter dave mike steve tony ian alan colin nigel graham andy chris paul phil keith sue ann
+oz: bruce wayne craig peter john ian mick steve trevor graham gary jenny
+de: klaus hans peter werner juergen uwe dieter wolfgang michael thomas stefan andreas frank rolf horst helmut manfred sabine petra
+nl: jan piet kees henk wim peter johan hans rob bart gerrit dirk anja ria
+fr: jean pierre michel alain philippe patrick bernard jacques daniel claude gerard marc francois marie sophie
+it: mario luca giuseppe franco paolo marco giovanni roberto andrea gianni sergio massimo maria laura
+es: jose juan carlos antonio manuel luis pedro javier miguel paco jorge ricardo maria ana
+pt: joao jose carlos paulo antonio luis pedro marcos rui fernando ricardo ana maria
+sc: lars sven erik nils ole per bjorn anders olle jan leif jens karin anna
+fi: juha jari mika timo pekka matti kari antti heikki jukka anne
+pl: jan piotr marek tomasz andrzej pawel janusz jerzy adam wojtek anna ewa
+cz: jan petr pavel jiri josef milan karel vaclav martin tomas jana
+ru: sergey alex igor oleg vlad yuri andrey nick victor dima vova misha olga natasha
+ua: sergiy yuriy vlad mykola ivan petro taras andriy oleh roman olena
+yu: zoran goran dragan milan ivan marko nikola branko tomislav janez boris ana
+bg: ivan georgi dimitar petar nikolay stoyan todor emil maria
+hu: laszlo istvan jozsef janos zoltan sandor ferenc gabor attila tibor eva
+ro: ion mihai gheorghe vasile adrian dan florin nicu radu cristi maria
+gr: george nikos kostas yannis dimitris panos manos takis maria
+tr: mehmet ahmet mustafa ali hasan murat kemal erdal ayse
+ar: mohamed ahmed ali omar hassan khaled said youssef karim tarek
+he: moshe david avi yossi danny ron eli yoni dina
+fa: ali reza mehdi hamid saeed hossein maryam
+ja: hiro taka kenji masa toshi kazu yoshi shin nori aki yuki
+zh: wang li zhang chen liu yang tom ben jack lily
+ko: kim lee park choi jung kang han yoon
+in: raj ravi anil suresh ramesh vijay sanjay kumar arun priya
+th: somchai prasert chai ben tom nok
+id: budi agus joko hendra eko bambang yudi andi rina
+ph: jun rey jose boy ramon dan nestor ed joy
+my: ahmad lim ali razak tan azmi kumar
+cc: giorgi levan armen ashot davit rustam timur nurlan erlan
+bt: janis andris juris algis jonas vytas toomas jaan andres rita
+af: john james peter samuel joseph emmanuel moses david grace
+za: johan pieter willem koos frik andre hennie anna
+pk: imran asif tariq ali ahmed rahman hasan karim naveed
+vn: minh tuan hung nam thanh duc long lan
+mn: bat bold ganbold tsogt erdene

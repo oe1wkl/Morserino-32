@@ -38,3 +38,7 @@ zero is a whole prefix on its own (3B8, KH6, I1 — the calls are 3B8AB, KH6ABC,
   (cty.dat files it under SA).
 
 The VK/ZL region does not use the table: it has its own hand-made area weights in `buildRandomPrefix()`.
+
+**After rebuilding the table, rebuild `qso_countries.h`** (`Software/tools/qso-content/build_qso_countries.py`): it maps
+the table's entries by index to countries, for the names, towns and references of Random QSO, the QSO Bot and the M32
+Trainer. The Random QSO host test fails while the two disagree.

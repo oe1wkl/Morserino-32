@@ -23,7 +23,7 @@
 // The trainer's three files (page, link, engine) carry one VERSION and change together: bump it in
 // all three on every change. The page loads the scripts as ?v=VERSION and checks they match, so a
 // browser cannot mix a new page with a cached old script (Software/tests/trainer/version.test.js).
-const VERSION = '2026-11-24';
+const VERSION = '2026-12-09';
 const SCHEMA = 1;                 // attempt records and the export file
 
 // ---- text ----------------------------------------------------------------
@@ -682,6 +682,49 @@ function randomPrefix(prefixes, opts) {
   return p && { prefix: p.pfx, continent: p.continent, zone: p.zone };
 }
 
+// ---- where a station is (qso_content.cpp's placeOf()) ---------------------------
+
+// prefixEntryOf() of m32_v6.ino: the table entry a call comes from -- the longest base prefix the call
+// starts with, followed by a call-area digit unless the entry takes none (3B8), and among the entries of
+// one base (UA in Europe and in Asia) the one that draws that digit. -> {index, area, zone} or null
+function prefixEntryOf(prefixes, call) {
+  call = String(call).toLowerCase();
+  for (let n = 4; n >= 1; n--) {
+    if (n > call.length) continue;
+    let fallback = -1;
+    for (let i = 0; i < prefixes.length; i++) {
+      const row = prefixes[i];
+      if (row[0].length !== n || !call.startsWith(row[0])) continue;
+      if (row[5] === NO_AREA_DIGIT) return { index: i, area: '', zone: row[2] };
+      const d = call[n];
+      if (!(d >= '0' && d <= '9')) continue;
+      if (parseInt(row[5][+d], 16)) return { index: i, area: d, zone: row[2] };
+      if (fallback < 0) fallback = i;
+    }
+    if (fallback >= 0) return { index: fallback, area: call[n], zone: prefixes[fallback][2] };
+  }
+  return null;
+}
+
+// The country (DXCC entity), call-area region and CQ zone of a call, from the corpus's `places`
+// (qso_countries.h). Several regions fit (the states of a US call area): one at random.
+// -> {country, region (-1 = none), zone} or null for a call no prefix fits
+function placeOf(places, prefixes, call, rng) {
+  const e = prefixEntryOf(prefixes, call);
+  if (!e || !places) return null;
+  let country = places.prefixCountry[e.index], zone = e.zone;
+  for (const x of places.exceptions) if (x[0] === e.index && x[1] === e.area) { country = x[2]; zone = x[3]; }
+  const lc = String(call).toLowerCase();
+  const fits = (r, exact) => r[2].some((pf) => pf[0] === '*' ? !exact && (pf.length === 1 || pf[1] === e.area)
+                                                               : exact && lc.startsWith(pf));
+  const mine = [];
+  places.regions.forEach((r, i) => { if (r[0] === country) mine.push(i); });
+  const exact = mine.some((i) => fits(places.regions[i], true));
+  const cand = mine.filter((i) => fits(places.regions[i], exact));
+  const region = cand.length ? cand[Math.floor((rng || Math.random)() * cand.length)] : -1;
+  return { country, region, zone: region >= 0 ? places.regions[region][1] : zone };
+}
+
 // ---- the corpus (M3b) ----------------------------------------------------------
 
 // m32_trainer_corpus.json (built by Software/tools/trainer-corpus/build_corpus.py), plus the
@@ -744,7 +787,7 @@ class Corpus {
     return value;
   }
 
-  // Pool values usable with these characters: [[value, continent mask] | value]
+  // Pool values usable with these characters (a value may come as [value, ...] from an older corpus)
   _values(slot, act) {
     return (this.pools[slot] || []).filter((v) => {
       for (const t of tokenSet(Array.isArray(v) ? v[0] : v)) if (!act.has(t)) return false;
@@ -752,30 +795,90 @@ class Corpus {
     });
   }
 
-  // A template's text with its slots filled: [CALL] first, and the names, QTHs and
-  // summit/park references then picked to suit that call's continent (as the QSO Bot does),
-  // any value if none suits. Only values made of the active characters.
+  // The values of a place for these slots, all made of the active characters -> {slot: value}, without
+  // the slots the place has none for. Names, towns, weather, summits and parks come from the place's
+  // call-area region where it has them, else from its country (as qso_content.cpp does).
+  _placeValues(place, slots, act, rng) {
+    const P = this.json.places;
+    const c = P.countries[place.country], r = place.region >= 0 ? P.regions[place.region] : null;
+    const fits = (v) => { for (const t of tokenSet(v)) if (!act.has(t)) return false; return true; };
+    const one = (xs) => xs[Math.floor(rng() * xs.length)];
+    const num = (max, width) => {                    // a number 1..max made of active digits, or null
+      for (let i = 0; i < 30; i++) {
+        const n = 1 + Math.floor(rng() * max), t = String(n).padStart(width, '0');
+        if (fits(t)) return t;
+      }
+      return null;
+    };
+    const out = {};
+    for (const s of slots) {
+      let v = null;
+      if (s === 'NAME') {
+        const groups = r && r[4].length ? r[4] : c[1];
+        const names = [].concat(...groups.map((g) => P.names[g] || [])).filter(fits);
+        if (names.length) v = one(names);
+      } else if (s === 'QTH') {
+        const towns = (r && r[5].length ? r[5] : c[2]).filter(fits);
+        if (towns.length) v = one(towns);
+      } else if (s === 'WX') {
+        const no = (c[0].includes('t') ? ['snow', 'cold', 'frost', 'ice', 'hail'] : [])
+          .concat(c[0].includes('p') ? ['hot', 'warm', 'humid'] : []);
+        const wx = (this.pools.WX || []).filter((w) => !no.includes(w) && fits(w));
+        if (wx.length) v = one(wx);
+      } else if (s === 'SOTA') {
+        const regs = (r ? r[6] : c[3]).filter((t) => fits(t.split(':')[0] + '-'));
+        for (let i = 0; i < 10 && regs.length && !v; i++) {
+          const [base, count] = one(regs).split(':');
+          const n = num(count ? +count : 99, 3);
+          if (n) v = base + '-' + n;
+        }
+      } else if (s === 'POTA') {
+        if (c[4]) {
+          const [prog, parks] = c[4].split(':');
+          const n = fits(prog + '-') && num(+parks, 4);
+          if (n) v = prog + '-' + n;
+        }
+      }
+      if (v != null) out[s] = v;
+    }
+    return out;
+  }
+
+  // A template's text with its slots filled, each slot once (name [NAME] [NAME] repeats one name):
+  // the calls, and the names, towns, weather, summits and parks of one place -- the station's that
+  // sends them (the call after "de", else [CALL2], this station, else [CALL]), or, in a line without a
+  // call, a hidden call's. When that place has nothing in the active characters for a slot (a Chinese
+  // station has no summits), other calls are drawn, as the firmware draws its SOTA activators; after 30,
+  // any value of the pool for the slots still open. Only values made of the active characters.
   fill(item, chars, rng) {
     rng = rng || Math.random;
     const act = new Set(chars);
     const one = (xs) => xs[Math.floor(rng() * xs.length)];
-    const calls = {};
-    let continent = CONT_ALL;
-    for (const s of ['CALL', 'CALL2']) {
-      if (item.slots.indexOf(s) < 0) continue;
-      const c = randomCall(this.prefixes, { rng, active: act });
-      calls[s] = c.call;
-      if (s === 'CALL' || continent === CONT_ALL) continent = c.continent;
+    const placeSlots = this.json.places ? item.slots.filter((s) => PLACE_SLOTS.includes(s)) : [];
+    let calls, values = {};
+    for (let tries = 0; ; tries++) {
+      calls = {};
+      for (const s of ['CALL', 'CALL2'])
+        if (item.slots.indexOf(s) >= 0) calls[s] = randomCall(this.prefixes, { rng, active: act }).call;
+      if (!placeSlots.length) break;
+      const de = /\bde \[(CALL2?)\]/.exec(item.text);
+      const owner = de ? calls[de[1]] : calls.CALL2 || calls.CALL;
+      const place = placeOf(this.json.places, this.prefixes, owner || randomCall(this.prefixes, { rng }).call, rng);
+      values = place ? this._placeValues(place, placeSlots, act, rng) : {};
+      if (tries === 29 || placeSlots.every((s) => values[s] != null)) break;
     }
     return item.text.replace(/\[([A-Z0-9]+)\]/g, (m, s) => {
       if (calls[s]) return calls[s];
-      const vals = this._values(s, act);
-      const suits = vals.filter((v) => Array.isArray(v) && (v[1] & continent));
-      const v = one(suits.length ? suits : vals);
-      return Array.isArray(v) ? v[0] : v;
+      if (values[s] == null) {
+        const v = one(this._values(s, act));
+        values[s] = Array.isArray(v) ? v[0] : v;
+      }
+      return values[s];
     });
   }
 }
+
+const PLACE_SLOTS = ['NAME', 'QTH', 'WX', 'SOTA', 'POTA'];
 
 function tokenSet(text) {
   return new Set(tokenize(text).filter((t) => t !== ' '));
@@ -1261,7 +1364,7 @@ function farnsworthSpacing(wpm, effective) {
 return {
   VERSION, SCHEMA, RULES, KEYSTROKE_DAYS,
   tokenize, normalize, splitWords, isProsign, alignTokens, alignWords, score,
-  Mastery, movesBoxes, callSummary, echoAttempt, echoSummary, median, mulberry32, randomCall, randomPrefix, Corpus, ladderOffer, NoItemsError, Scheduler, Session, KeyedAnswer, newId,
+  Mastery, movesBoxes, callSummary, echoAttempt, echoSummary, median, mulberry32, randomCall, randomPrefix, prefixEntryOf, placeOf, Corpus, ladderOffer, NoItemsError, Scheduler, Session, KeyedAnswer, newId,
   MemoryStore, IdbStore, exportFile, parseExport, lessonChars, practiceChars, hasMorse, ALL_CHARS, farnsworthSpacing
 };
 }));
