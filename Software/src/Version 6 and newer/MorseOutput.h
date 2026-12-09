@@ -100,6 +100,7 @@ namespace MorseOutput
   void printToScroll(FONT_ATTRIB style, const String& text, boolean autoflush, boolean scroll);
   void printToScroll_internal(FONT_ATTRIB style, const String& text, boolean scroll);
   boolean wordNeedsWrap(uint16_t wordLen);
+  boolean atScrollLineStart();      // nothing printed on the scroll's current line yet
   void clearScrollLines();
   void clearLine(uint8_t line);
   void clearScrollBuffer();

@@ -17,6 +17,7 @@
 #include "MorseDecoder.h"
 #include "MorseJSON.h"
 #include "M32ProtocolOut.h"    // protocolActive(): emission gate across transports
+#include "MorseQsoGen.h"       // Random QSO (CW Generator)
 #ifdef CONFIG_USB_HOSTIO
 #include "MorseUsbIO.h"
 #endif
@@ -180,6 +181,10 @@ const char* const menuText[menuN]  = {
 #endif
   , "Prefixes"        // _genPrefixes  - sibling of CW Generator's Call Signs
   , "Prefixes"        // _echoPrefixes - sibling of Echo Trainer's Call Signs
+  , "Random QSO"      // _genQso       - sibling of CW Generator's Mixed, with a submenu:
+  ,   "SOTA/POTA"     // _genQsoSotaPota  (the QSO Bot's three types, in the QSO Bot's order)
+  ,   "Standard"      // _genQsoStandard
+  ,   "Contest"       // _genQsoContest
   } ;
 
 enum navi {naviLevel, naviLeft, naviRight, naviUp, naviDown };
@@ -246,8 +251,8 @@ const uint8_t menuNav [menuN] [5] = {                   // { level, left, right,
   {1,_genRand,_genWords,_gen,0},                        // 4 gen Abb  -e
   {1,_genAbb,_genCalls,_gen,0},                         // 5 gen words  -e
   {1,_genWords,_genPrefixes,_gen,0},                    // 6 gen calls  -e (right -> Prefixes)
-  {1,_genPrefixes,_genPlayer,_gen,0},                   // 7 gen mixed  -e (left <- Prefixes)
-  {1,_genMixed,_genPractice,_gen,0},                    // 8 gen player  -e (right -> Practice Set)
+  {1,_genPrefixes,_genQso,_gen,0},                      // 7 gen mixed  -e (left <- Prefixes, right -> Random QSO)
+  {1,_genQso,_genPractice,_gen,0},                      // 8 gen player  -e (left <- Random QSO, right -> Practice Set)
   {0,_gen,_koch,_dummy,_echoRand},                      // 9 echo tr
   {1,_echoPractice,_echoAbb,_echo,0},                    // 10 echo random  -e (left <- Practice Set)
   {1,_echoRand,_echoWords,_echo,0},                     // 11 echo abb  -e
@@ -362,6 +367,11 @@ const uint8_t menuNav [menuN] [5] = {                   // { level, left, right,
   , {1,_genCalls,_genMixed,_gen,0}                       // Prefixes (CW Generator) - appended at enum's end;
                                                          //   spliced in between Call Signs and Mixed above
   , {1,_echoCalls,_echoMixed,_echo,0}                    // Prefixes (Echo Trainer) - same splice, echo ring
+  , {1,_genMixed,_genPlayer,_gen,_genQsoSotaPota}        // Random QSO (CW Generator) - appended at enum's end;
+                                                         //   spliced in between Mixed and File Player above
+  , {2,_genQsoContest,_genQsoStandard,_genQso,0}         //   SOTA/POTA
+  , {2,_genQsoSotaPota,_genQsoContest,_genQso,0}         //   Standard
+  , {2,_genQsoStandard,_genQsoSotaPota,_genQso,0}        //   Contest
 };
 
 //String MorseMenu::cmdPath;   // used to create string for json
@@ -738,6 +748,9 @@ void MorseMenu::menu_() {
                           || MorsePreferences::menuPtr == _echoPractice
                           || MorsePreferences::menuPtr == _genPrefixes
                           || MorsePreferences::menuPtr == _echoPrefixes
+                          || MorsePreferences::menuPtr == _genQsoSotaPota
+                          || MorsePreferences::menuPtr == _genQsoStandard
+                          || MorsePreferences::menuPtr == _genQsoContest
 #ifdef CONFIG_M32KIP
                           // Appended at the enum's end like the pickers above, so they fall outside "< _wifi"
                           // and were silently not remembered - unlike every other mode. A Rig that is meant to
@@ -964,6 +977,18 @@ boolean MorseMenu::menuExec() {       // return true if we should  leave menu af
      case _genPrefixes:  // appended entry, so not covered by the menuPtr - 3 arithmetic above
                 generatorMode = PREFIXES;
                 MorsePreferences::setCurrentOptions(MorsePreferences::generatorOptions, MorsePreferences::generatorOptionsSize);
+                goto startGenerator;
+     case _genQsoSotaPota:  // Random QSO: appended entries as well (and three of them, one per kind of traffic)
+     case _genQsoStandard:
+     case _genQsoContest:
+                generatorMode = RANDOM_QSO;
+                MorseQsoGen::begin(MorsePreferences::menuPtr == _genQsoSotaPota ? MorseQsoGen::SOTA_POTA
+                                 : MorsePreferences::menuPtr == _genQsoStandard ? MorseQsoGen::STANDARD
+                                 :                                                MorseQsoGen::CONTEST);
+                if (MorsePreferences::menuPtr == _genQsoContest)
+                    MorsePreferences::setCurrentOptions(MorsePreferences::qsoGenContestOptions, MorsePreferences::qsoGenContestOptionsSize);
+                else
+                    MorsePreferences::setCurrentOptions(MorsePreferences::qsoGenOptions, MorsePreferences::qsoGenOptionsSize);
                 goto startGenerator;
      case _genPractice:  // "Practice Set" - plain RANDOMS generation, sourced from the device-picked
                           // practiceCharSet instead of CWchars; unrelated to Koch Trainer/kochActive.

@@ -36,8 +36,14 @@ und herausragenden Produkt zu machen. Unter den vielen Mitwirkenden
 verdient einer besondere Erwähnung: Hari, OE6HKE – ohne ihn gäbe es den
 M32Pocket nicht!
 
-<!-- WHATSNEW:BEGIN en=5c5599197525 v=10 -->
+<!-- WHATSNEW:BEGIN en=c52cbf1e9574 v=10 -->
 Was ist neu in Version 10?
+
+**V 10.0.1**
+
+-   Der **CW Generator** hat einen neuen Eintrag, **Random QSO**: Du hörst einem Band zu. Zwei Stationen arbeiten einander, mit Rapport, Namen, QTH und den üblichen Abkürzungen und Betriebszeichen. Eine von beiden belegt die Frequenz eine Weile, sodass du sie immer wieder hörst, während ihre Partner wechseln, bis sie ankündigt, dass sie geht (*qsy* oder *qrt*), und jemand anderer die Frequenz übernimmt, oft erst nach der Frage *qrl?*. Die Art des Funkverkehrs wählst du im Untermenü: **SOTA/POTA**, **Standard** (die längeren QSOs auch mit Rig, Antenne, Wetter und Alter) oder **Contest** (Austausch wie mit **Contest Type** eingestellt). Die Station, die die Frequenz belegt, hörst du in deiner **Tone Pitch**, ihren Partner einen Schritt höher oder tiefer, und jede Aussendung beginnt auf dem Display in einer neuen Zeile. Für die Rufzeichen gelten **Length Calls**, **Calls Region** und **Call Prefixes**. **Max \# of Words** zählt weiterhin Wörter, aber ein Durchgang endet nie mitten in einem QSO: Er endet nach dem QSO, in dem die Grenze erreicht wird.
+
+**V 10.0**
 
 -   Zwei Morserinos können jetzt über das Netzwerk eine **Tastverbindung in die Ferne** bilden. Du gibst an deinem Betriebsplatz auf dem einen — dem neuen Modus **Remote Keyer** — und der andere, an der Station, tastet über seinen Anschluss „to Tx“ den Sender: der neue Modus **Remote Rig**. Die Station kann im Nebenzimmer stehen oder in einem anderen Land. Was aus dem Sender kommt, ist das, was du gegeben hast, mit deinem eigenen Timing — ob es von den Paddles kam, von einer Handtaste oder von einem Bug. Es ist eine Tastverbindung, keine Audioverbindung: Deinen Mithörton hörst du lokal und sofort, sodass nichts im Netzwerk deinen Gebe-Rhythmus stören kann; was du *von* der Station hörst, kommt über den Fernsteuer- und Audioweg, den du ohnehin schon benutzt. Die Verbindung läuft über UDP-Port 7374, und die Adresse der Station trägst du im Feld **TRX Peer** unter **Config WiFi** ein — dasselbe Feld, das auch der WiFi-Transceiver verwendet. Beide Seiten sind im Handbuch beschrieben, samt dem, was bei Routern und Firewalls zu beachten ist.
 -   Das serielle Protokoll, das das Konfigurationsprogramm und andere Programme verwenden, steht jetzt auf **Version 1.6**: Es kann die Einstellungen für die Ferntastung (gemeinsames Passwort und Port) und die Einstellungen von Remote Rig und Remote Keyer lesen und setzen, und es meldet die neuen Befehle in seiner Liste der Fähigkeiten. Außerdem hat es Ereignisse und einen Übungsmodus für Übungsprogramme am Computer. Alles aus Version 1.4 funktioniert unverändert weiter.
@@ -931,6 +937,29 @@ wählen:
 -   **Mixed**: Wählt zufällig aus den oben genannten Möglichkeiten
     (zufällige Zeichengruppen, Abkürzungen, englische Wörter und
     Rufzeichen – aber keine Präfixe).
+-   **Random QSO**: Du hörst einem Band zu. Zwei Stationen arbeiten
+    einander, mit Rapport, Namen, QTH und den üblichen Abkürzungen und
+    Betriebszeichen. Eine von beiden belegt die Frequenz eine Weile: Du
+    hörst sie immer wieder, während ihre Partner wechseln, bis sie
+    ankündigt, dass sie geht (*qsy* oder *qrt*); nach einer kurzen Stille
+    übernimmt jemand anderer die Frequenz, oft erst nach der Frage
+    *qrl?*. Die Art des Funkverkehrs wählst du im Untermenü:
+    **SOTA/POTA** (kurze Verbindungen mit einem Aktivierer auf einem
+    Gipfel oder in einem Park), **Standard** (QSOs mit Rapport, Name und
+    QTH, die längeren auch mit Rig, Antenne, Wetter und Alter) oder
+    **Contest** (eine Station ruft CQ und arbeitet einen Anrufer nach dem
+    anderen; der Austausch folgt der Einstellung **Contest Type**:
+    CQ-Zone oder Seriennummer). Die Station, die die Frequenz belegt,
+    hörst du in deiner **Tone Pitch**, ihren Partner einen Schritt höher
+    oder tiefer – wie auf dem Band, wo du auf die Station auf der Frequenz
+    abstimmst und die anrufende ein wenig daneben liegt. Jede Aussendung
+    beginnt auf dem Display in einer neuen Zeile. Die Rufzeichen folgen
+    den Einstellungen **Length Calls**, **Calls Region** und **Call
+    Prefixes**. **Max \# of Words** zählt weiterhin Wörter, aber ein
+    Durchgang endet nie mitten in einem QSO: Der Morserino beendet das
+    QSO, in dem die Grenze erreicht wird, und sendet dann das
+    abschließende "+". Hältst du mitten in einer Aussendung an, beginnt
+    diese Aussendung beim Weitermachen wieder von vorne.
 -   **File Player**: Spielt den Inhalt einer auf den Morserino-32
     hochgeladenen Datei im Morsecode ab. Derzeit kann nur eine Datei
     gespeichert werden; sobald du eine neue hochlädst, wird die alte
@@ -1124,6 +1153,18 @@ erzeugt werden.
 Zu den weniger häufig verwendeten Einstellungen **Key ext TX**,
 **CW Gen Displ** und **Generator Tx** siehe Abschnitt **Einstellungen zur CW-Generierung**.
 
+::: note
+**Vorsicht mit Key ext TX.** Mit **Keyer & Gen.** oder **Keyer&Gen.&RX**
+sendet dein Sender alles, was der CW Generator erzeugt – Zufallsgruppen,
+Wörter, Rufzeichen und, bei **Random QSO**, ganze QSOs zwischen Stationen,
+die nicht du bist. Generierte Rufzeichen können echten Stationen gehören.
+Bevor du so etwas aussendest, vergewissere dich, dass deine Lizenz es
+erlaubt (etwa als Morse-Übungsaussendung, mit deinem eigenen Rufzeichen
+gekennzeichnet), und lass es nie so hinausgehen, als wäre es echter
+Funkverkehr. Zum Üben mit einem Sender ist eine Kunstantenne die sichere
+Wahl.
+:::
+
 ## Echo Trainer
 
 In diesem Modus erzeugt der Morserino-32 ein Wort oder eine
@@ -1169,8 +1210,9 @@ falls du sie als Ausgangspunkt für eigene Töne verwenden möchtest.
 Die Vorgabe wird normalerweise nicht angezeigt; nur deine Antwort ist
 sichtbar.
 
-Die Untermenüs sind dieselben wie beim CW Generator: Random, CW Abbrevs,
-English Words, Call Signs, Prefixes, Mixed, File Player und Practice Set.
+Die Untermenüs sind dieselben wie beim CW Generator, ohne **Random QSO**:
+Random, CW Abbrevs, English Words, Call Signs, Prefixes, Mixed, File Player
+und Practice Set.
 
 Wie beim CW Generator **startest** du diesen Modus **durch Drücken eines
 Paddles** (oder des ENCODERs oder – bei Verwendung einer – der
@@ -4094,7 +4136,7 @@ Trainer relevant!
 | **Call Prefixes** | Über diese Einstellung kannst du sehr seltene Präfixe herausfiltern und nur Rufzeichen mit geläufigeren Präfixen erhalten. Gilt auch für **Prefixes**. | **Common only** / All |
 | **Length Abbrev** | Wähle die maximale Länge der zufällig generierten gängigen CW-Abkürzungen und Q-Gruppen. | **Unlimited** / max. 2 – max. 6 |
 | **Word Length** | Wähle die Länge der zufällig generierten gängigen englischen Wörter: eine Höchstlänge oder 4 Buchstaben und mehr (vor 9.1 hieß diese Einstellung **Length Words**). | **Unlimited** / up to 2 – up to 6 / 4 or more |
-| **Max \# of Words** | Wenn die angegebene Anzahl von Wörtern oder Buchstabengruppen generiert wurde, erzeugt der Morserino-32 ein abschließendes AR-Betriebszeichen ("+"), um das Ende dieser Sequenz anzuzeigen, und hält dann an und wartet. Mit einem Paddle-Berühren (oder einem Klick auf den ENCODER-Knopf) fährt er fort und erzeugt die nächste Wortfolge. Dieses abschließende "+" wird, wie das einleitende *vvv\<ka>*, fett auf dem Display dargestellt. *(Wenn „Auto Stop" aktiv ist, wird diese Einstellung im Modus CW Generator ignoriert.)* | **Unlimited** / 5 bis 250 in 5er-Schritten |
+| **Max \# of Words** | Wenn die angegebene Anzahl von Wörtern oder Buchstabengruppen generiert wurde, erzeugt der Morserino-32 ein abschließendes AR-Betriebszeichen ("+"), um das Ende dieser Sequenz anzuzeigen, und hält dann an und wartet. Mit einem Paddle-Berühren (oder einem Klick auf den ENCODER-Knopf) fährt er fort und erzeugt die nächste Wortfolge. Dieses abschließende "+" wird, wie das einleitende *vvv\<ka>*, fett auf dem Display dargestellt. Bei **Random QSO** werden die Wörter ebenso gezählt, die Sequenz endet aber erst nach dem QSO, in dem die Grenze erreicht wird. *(Wenn „Auto Stop" aktiv ist, wird diese Einstellung im Modus CW Generator ignoriert.)* | **Unlimited** / 5 bis 250 in 5er-Schritten |
 | **Stop/Next/Rep** | Stoppt die Generierung von Morsezeichen nach jedem Wort in den Modi CW Generator und Koch Generator, um das Erlernen des Kopierens ohne Mitschreiben zu unterstützen. Fortfahren durch Berühren des rechten Paddles (nächstes Wort) oder des linken Paddles (Wort wiederholen). *Diese Option und die Option „Each Word 2x" sind nicht miteinander kompatibel: Wenn eine auf ON gesetzt wird, wird die andere automatisch auf OFF gesetzt.* | ON / **OFF** |
 | **CW Gen Displ** | Wähle, wie der CW-Generator oder die CW-Transceiver das Generierte oder Empfangene anzeigen sollen. | Display off / **Char by Char** / Word by word |
 | **Randomize File** | Wenn auf „On" gesetzt, überspringt der File Player nach jedem gesendeten Wort n Wörter (n = Zufallszahl zwischen 0 und 255). | **Off** / On |
@@ -4129,14 +4171,14 @@ Senders), für das Dekodieren von Morsezeichen oder für den QSO Bot
 
 | Einstellung | Beschreibung | Werte |
 |---|---|---|
-| **Key ext TX** | Legt fest, ob ein angeschlossener Sender getastet werden soll. **Gen** = Generatormodi, **RX** =[ LoRa- oder]{.classic} WiFi-Empfangsmodi. Die Option **Keyer & Gen.** lässt den Morserino einen externen Sender auch im Generatormodus tasten (z.B. für Trainingsübertragungen). Die Option **Keyer&Gen.&RX** ist nützlich, wenn du auf deinem Sender das senden möchtest, was der Morserino über[ LoRa oder]{.classic} WLAN empfangen hat (für Fernbedienung). | Never / **CW Keyer only** (gilt auch für Transceiver-Modi) / Keyer & Gen. / Keyer&Gen.&RX |
+| **Key ext TX** | Legt fest, ob ein angeschlossener Sender getastet werden soll. **Gen** = Generatormodi, **RX** =[ LoRa- oder]{.classic} WiFi-Empfangsmodi. Die Option **Keyer & Gen.** lässt den Morserino einen externen Sender auch im Generatormodus tasten (z.B. für Trainingsübertragungen). Die Option **Keyer&Gen.&RX** ist nützlich, wenn du auf deinem Sender das senden möchtest, was der Morserino über[ LoRa oder]{.classic} WLAN empfangen hat (für Fernbedienung). **Vorsicht:** Mit den beiden **Gen**-Optionen geht alles, was der CW Generator erzeugt, in die Luft, auch fremde Rufzeichen und, bei **Random QSO**, ganze QSOs – siehe den Hinweis am Ende des Abschnitts **CW Generator**. | Never / **CW Keyer only** (gilt auch für Transceiver-Modi) / Keyer & Gen. / Keyer&Gen.&RX |
 | []{.pocket .pocket-a11y}**WinKeyer Tx** | (Nur für M32 Pocket) Welcher Modus startet, wenn ein Logprogramm den WinKeyer öffnet, während der Morserino im Hauptmenü ist (Abschnitt **WinKeyer**): **Local** startet **WinKeyer**, der einen an „to Tx“ angeschlossenen Sender tastet; **Remote** startet **Remote WinKeyer**, der über eine Tastverbindung einen entfernten Sender tastet (Abschnitt **Einen entfernten Transceiver tasten**). Die Auswahl eines der beiden Modi im Menü bleibt davon unberührt. | **Local** / Remote |
 | **Generator Tx** | Ermöglicht dem CW-Generator, das Generierte[ entweder über LoRa oder WLAN]{.classic}[über WLAN]{.pocket .pocket-a11y} zu senden – so kann ein Gerät etwas erzeugen und mehrere andere die gleiche Sequenz empfangen. Verwendbar in allen CW-Generator- und Koch/CW-Generator-Modi einschließlich File Player. Nützlich für Lerngruppen. Auf öffentlichen M32-Chat-Servern sollte dies nur mit Vorsicht und nicht über längere Zeit verwendet werden; sehr praktisch hingegen für eine Gruppe im gleichen Netzwerksegment (Broadcast als TrX-Peer oder privater Chat-Server) oder[ über LoRa (oder]{.classic} WiFi Trx mit EspNow[)]{.classic}, wenn alle Teilnehmer nah genug beieinander sind. [*Beim Senden über LoRa muss eine Antenne angeschlossen sein, sonst wird der LoRa-Transceiver irgendwann zerstört!*]{.classic} | [**Tx OFF** (= generierte Morsezeichen nicht aussenden) / LoRa Tx ON (mit LoRa senden) / WiFi Tx ON (mit WLAN senden)]{.classic}[**WiFi Tx OFF** (= generierte Morsezeichen nicht aussenden) / WiFi Tx ON (mit WLAN senden)]{.pocket .pocket-a11y} |
 | **Trx Channel** | Wählt den Kanal für[ LoRa oder]{.classic} EspNow (ein WLAN-Peer-to-Peer-Modus ohne Access Point). [Bei LoRa ist dies ein virtueller Kanal; bei EspNow wird]{.classic}[Dabei wird]{.pocket .pocket-a11y} die Frequenz tatsächlich zwischen WLAN-Kanal 6 (**Standard Ch**) und 1 (**Secondary Ch**) gewechselt. Weitere Informationen zu EspNow findest du in Abschnitt **WiFi Trx**. | **Standard Ch** / Secondary Ch |
 | **Bandwidth** | Legt die Bandbreite fest, die der CW-Decoder verwendet (implementiert in Software als sogenannter Goertzel-Filter). **Wide** = ca. 600 Hz, **Narrow** = ca. 150 Hz; Mittenfrequenz = ca. 700 Hz. | **Wide** / Narrow |
 | **Decoded on I/O** | Normalerweise wird dekodiertes CW von einer externen Quelle (bei Verwendung eines der Transceiver-Modi oder des Decoders für Audiodekodierung) über den Lautsprecher (oder Kopfhörer) abgespielt, aber nicht an den externen Audio-E/A-Anschluss gesendet. Bei Einstellung auf „ON" wird der Ton auch an den externen Audio-E/A-Anschluss gesendet. **Beim M32Pocket wird diese Einstellung ignoriert!** | On / **Off** |
 | **QSO Difficulty** | Wie nachsichtig und wie gesprächig der QSO-Bot-Partner ist (alle QSO-Bot-Modi, Abschnitt **QSO Bot**). **Beginner** ist geduldig (mehr Zeit zum Antworten, ein zusätzlicher Versuch), gibt Rapporte voll ausgeschrieben (599 statt 5nn) und verwendet klare, ruhige Aufforderungen. **Advanced** hält ein strafferes Tempo und verwendet knappe Aufforderungen wie von einem erfahrenen Operator. **Intermediate** liegt dazwischen. | Beginner / **Intermediate** / Advanced |
-| **Contest Type** | Nur relevant im **Contest**-Modus des QSO Bots (Abschnitt **QSO Bot**): welcher Contest-Austausch verwendet wird. **CQ WW** sendet 5NN + die CQ-Zone des Bot-Rufzeichens; **WPX/Sprint** sendet 5NN + eine Seriennummer. | **CQ WW** / WPX/Sprint |
+| **Contest Type** | Nur relevant im **Contest**-Modus des QSO Bots (Abschnitt **QSO Bot**) und von **CW Generator → Random QSO**: welcher Contest-Austausch verwendet wird. **CQ WW** sendet 5NN + die CQ-Zone des Rufzeichens der sendenden Station; **WPX/Sprint** sendet 5NN + eine Seriennummer. | **CQ WW** / WPX/Sprint |
 
 ### Einstellungen zur Ferntastung
 

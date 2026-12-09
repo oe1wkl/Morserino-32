@@ -33,14 +33,14 @@
 <div class="title-page">
 <div class="title-blue-band"><h1>Morserino-32</h1></div>
 <div class="title-grey-band"><p>User Manual</p></div>
-<div class="title-version">Version 10.x<br>November 2026</div>
+<div class="title-version">Version 10.x<br>December 2026</div>
 <div class="title-variant">for all Morserino-32 models</div>
 <div class="title-logo"><img src="images/M32_logo.png" alt="M32 Logo"></div>
 </div>
 
 <div class="edition-page">
 <p><strong>M32 — User Manual</strong></p>
-<p>Edition V 10.x, November 2026 — for all Morserino-32 models</p>
+<p>Edition V 10.x, December 2026 — for all Morserino-32 models</p>
 <p>© Copyright 2016-2026 by Willi Kraml, OE1WKL</p>
 <p>This work is licensed under a CC BY 4.0 license. To view a copy of this
 license, visit <a href="http://creativecommons.org/licenses/by/4.0/">http://creativecommons.org/licenses/by/4.0/</a></p>
@@ -185,8 +185,13 @@ The font family used is Lato.</p>
 <p><strong>If your M32 Pocket does not speak yet.</strong> A new Pocket is delivered with the Standard edition, which is silent. The firmware this manual describes is installed from a computer over USB, and takes a few minutes: see <strong>Making the M32 Pocket Speak: Installing the Accessibility Edition</strong>, the first section of the chapter <strong>Quick Guide to Using the M32</strong>.</p>
 </div>
 <p>I would like to thank all those who contributed–through code, comments, suggestions, criticism, reviews, blog entries, Youtube videos and other means–to making the Morserino-32 a successful and outstanding product. Among the many contributors, one deserves special mention: Hari, OE6HKE — without him the M32 Pocket wouldn’t exist!</p>
-<!-- WHATSNEW:BEGIN en=5c5599197525 v=10 -->
+<!-- WHATSNEW:BEGIN en=c52cbf1e9574 v=10 -->
 <p>What is new in Version 10?</p>
+<p><strong>V 10.0.1</strong></p>
+<ul>
+<li><strong>CW Generator</strong> has a new entry, <strong>Random QSO</strong>: you listen in on a band. Two stations work each other, with signal reports, names, QTHs and the usual abbreviations and pro signs. One of them holds the frequency for a while, so you hear it again and again while its partners change, until it says that it is leaving (<em>qsy</em> or <em>qrt</em>) and somebody else takes the frequency, often after asking <em>qrl?</em>. Choose the kind of traffic in the submenu: <strong>SOTA/POTA</strong>, <strong>Standard</strong> (the longer QSOs also with rig, antenna, weather and age) or <strong>Contest</strong> (exchange as set with <strong>Contest Type</strong>). The station holding the frequency is heard at your <strong>Tone Pitch</strong>, its partner one step higher or lower, and each transmission starts on a new line of the display. <strong>Length Calls</strong>, <strong>Calls Region</strong> and <strong>Call Prefixes</strong> apply to the call signs. <strong>Max # of Words</strong> still counts words, but a run never ends in the middle of a QSO: it ends after the QSO in which the limit is reached.</li>
+</ul>
+<p><strong>V 10.0</strong></p>
 <ul>
 <li>Two Morserinos can now form a <strong>remote keying link</strong> over the network. You key one of them at your operating position — the new mode <strong>Remote Keyer</strong> — and the other one, at the station, keys the transmitter through its „to Tx” connector: the new mode <strong>Remote Rig</strong>. The station may be in the next room or in another country. What comes out of the transmitter is what you keyed, with your own timing, whether it came from the paddles, from a straight key or from a bug. It is a keying link, not an audio link: you hear your own sidetone locally and immediately, so nothing on the network can disturb your sending rhythm, while what you hear <em>from</em> the station comes over whatever remote-control and audio path you already use. The link runs over UDP port 7374, and the address of the rig goes into the <strong>TRX Peer</strong> field of <strong>Config WiFi</strong> — the same field the WiFi transceiver uses. Both ends are described in the manual, including what to do about routers and firewalls.</li>
 <li>The serial protocol used by the Configuration Tool and other programs is now at <strong>version 1.6</strong>: it can read and set the remote-keying settings (the shared secret and the port) as well as the Remote Rig and Remote Keyer preferences, and reports the new commands through its capability list. It also has events and a practice mode for practice programs on a computer. Everything from version 1.4 keeps working unchanged.</li>
@@ -700,6 +705,7 @@ The font family used is Lato.</p>
 <li><strong>Call Signs</strong>: Generates amateur radio call signs (these are not always real call signs, and there will be some generated that would not exist in the real world, as certain suffixes might not have been assigned to anyone). The maximum length can be selected through a preference, as well as (if you like it so) the continent of the call signs generated, and if it should not generate call signs with extremely rare prefixes. The prefixes, and their call-area digits, follow call signs actually heard on the air.</li>
 <li><strong>Prefixes</strong>: Generates call sign prefixes – the beginning of a call sign up to and including its call-area digit, like OE3, DL1, KD9, VE3, UA9 or 3B8 – to train the part of a call that tells you where a station is. Which prefixes come up, and how often each call-area digit, follows call signs actually heard on the air: OE3 is frequent, OE0 never appears. The preferences <strong>Calls Region</strong> and <strong>Call Prefixes</strong> apply here as well; <strong>Length Calls</strong> does not – prefixes are short anyway.</li>
 <li><strong>Mixed</strong>: Selects randomly from the previous possibilities (random character groups, abbreviations, English words and call signs – but not prefixes).</li>
+<li><strong>Random QSO</strong>: Lets you listen in on a band. Two stations work each other, with signal reports, names, QTHs and the usual abbreviations and pro signs. One of them holds the frequency for a while: you hear it again and again while its partners change, until it says that it is leaving (<em>qsy</em> or <em>qrt</em>); after a moment of silence somebody else takes the frequency, often after asking <em>qrl?</em> first. Choose the kind of traffic in the submenu: <strong>SOTA/POTA</strong> (short contacts with an activator on a summit or in a park), <strong>Standard</strong> (QSOs with report, name and QTH, the longer ones also with rig, antenna, weather and age) or <strong>Contest</strong> (a station calling CQ and working one caller after the other; the exchange follows the preference <strong>Contest Type</strong>: CQ zone or serial number). The station that holds the frequency is heard at your <strong>Tone Pitch</strong>, its partner one step higher or lower – as on the air, where you tune to the station on the frequency and the one calling it is a little off. Each transmission starts on a new line of the display. The call signs follow the preferences <strong>Length Calls</strong>, <strong>Calls Region</strong> and <strong>Call Prefixes</strong>. <strong>Max # of Words</strong> still counts words, but a run never ends in the middle of a QSO: the Morserino finishes the QSO in which the limit is reached, and then sends the closing “+”. If you pause in the middle of a transmission, that transmission starts again from its beginning when you continue.</li>
 <li><strong>File Player</strong>: Plays in Morse code the content of a file that has been uploaded to the Morserino-32. Currently it can hold just one file, as soon as you upload a new one, the old one will be overwritten. But your file can have <strong>up to 16 parts</strong> (see below about encoding and creating multi-part files), and you can choose which of the parts you are going to use!<br/> <strong>Upload of files</strong> works <span class="classic pocket">through WiFi from your PC (or Mac or tablet or smartphone or whatever – see the section <strong>Uploading a Text File</strong> for instructions how to do this), or</span> by using the method described in <strong>Using a Browser to set up M32 Preferences</strong>.</li>
 <li><strong>Practice Set</strong>: Generates random characters from a pool you pick yourself, right on the device – e.g. just the few characters you personally find difficult. Build (and change) the pool with the <strong>Practice Set</strong> entry in the preferences menu (see <strong>Practice Set</strong> under <strong>Preferences regarding CW Generation</strong> below); it is saved on the device and stays in effect until you change it again. This is unrelated to the Koch Trainer’s own <strong>Custom Chars</strong> lesson (see the section <strong>Koch: Select Lesson</strong>, last paragraph) – the two character sets are stored and edited separately.</li>
 </ul>
@@ -749,6 +755,9 @@ The font family used is Lato.</p>
 <p><strong>Word Length</strong>: The length of common English words that will be generated: <strong>Unlimited</strong>, a maximum (<strong>up to 2</strong> … <strong>up to 6</strong>), or <strong>4 or more</strong> to train longer words. In the Koch Trainer, if no word of 4 or more letters can be built from the characters of your lesson yet, words of any length are used instead.</p>
 <p><strong>Each Word 2x:</strong> Each “word” (characters between spaces) will be output twice, as a help to learn to copy by ear (ON). This is also called word doubler. If an increased space between the characters has been selected (“Farnsworth Spacing”), the repetition can also be generated with a smaller space (<strong>ON less ICS</strong>) or without Farnsworth Spacing (<strong>ON true WpM</strong>).</p>
 <p>For the less frequently used preferences <strong>Key ext TX</strong>, <strong>CW Gen Displ</strong> and Generator Tx see the section <strong>Preferences regarding CW Generation</strong>.</p>
+<div class="note">
+<p><strong>Caution with Key ext TX.</strong> With <strong>Keyer &amp; Gen.</strong> or <strong>Keyer&amp;Gen.&amp;RX</strong>, your transmitter sends whatever the CW Generator generates – random groups, words, call signs and, in <strong>Random QSO</strong>, complete QSOs between stations that are not you. Generated call signs can belong to real stations. Before you put any of this on the air, make sure your licence allows it (for example as a code practice transmission, identified with your own call sign), and never let it go out as if it were real traffic. For practice with a transmitter, a dummy load is the safe choice.</p>
+</div>
 <h2 data-number="5.3" id="echo-trainer"><span class="header-section-number">5.3</span> Echo Trainer</h2>
 <p>In this mode the Morserino-32 generates a word or group of characters as a prompt. You have the same selection options as with the CW Generator. Then, it waits for you to repeat these characters using the paddle (or a straight key). If you wait too long or your response is not identical to what was generated, an error is indicated on the display and by sound (a signal that falls in pitch, while the acknowledgement rises), and the prompt word is repeated. If you enter the correct characters, this is indicated acoustically and on the screen. Then, you are prompted for the next word.</p>
 <div class="note pocket pocket-a11y">
@@ -757,7 +766,7 @@ The font family used is Lato.</p>
 <p>A ready-made set of six pairs – a fanfare, handbells, a marimba, a soft chime, a minimal “soft &amp; simple” pair and an arcade-style pair – comes with the Configuration Tool, already at a suitable level. You do not have to download anything: under <strong>Files</strong>, the <strong>Sound Packs</strong> section plays each sound in your browser so you can hear it before deciding, installs the pair you pick with a single click, and can remove both files again to bring the built-in signals back. The same packs are also in the repository, at <a href="https://github.com/oe1wkl/Morserino-32/tree/master/Documentation/Sound%20Packs">Sound Packs</a>, if you want them as a starting point for making your own.</p>
 </div>
 <p>In this mode, the prompt word will not normally be displayed; only your response will be shown.</p>
-<p>The sub-menus are the same as for the CW Generator: Random, CW Abbrevs, English Words, Call Signs, Prefixes, Mixed, File Player and Practice Set.</p>
+<p>The sub-menus are the same as for the CW Generator, without <strong>Random QSO</strong>: Random, CW Abbrevs, English Words, Call Signs, Prefixes, Mixed, File Player and Practice Set.</p>
 <p>Like in CW Generator mode, you <strong>start</strong> this mode <strong>by pressing a paddle</strong> (or the ENCODER, or – if you are using one – the straight key), and then the sequence “vvv&lt;ka&gt;” will be generated as an alert before the echo training starts. You cannot stop or interrupt this mode by pressing the paddle or the straight key – after all, you use the paddle (or straight key) to generate your responses! <strong>So the only way to stop this mode is a click of the ENCODER button.</strong></p>
 <p>During your response, if you realize you made an error, you can “reset” your response by entering the character for “ERROR”, i.e. a series of 8 dots (sometimes also represented as pro-Sign &lt;HH&gt;; the Morserino accepts any series of dots equal or longer than 7 dots). &lt;err&gt; will show on the display, and you can restart your entry from the beginning.<br/> The M32 also accepts a series of four times the letter e (“eeee”) as a way to reset the response.</p>
 <p>Again, like with the CW Generator, you can set a huge range of preferences to fine tune the generation of things. Of particular interest for the Echo Trainer are the ones described below.</p>
@@ -2948,7 +2957,7 @@ The font family used is Lato.</p>
 </tr>
 <tr>
 <td>Max # of Words</td>
-<td>When the specified number of words or letter groups has been generated, the Morserino-32 will generate a final AR (“+”) pro sign to indicate that this sequence is over, and then pause and wait – with a touch of a paddle (or clicking the ENCODER knob) it will continue and generate the next sequence of words. This closing “+”, like the opening <em>vvv&lt;ka&gt;</em>, is shown in bold on the display. <em>(When “Auto Stop” is active, this preference will be ignored in CW Generator mode.)</em></td>
+<td>When the specified number of words or letter groups has been generated, the Morserino-32 will generate a final AR (“+”) pro sign to indicate that this sequence is over, and then pause and wait – with a touch of a paddle (or clicking the ENCODER knob) it will continue and generate the next sequence of words. This closing “+”, like the opening <em>vvv&lt;ka&gt;</em>, is shown in bold on the display. In <strong>Random QSO</strong> the words are counted as well, but the sequence ends only after the QSO in which the limit is reached. <em>(When “Auto Stop” is active, this preference will be ignored in CW Generator mode.)</em></td>
 <td><strong>Unlimited</strong> / 5 to 250 in steps of 5</td>
 </tr>
 <tr>
@@ -3045,7 +3054,7 @@ The font family used is Lato.</p>
 <tbody>
 <tr>
 <td>Key ext TX</td>
-<td>Here you determine, if a connected Transmitter will be keyed when you use the device. <strong>Gen</strong> = generator modes, <strong>RX</strong> = <span class="classic">LoRa or</span> WiFi Receiver modes. The option <strong>Keyer &amp; Gen.</strong> makes the Morserino key an external transmitter also from generator mode, useful for training transmissions, for example. The option <strong>Keyer&amp;Gen.&amp;RX</strong> is useful if you want to transmit on your transmitter what the Morserino received through <span class="classic">LoRa or</span> WiFi (for remote operations).</td>
+<td>Here you determine, if a connected Transmitter will be keyed when you use the device. <strong>Gen</strong> = generator modes, <strong>RX</strong> = <span class="classic">LoRa or</span> WiFi Receiver modes. The option <strong>Keyer &amp; Gen.</strong> makes the Morserino key an external transmitter also from generator mode, useful for training transmissions, for example. The option <strong>Keyer&amp;Gen.&amp;RX</strong> is useful if you want to transmit on your transmitter what the Morserino received through <span class="classic">LoRa or</span> WiFi (for remote operations). <strong>Caution:</strong> with the two <strong>Gen</strong> options, everything the CW Generator generates goes on the air, including other people’s call signs and, in <strong>Random QSO</strong>, complete QSOs – see the note at the end of section <strong>CW Generator</strong>.</td>
 <td>Never / <strong>CW Keyer only</strong> (and also for Transceiver modes) /<br/> Keyer &amp; Gen. / Keyer&amp;Gen.&amp;RX</td>
 </tr>
 <tr>
@@ -3080,7 +3089,7 @@ The font family used is Lato.</p>
 </tr>
 <tr>
 <td>Contest Type</td>
-<td>Only relevant in the QSO Bot’s <strong>Contest</strong> mode (section <strong>QSO Bot</strong>): which contest exchange the bot uses. <strong>CQ WW</strong> sends 5NN + the CQ zone of the bot’s callsign; <strong>WPX/Sprint</strong> sends 5NN + a serial number.</td>
+<td>Only relevant in the <strong>Contest</strong> mode of the QSO Bot (section <strong>QSO Bot</strong>) and of <strong>CW Generator → Random QSO</strong>: which contest exchange is used. <strong>CQ WW</strong> sends 5NN + the CQ zone of the sending station’s call sign; <strong>WPX/Sprint</strong> sends 5NN + a serial number.</td>
 <td><strong>CQ WW</strong> / WPX/Sprint</td>
 </tr>
 </tbody>
@@ -4968,6 +4977,6 @@ click = no</code></pre>
 </tr>
 </tbody>
 </table>
-<!-- MANUALFRESH: lang=en src=78cc2ad33a2d -->
+<!-- MANUALFRESH: lang=en src=49c0e98f05f9 -->
 </body>
 </html>

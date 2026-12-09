@@ -30,6 +30,12 @@ on-screen text since beta 2). Still owed from the CW timing fix 477f330 (already
 (`MorseCwEngine`, element space now `ditLength - KEYOUT_EDGE_MS`) has not been checked by ear** — listen to Fox
 Hunt / Morse Invaders / Radio Cave on a beta-3 Pocket.
 
+**Random QSO (2026-12-08, branch `random-qso`, worktree `../Morserino-32-random-qso`, not merged):** new CW Generator
+entry that plays QSOs between random stations as heard on a band (SOTA/POTA / Standard / Contest submenu; one
+station holds the frequency for a run and leaves with qsy/qrt; partner one Pitch step off; Max # of Words ends a run
+only after a complete QSO). Built Classic/Pocket/a11y, host-tested, manuals EN+DE + clip done. Owed: Willi reviews
+the draft QSO texts, bench on both units, hears the "Random QSO" clip. See `devdocs/random-qso/DESIGN.md`.
+
 **Since beta 3 (2026-11-18):** Ultimatic follows SP5DNA's spec rev-2026-11-17 — a re-press of the paddle that is
 sending is never stored (hold dah, tap dit twice → N, not D); 805ddb5, benched on the Pocket, merged to master and
 pushed. Details: `devdocs/ultimatic/FOLLOWUP_CURTIS_B.md` §10.

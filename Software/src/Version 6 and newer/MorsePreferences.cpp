@@ -549,7 +549,7 @@ parameter MorsePreferences::pliste[] = {
   {
     0, 0, 1, 1,                                                 // Contest type: 0=CQ WW, 1=WPX/Sprint
     "Contest Type",
-    "Which contest exchange the bot uses when Contest is selected",
+    "Which contest exchange QSO Bot and Random QSO use in Contest",
     true,
     {"CQ WW", "WPX/Sprint"}
   },
@@ -846,6 +846,26 @@ FilePart MorsePreferences::fileParts[MAX_FILE_PARTS];
                                                    posKeyExternalTx, posLoraCwTransmit, posLoraChannel,
                                                    PREFPOS_GENERAL PREFPOS_PADDLES
                                                  };
+ // Random QSO: the call sign settings shape the stations on the band (Length Calls, Calls Region, Call Prefixes);
+ // Max # of Words still counts words but ends a run only after a complete QSO (Willi, 2026-12-08). Its Contest entry
+ // also takes the QSO Bot's Contest Type for the exchange. Tone Shift does not act: the stations' pitch steps do.
+#ifdef CONFIG_QSO_BOT
+#define QSOGENCONTEST posQsoBotContestType,
+#else
+#define QSOGENCONTEST
+#endif
+ prefPos MorsePreferences::qsoGenOptions[] =     { posInterCharSpace, posInterWordSpace,
+                                                   posCallLength, posCallContinent, posCallCommon,
+                                                   posMaxSequence, posAutoStop, posGeneratorDisplay, posWordDoubler,
+                                                   posKeyExternalTx, posLoraCwTransmit, posLoraChannel,
+                                                   PREFPOS_GENERAL PREFPOS_PADDLES
+                                                 };
+ prefPos MorsePreferences::qsoGenContestOptions[] = { posInterCharSpace, posInterWordSpace,
+                                                   posCallLength, posCallContinent, posCallCommon, QSOGENCONTEST
+                                                   posMaxSequence, posAutoStop, posGeneratorDisplay, posWordDoubler,
+                                                   posKeyExternalTx, posLoraCwTransmit, posLoraChannel,
+                                                   PREFPOS_GENERAL PREFPOS_PADDLES
+                                                 };
  // Tone Shift: the file's tone marker (<t>, \t, [t]) switches to the shifted pitch (pitch() in m32_v6.ino)
  prefPos MorsePreferences::playerOptions[] =     { posInterCharSpace, posInterWordSpace,
                                                    posMaxSequence, posAutoStop, posGeneratorDisplay, posRandomFile, posWordDoubler, posEchoToneShift,
@@ -994,6 +1014,8 @@ prefPos *MorsePreferences::currentOptions = MorsePreferences::allOptions;
 
 int MorsePreferences::keyerOptionsSize = SizeOfArray(MorsePreferences::keyerOptions);
 int MorsePreferences::generatorOptionsSize = SizeOfArray(MorsePreferences::generatorOptions);
+int MorsePreferences::qsoGenOptionsSize = SizeOfArray(MorsePreferences::qsoGenOptions);
+int MorsePreferences::qsoGenContestOptionsSize = SizeOfArray(MorsePreferences::qsoGenContestOptions);
 int MorsePreferences::playerOptionsSize = SizeOfArray(MorsePreferences::playerOptions);
 int MorsePreferences::echoPlayerOptionsSize = SizeOfArray(MorsePreferences::echoPlayerOptions);
 int MorsePreferences::echoTrainerOptionsSize = SizeOfArray(MorsePreferences::echoTrainerOptions);

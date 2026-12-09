@@ -398,6 +398,7 @@ Quick Start
 Random
 Random group length
 Random Groups
+Random QSO
 Randomize File
 Recall snapshot
 Remote

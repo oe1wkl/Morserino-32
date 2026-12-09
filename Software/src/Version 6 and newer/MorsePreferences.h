@@ -230,6 +230,8 @@ namespace MorsePreferences
 
   extern  prefPos keyerOptions[];
   extern  prefPos generatorOptions[];
+  extern  prefPos qsoGenOptions[];
+  extern  prefPos qsoGenContestOptions[];
   extern  prefPos playerOptions[];
   extern  prefPos echoPlayerOptions[];
   extern  prefPos echoTrainerOptions[];
@@ -269,6 +271,8 @@ namespace MorsePreferences
 
   extern int keyerOptionsSize;
   extern int generatorOptionsSize;
+  extern int qsoGenOptionsSize;
+  extern int qsoGenContestOptionsSize;
   extern int playerOptionsSize;
   extern int echoPlayerOptionsSize;
   extern int echoTrainerOptionsSize;

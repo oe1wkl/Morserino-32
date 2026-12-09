@@ -1,6 +1,9 @@
 # Change History
 ### CHANGES V. 10.0.1
 
+#### New Features:
+* **CW Generator** has a new entry, **Random QSO**: you listen in on a band. Two stations work each other, with signal reports, names, QTHs and the usual abbreviations and pro signs. One of them holds the frequency for a while, so you hear it again and again while its partners change, until it says that it is leaving (*qsy* or *qrt*) and somebody else takes the frequency, often after asking *qrl?*. Choose the kind of traffic in the submenu: **SOTA/POTA**, **Standard** (the longer QSOs also with rig, antenna, weather and age) or **Contest** (exchange as set with **Contest Type**). The station holding the frequency is heard at your **Tone Pitch**, its partner one step higher or lower, and each transmission starts on a new line of the display. **Length Calls**, **Calls Region** and **Call Prefixes** apply to the call signs. **Max \# of Words** still counts words, but a run never ends in the middle of a QSO: it ends after the QSO in which the limit is reached.
+
 #### Bug Fixes:
 
 ### CHANGES V. 10.0

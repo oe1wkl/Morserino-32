@@ -28,57 +28,59 @@ Device order = `allOptions[]`. Manual = section and row of the preference tables
 | 11 | Invader Orient. | `posInvaderOrient` | — | — | General Preferences | 11 |
 | 12 | Serial Output | `posSerialOut` | ✓ | ✓ | General Preferences | 12 |
 | 13 | Bluetooth Use | `posBluetoothOut` | ✓ | ✓ | General Preferences | 13 |
-| 14 | Paddle Polar. | `posPolarity` | ✓ | ✓ | Preferences regarding Key, Paddles and Keyer | 1 |
-| 15 | External Pol. | `posExtPddlPolarity` | ✓ | ✓ | Preferences regarding Key, Paddles and Keyer | 2 |
-| 16 | Keyer Mode | `posCurtisMode` | ✓ | ✓ | Preferences regarding Key, Paddles and Keyer | 3 |
-| 17 | CurtisB DahT% | `posCurtisBDahTiming` | ✓ | ✓ | Preferences regarding Key, Paddles and Keyer | 4 |
-| 18 | CurtisB DitT% | `posCurtisBDotTiming` | ✓ | ✓ | Preferences regarding Key, Paddles and Keyer | 5 |
-| 19 | AutoChar Spc | `posACS` | ✓ | ✓ | Preferences regarding Key, Paddles and Keyer | 6 |
-| 20 | Latency | `posLatency` | ✓ | ✓ | Preferences regarding Key, Paddles and Keyer | 7 |
-| 21 | BLT <AR> | `posBluetoothARkey` | ✓ | ✓ | Preferences regarding Key, Paddles and Keyer | 8 |
-| 22 | Koch Sequence | `posKochSeq` | ✓ | ✓ | Preferences regarding Koch Character Sequence | 1 |
-| 23 | LICW Carousel | `posCarouselStart` | ✓ | ✓ | Preferences regarding Koch Character Sequence | 2 |
-| 24 | Interchar Spc | `posInterCharSpace` | ✓ | ✓ | Preferences regarding CW Generation | 1 |
-| 25 | InterWord Spc | `posInterWordSpace` | ✓ | ✓ | Preferences regarding CW Generation | 2 |
-| 26 | Random Groups | `posRandomOption` | ✓ | ✓ | Preferences regarding CW Generation | 3 |
-| 27 | Length Rnd Gr | `posRandomLength` | ✓ | ✓ | Preferences regarding CW Generation | 4 |
-| 28 | Practice Set | `posPracticeChars` | ✓ | ✓ | Preferences regarding CW Generation | 5 |
-| 29 | Boost Practice | `posRandomBoost` | ✓ | ✓ | Preferences regarding CW Generation | 6 |
-| 30 | Length Calls | `posCallLength` | ✓ | ✓ | Preferences regarding CW Generation | 7 |
-| 31 | Calls Region | `posCallContinent` | ✓ | ✓ | Preferences regarding CW Generation | 8 |
-| 32 | Call Prefixes | `posCallCommon` | ✓ | ✓ | Preferences regarding CW Generation | 9 |
-| 33 | Length Abbrev | `posAbbrevLength` | ✓ | ✓ | Preferences regarding CW Generation | 10 |
-| 34 | Word Length | `posWordLength` | ✓ | ✓ | Preferences regarding CW Generation | 11 |
-| 35 | Max # of Words | `posMaxSequence` | ✓ | ✓ | Preferences regarding CW Generation | 12 |
-| 36 | Stop<Next>Rep | `posAutoStop` | ✓ | ✓ | Preferences regarding CW Generation | 13 |
-| 37 | CW Gen Displ | `posGeneratorDisplay` | ✓ | ✓ | Preferences regarding CW Generation | 14 |
-| 38 | Randomize File | `posRandomFile` | ✓ | ✓ | Preferences regarding CW Generation | 15 |
-| 39 | Each Word 2x | `posWordDoubler` | ✓ | ✓ | Preferences regarding CW Generation | 16 |
-| 40 | Echo Repeats | `posEchoRepeats` | ✓ | ✓ | Preferences regarding Echo Trainer | 1 |
-| 41 | Echo Prompt | `posEchoDisplay` | ✓ | ✓ | Preferences regarding Echo Trainer | 2 |
-| 42 | Confrm. Tone | `posEchoConf` | ✓ | ✓ | Preferences regarding Echo Trainer | 3 |
-| 43 | Tone Shift | `posEchoToneShift` | ✓ | ✓ | Preferences regarding Echo Trainer | 4 |
-| 44 | Adaptv. Speed | `posSpeedAdapt` | ✓ | ✓ | Preferences regarding Echo Trainer | 5 |
-| 45 | Echo Speed Max | `posEchoSpeedMax` | ✓ | ✓ | Preferences regarding Echo Trainer | 6 |
-| 46 | Echo Think T. | `posEchoThinkTime` | ✓ | ✓ | Preferences regarding Echo Trainer | 7 |
-| 47 | Key ext TX | `posKeyExternalTx` | ✓ | ✓ | Preferences regarding Transmitting, Decoding and QSO Bot | 1 |
-| 48 | Generator Tx | `posLoraCwTransmit` | ✓ | ✓ | Preferences regarding Transmitting, Decoding and QSO Bot | 2 |
-| 49 | Trx Channel | `posLoraChannel` | ✓ | ✓ | Preferences regarding Transmitting, Decoding and QSO Bot | 3 |
-| 50 | Bandwidth | `posGoertzelBandwidth` | ✓ | ✓ | Preferences regarding Transmitting, Decoding and QSO Bot | 4 |
-| 51 | Decoded on IO | `posExtAudioOnDecode` | ✓ | ✓ | Preferences regarding Transmitting, Decoding and QSO Bot | 5 |
-| 52 | QSO Difficulty | `posQsoBotLevel` | ✓ | ✓ | Preferences regarding Transmitting, Decoding and QSO Bot | 6 |
-| 53 | Contest Type | `posQsoBotContestType` | ✓ | ✓ | Preferences regarding Transmitting, Decoding and QSO Bot | 7 |
-| 54 | Rig Delay | `posKipPlayout` | ✓ | ✓ | Preferences regarding Remote Keying | 1 |
-| 55 | Rig Limit Kyr | `posKipMaxKeyer` | ✓ | ✓ | Preferences regarding Remote Keying | 2 |
-| 56 | Rig Limit SK | `posKipMaxManual` | ✓ | ✓ | Preferences regarding Remote Keying | 3 |
-| 57 | Rig 1st Ext | `posKipFirstExt` | ✓ | ✓ | Preferences regarding Remote Keying | 4 |
-| 58 | Rig Hang | `posKipHang` | ✓ | ✓ | Preferences regarding Remote Keying | 5 |
-| 59 | Glitch Filter | `posKipGlitch` | ✓ | ✓ | Preferences regarding Remote Keying | 6 |
-| 60 | Pass Phrase | `posKipPassPhrase` | ✓ | ✓ | Preferences regarding Remote Keying | 7 |
-| 61 | Call Sign | `posPlayerCall` | ✓ | ✓ | Preferences regarding Player Identity and Scores | 1 |
-| 62 | Op Name | `posPlayerName` | ✓ | ✓ | Preferences regarding Player Identity and Scores | 2 |
-| 63 | Reset Scores | `posResetScores` | ✓ | ✓ | Preferences regarding Player Identity and Scores | 3 |
-| 64 | Practice Stats | `posPracticeStatsOn` | — | ✓ | Preferences regarding Player Identity and Scores | 4 |
+| 14 | USB Keying | `posUsbOut` | — | ✓ | General Preferences | 14 |
+| 15 | Paddle Polar. | `posPolarity` | ✓ | ✓ | Preferences regarding Key, Paddles and Keyer | 1 |
+| 16 | External Pol. | `posExtPddlPolarity` | ✓ | ✓ | Preferences regarding Key, Paddles and Keyer | 2 |
+| 17 | Keyer Mode | `posCurtisMode` | ✓ | ✓ | Preferences regarding Key, Paddles and Keyer | 3 |
+| 18 | CurtisB DahT% | `posCurtisBDahTiming` | ✓ | ✓ | Preferences regarding Key, Paddles and Keyer | 4 |
+| 19 | CurtisB DitT% | `posCurtisBDotTiming` | ✓ | ✓ | Preferences regarding Key, Paddles and Keyer | 5 |
+| 20 | AutoChar Spc | `posACS` | ✓ | ✓ | Preferences regarding Key, Paddles and Keyer | 6 |
+| 21 | Latency | `posLatency` | ✓ | ✓ | Preferences regarding Key, Paddles and Keyer | 7 |
+| 22 | BLT <AR> | `posBluetoothARkey` | ✓ | ✓ | Preferences regarding Key, Paddles and Keyer | 8 |
+| 23 | Koch Sequence | `posKochSeq` | ✓ | ✓ | Preferences regarding Koch Character Sequence | 1 |
+| 24 | LICW Carousel | `posCarouselStart` | ✓ | ✓ | Preferences regarding Koch Character Sequence | 2 |
+| 25 | Interchar Spc | `posInterCharSpace` | ✓ | ✓ | Preferences regarding CW Generation | 1 |
+| 26 | InterWord Spc | `posInterWordSpace` | ✓ | ✓ | Preferences regarding CW Generation | 2 |
+| 27 | Random Groups | `posRandomOption` | ✓ | ✓ | Preferences regarding CW Generation | 3 |
+| 28 | Length Rnd Gr | `posRandomLength` | ✓ | ✓ | Preferences regarding CW Generation | 4 |
+| 29 | Practice Set | `posPracticeChars` | ✓ | ✓ | Preferences regarding CW Generation | 5 |
+| 30 | Boost Practice | `posRandomBoost` | ✓ | ✓ | Preferences regarding CW Generation | 6 |
+| 31 | Length Calls | `posCallLength` | ✓ | ✓ | Preferences regarding CW Generation | 7 |
+| 32 | Calls Region | `posCallContinent` | ✓ | ✓ | Preferences regarding CW Generation | 8 |
+| 33 | Call Prefixes | `posCallCommon` | ✓ | ✓ | Preferences regarding CW Generation | 9 |
+| 34 | Length Abbrev | `posAbbrevLength` | ✓ | ✓ | Preferences regarding CW Generation | 10 |
+| 35 | Word Length | `posWordLength` | ✓ | ✓ | Preferences regarding CW Generation | 11 |
+| 36 | Max # of Words | `posMaxSequence` | ✓ | ✓ | Preferences regarding CW Generation | 12 |
+| 37 | Stop<Next>Rep | `posAutoStop` | ✓ | ✓ | Preferences regarding CW Generation | 13 |
+| 38 | CW Gen Displ | `posGeneratorDisplay` | ✓ | ✓ | Preferences regarding CW Generation | 14 |
+| 39 | Randomize File | `posRandomFile` | ✓ | ✓ | Preferences regarding CW Generation | 15 |
+| 40 | Each Word 2x | `posWordDoubler` | ✓ | ✓ | Preferences regarding CW Generation | 16 |
+| 41 | Echo Repeats | `posEchoRepeats` | ✓ | ✓ | Preferences regarding Echo Trainer | 1 |
+| 42 | Echo Prompt | `posEchoDisplay` | ✓ | ✓ | Preferences regarding Echo Trainer | 2 |
+| 43 | Confrm. Tone | `posEchoConf` | ✓ | ✓ | Preferences regarding Echo Trainer | 3 |
+| 44 | Tone Shift | `posEchoToneShift` | ✓ | ✓ | Preferences regarding Echo Trainer | 4 |
+| 45 | Adaptv. Speed | `posSpeedAdapt` | ✓ | ✓ | Preferences regarding Echo Trainer | 5 |
+| 46 | Echo Speed Max | `posEchoSpeedMax` | ✓ | ✓ | Preferences regarding Echo Trainer | 6 |
+| 47 | Echo Think T. | `posEchoThinkTime` | ✓ | ✓ | Preferences regarding Echo Trainer | 7 |
+| 48 | Key ext TX | `posKeyExternalTx` | ✓ | ✓ | Preferences regarding Transmitting, Decoding and QSO Bot | 1 |
+| 49 | WinKeyer Tx | `posWkTarget` | — | ✓ | Preferences regarding Transmitting, Decoding and QSO Bot | 2 |
+| 50 | Generator Tx | `posLoraCwTransmit` | ✓ | ✓ | Preferences regarding Transmitting, Decoding and QSO Bot | 3 |
+| 51 | Trx Channel | `posLoraChannel` | ✓ | ✓ | Preferences regarding Transmitting, Decoding and QSO Bot | 4 |
+| 52 | Bandwidth | `posGoertzelBandwidth` | ✓ | ✓ | Preferences regarding Transmitting, Decoding and QSO Bot | 5 |
+| 53 | Decoded on IO | `posExtAudioOnDecode` | ✓ | ✓ | Preferences regarding Transmitting, Decoding and QSO Bot | 6 |
+| 54 | QSO Difficulty | `posQsoBotLevel` | ✓ | ✓ | Preferences regarding Transmitting, Decoding and QSO Bot | 7 |
+| 55 | Contest Type | `posQsoBotContestType` | ✓ | ✓ | Preferences regarding Transmitting, Decoding and QSO Bot | 8 |
+| 56 | Rig Delay | `posKipPlayout` | ✓ | ✓ | Preferences regarding Remote Keying | 1 |
+| 57 | Rig Limit Kyr | `posKipMaxKeyer` | ✓ | ✓ | Preferences regarding Remote Keying | 2 |
+| 58 | Rig Limit SK | `posKipMaxManual` | ✓ | ✓ | Preferences regarding Remote Keying | 3 |
+| 59 | Rig 1st Ext | `posKipFirstExt` | ✓ | ✓ | Preferences regarding Remote Keying | 4 |
+| 60 | Rig Hang | `posKipHang` | ✓ | ✓ | Preferences regarding Remote Keying | 5 |
+| 61 | Glitch Filter | `posKipGlitch` | ✓ | ✓ | Preferences regarding Remote Keying | 6 |
+| 62 | Pass Phrase | `posKipPassPhrase` | ✓ | ✓ | Preferences regarding Remote Keying | 7 |
+| 63 | Call Sign | `posPlayerCall` | ✓ | ✓ | Preferences regarding Player Identity and Scores | 1 |
+| 64 | Op Name | `posPlayerName` | ✓ | ✓ | Preferences regarding Player Identity and Scores | 2 |
+| 65 | Reset Scores | `posResetScores` | ✓ | ✓ | Preferences regarding Player Identity and Scores | 3 |
+| 66 | Practice Stats | `posPracticeStatsOn` | — | ✓ | Preferences regarding Player Identity and Scores | 4 |
 
 ## 2. Which preferences each mode offers
 
@@ -87,6 +89,8 @@ Column key:
 - **Keyer** — CW Keyer (`keyerOptions`)
 - **Gen** — CW Generator (Random, Abbrevs, Words, Calls, Mixed, Practice Set) (`generatorOptions`)
 - **GenFile** — CW Generator: File Player (`playerOptions`)
+- **GenQso** — CW Generator: Random QSO (SOTA/POTA, Standard) (`qsoGenOptions`)
+- **GenQsoC** — CW Generator: Random QSO (Contest) (`qsoGenContestOptions`)
 - **Echo** — Echo Trainer (Random ... Practice Set) (`echoTrainerOptions`)
 - **EchoFile** — Echo Trainer: File Player (`echoPlayerOptions`)
 - **KochGen** — Koch Trainer: CW Generator (`kochGenOptions`)
@@ -103,69 +107,70 @@ A number = offered, at that position in the mode's list. `C` / `A` after a cell 
 a11y build (`C—` not offered there, `C+` offered only there). Rows in All-view order; preferences no mode
 offers are listed after the table.
 
-| Preference | Keyer | Gen | GenFile | Echo | EchoFile | KochGen | KochEcho | LoRa | WiFi | ExtTrx | RKeyer | RRig | Bot | Decoder |
-|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| Encoder Click | 8 | 19 | 12 | 25 | 17 | 17 | 23 | 12 | 12 | 10 | 9 | 6 | 9 | 4 |
-| Tone Pitch | 9 | 20 | 13 | 26 | 18 | 18 | 24 | 13 | 13 | 11 | 10 | 7 | 10 | 5 |
-| Tone Softness | 10 C— | 21 C— | 14 C— | 27 C— | 19 C— | 19 C— | 25 C— | 14 C— | 14 C— | 12 C— | 11 C— | 8 C— | 11 C— | 6 C— |
-| Time-out | 11 | 22 | 15 | 28 | 20 | 20 | 26 | 15 | 15 | 13 | 12 | 9 | 12 | 7 |
-| Quick Start | 12 | 23 | 16 | 29 | 21 | 21 | 27 | 16 | 16 | 14 | 13 | 10 | 13 | 8 |
-| Output Case | 13 | 24 | 17 | 30 | 22 | 22 | 28 | 17 | 17 | 15 | 14 | 11 | 14 | 9 |
-| Decoder Chars | 14 A— | 25 A— | 18 A— | 31 A— | 23 A— | 23 A— | 29 A— | 18 A— | 18 A— | 16 A— | 15 A— | 12 A— | 15 A— | 10 A— |
-| Headphone Output | 15 C— | 26 C— | 19 C— | 32 C— | 24 C— | 24 C— | 30 C— | 19 C— | 19 C— | 17 C— | 16 C— | 13 C— | 16 C— | 11 C— |
-| Theme | 16 C— | 27 C— | 20 C— | 33 C— | 25 C— | 25 C— | 31 C— | 20 C— | 20 C— | 18 C— | 17 C— | 14 C— | 17 C— | 12 C— |
-| Font Size | 17 C— A— | 28 C— A— | 21 C— A— | 34 C— A— | 26 C— A— | 26 C— A— | 32 C— A— | 21 C— A— | 21 C— A— | 19 C— A— | 18 C— A— | 15 C— A— | 18 C— A— | 13 C— A— |
-| Serial Output | 18 | 29 | 22 | 35 | 27 | 27 | 33 | 22 | 22 | 20 | 19 | 16 | 19 | 14 |
-| Bluetooth Use | 19 | 30 | 23 | 36 | 28 | 28 | 34 | 23 | 23 | 21 | 20 | 17 | 20 | 15 |
-| Paddle Polar. | 20 | 31 | 24 | 37 | 29 | 29 | 35 | 24 | 24 | 22 | 21 |  | 21 | 16 |
-| External Pol. | 21 | 32 | 25 | 38 | 30 | 30 | 36 | 25 | 25 | 23 | 22 |  | 22 | 17 |
-| Keyer Mode | 1 |  |  | 20 | 12 |  | 18 | 1 | 1 | 1 | 1 |  | 3 |  |
-| CurtisB DahT% | 2 |  |  | 21 | 13 |  | 19 | 2 | 2 | 2 | 2 |  | 4 |  |
-| CurtisB DitT% | 3 |  |  | 22 | 14 |  | 20 | 3 | 3 | 3 | 3 |  | 5 |  |
-| AutoChar Spc | 4 |  |  | 23 | 15 |  | 21 | 4 | 4 | 4 | 4 |  | 6 |  |
-| Latency | 6 |  |  | 24 | 16 |  | 22 | 6 | 6 | 6 | 6 |  | 8 |  |
-| BLT <AR> | 7 |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| Koch Sequence |  |  |  |  |  | 1 | 1 |  |  |  |  |  |  |  |
-| LICW Carousel |  |  |  |  |  | 2 | 2 |  |  |  |  |  |  |  |
-| Interchar Spc |  | 1 | 1 | 1 | 1 | 3 | 3 |  |  |  |  |  |  |  |
-| InterWord Spc | 5 | 2 | 2 | 2 | 2 | 4 | 4 | 5 | 5 | 5 | 5 |  | 7 | 1 |
-| Random Groups |  | 3 |  | 3 |  |  |  |  |  |  |  |  |  |  |
-| Length Rnd Gr |  | 4 |  | 4 |  | 5 | 5 |  |  |  |  |  |  |  |
-| Practice Set |  | 5 |  | 5 |  | 6 | 6 |  |  |  |  |  |  |  |
-| Boost Practice |  | 6 |  | 6 |  | 7 | 7 |  |  |  |  |  |  |  |
-| Length Calls |  | 7 |  | 7 |  |  |  |  |  |  |  |  |  |  |
-| Calls Region |  | 8 |  | 8 |  |  |  |  |  |  |  |  |  |  |
-| Call Prefixes |  | 9 |  | 9 |  |  |  |  |  |  |  |  |  |  |
-| Length Abbrev |  | 10 |  | 10 |  | 8 | 8 |  |  |  |  |  |  |  |
-| Word Length |  | 11 |  | 11 |  | 9 | 9 |  |  |  |  |  |  |  |
-| Max # of Words |  | 12 | 3 | 12 | 3 | 10 | 10 |  |  |  |  |  |  |  |
-| Stop<Next>Rep |  | 13 | 4 |  |  | 11 |  |  |  |  |  |  |  |  |
-| CW Gen Displ |  | 14 | 5 |  |  | 12 |  | 7 | 7 |  |  |  |  |  |
-| Randomize File |  |  | 6 |  | 4 |  |  |  |  |  |  |  |  |  |
-| Each Word 2x |  | 15 | 7 |  |  | 13 |  |  |  |  |  |  |  |  |
-| Echo Repeats |  |  |  | 13 | 5 |  | 11 |  |  |  |  |  |  |  |
-| Echo Prompt |  |  |  | 14 | 6 |  | 12 |  |  |  |  |  |  |  |
-| Confrm. Tone |  |  |  | 15 | 7 |  | 13 |  |  |  |  |  |  |  |
-| Tone Shift |  |  | 8 | 16 | 8 |  | 14 | 8 | 8 |  |  |  |  |  |
-| Adaptv. Speed |  |  |  | 17 | 9 |  | 15 |  |  |  |  |  |  |  |
-| Echo Speed Max |  |  |  | 18 | 10 |  | 16 |  |  |  |  |  |  |  |
-| Echo Think T. |  |  |  | 19 | 11 |  | 17 |  |  |  |  |  |  |  |
-| Key ext TX |  | 16 | 9 |  |  | 14 |  | 9 | 9 | 7 |  |  |  |  |
-| Generator Tx |  | 17 | 10 |  |  | 15 |  |  |  |  |  |  |  |  |
-| Trx Channel |  | 18 | 11 |  |  | 16 |  | 10 | 10 |  |  |  |  |  |
-| Bandwidth |  |  |  |  |  |  |  |  |  | 8 |  |  |  | 2 |
-| Decoded on IO |  |  |  |  |  |  |  | 11 | 11 | 9 |  |  |  | 3 |
-| QSO Difficulty |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
-| Contest Type |  |  |  |  |  |  |  |  |  |  |  |  | 2 |  |
-| Rig Delay |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |
-| Rig Limit Kyr |  |  |  |  |  |  |  |  |  |  |  | 2 |  |  |
-| Rig Limit SK |  |  |  |  |  |  |  |  |  |  |  | 3 |  |  |
-| Rig 1st Ext |  |  |  |  |  |  |  |  |  |  |  | 4 |  |  |
-| Rig Hang |  |  |  |  |  |  |  |  |  |  |  | 5 |  |  |
-| Glitch Filter |  |  |  |  |  |  |  |  |  |  | 7 |  |  |  |
-| Pass Phrase |  |  |  |  |  |  |  |  |  |  | 8 |  |  |  |
+| Preference | Keyer | Gen | GenFile | GenQso | GenQsoC | Echo | EchoFile | KochGen | KochEcho | LoRa | WiFi | ExtTrx | RKeyer | RRig | Bot | Decoder |
+|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| Encoder Click | 9 | 19 | 12 | 13 | 14 | 25 | 17 | 17 | 23 | 12 | 12 | 10 | 9 | 6 | 9 | 4 |
+| Tone Pitch | 10 | 20 | 13 | 14 | 15 | 26 | 18 | 18 | 24 | 13 | 13 | 11 | 10 | 7 | 10 | 5 |
+| Tone Softness | 11 C— | 21 C— | 14 C— | 15 C— | 16 C— | 27 C— | 19 C— | 19 C— | 25 C— | 14 C— | 14 C— | 12 C— | 11 C— | 8 C— | 11 C— | 6 C— |
+| Time-out | 12 | 22 | 15 | 16 | 17 | 28 | 20 | 20 | 26 | 15 | 15 | 13 | 12 | 9 | 12 | 7 |
+| Quick Start | 13 | 23 | 16 | 17 | 18 | 29 | 21 | 21 | 27 | 16 | 16 | 14 | 13 | 10 | 13 | 8 |
+| Output Case | 14 | 24 | 17 | 18 | 19 | 30 | 22 | 22 | 28 | 17 | 17 | 15 | 14 | 11 | 14 | 9 |
+| Decoder Chars | 15 A— | 25 A— | 18 A— | 19 A— | 20 A— | 31 A— | 23 A— | 23 A— | 29 A— | 18 A— | 18 A— | 16 A— | 15 A— | 12 A— | 15 A— | 10 A— |
+| Headphone Output | 16 C— | 26 C— | 19 C— | 20 C— | 21 C— | 32 C— | 24 C— | 24 C— | 30 C— | 19 C— | 19 C— | 17 C— | 16 C— | 13 C— | 16 C— | 11 C— |
+| Theme | 17 C— | 27 C— | 20 C— | 21 C— | 22 C— | 33 C— | 25 C— | 25 C— | 31 C— | 20 C— | 20 C— | 18 C— | 17 C— | 14 C— | 17 C— | 12 C— |
+| Font Size | 18 C— A— | 28 C— A— | 21 C— A— | 22 C— A— | 23 C— A— | 34 C— A— | 26 C— A— | 26 C— A— | 32 C— A— | 21 C— A— | 21 C— A— | 19 C— A— | 18 C— A— | 15 C— A— | 18 C— A— | 13 C— A— |
+| Serial Output | 19 | 29 | 22 | 23 | 24 | 35 | 27 | 27 | 33 | 22 | 22 | 20 | 19 | 16 | 19 | 14 |
+| Bluetooth Use | 20 | 30 | 23 | 24 | 25 | 36 | 28 | 28 | 34 | 23 | 23 | 21 | 20 | 17 | 20 | 15 |
+| USB Keying | 8 C— |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Paddle Polar. | 21 | 31 | 24 | 25 | 26 | 37 | 29 | 29 | 35 | 24 | 24 | 22 | 21 |  | 21 | 16 |
+| External Pol. | 22 | 32 | 25 | 26 | 27 | 38 | 30 | 30 | 36 | 25 | 25 | 23 | 22 |  | 22 | 17 |
+| Keyer Mode | 1 |  |  |  |  | 20 | 12 |  | 18 | 1 | 1 | 1 | 1 |  | 3 |  |
+| CurtisB DahT% | 2 |  |  |  |  | 21 | 13 |  | 19 | 2 | 2 | 2 | 2 |  | 4 |  |
+| CurtisB DitT% | 3 |  |  |  |  | 22 | 14 |  | 20 | 3 | 3 | 3 | 3 |  | 5 |  |
+| AutoChar Spc | 4 |  |  |  |  | 23 | 15 |  | 21 | 4 | 4 | 4 | 4 |  | 6 |  |
+| Latency | 6 |  |  |  |  | 24 | 16 |  | 22 | 6 | 6 | 6 | 6 |  | 8 |  |
+| BLT <AR> | 7 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Koch Sequence |  |  |  |  |  |  |  | 1 | 1 |  |  |  |  |  |  |  |
+| LICW Carousel |  |  |  |  |  |  |  | 2 | 2 |  |  |  |  |  |  |  |
+| Interchar Spc |  | 1 | 1 | 1 | 1 | 1 | 1 | 3 | 3 |  |  |  |  |  |  |  |
+| InterWord Spc | 5 | 2 | 2 | 2 | 2 | 2 | 2 | 4 | 4 | 5 | 5 | 5 | 5 |  | 7 | 1 |
+| Random Groups |  | 3 |  |  |  | 3 |  |  |  |  |  |  |  |  |  |  |
+| Length Rnd Gr |  | 4 |  |  |  | 4 |  | 5 | 5 |  |  |  |  |  |  |  |
+| Practice Set |  | 5 |  |  |  | 5 |  | 6 | 6 |  |  |  |  |  |  |  |
+| Boost Practice |  | 6 |  |  |  | 6 |  | 7 | 7 |  |  |  |  |  |  |  |
+| Length Calls |  | 7 |  | 3 | 3 | 7 |  |  |  |  |  |  |  |  |  |  |
+| Calls Region |  | 8 |  | 4 | 4 | 8 |  |  |  |  |  |  |  |  |  |  |
+| Call Prefixes |  | 9 |  | 5 | 5 | 9 |  |  |  |  |  |  |  |  |  |  |
+| Length Abbrev |  | 10 |  |  |  | 10 |  | 8 | 8 |  |  |  |  |  |  |  |
+| Word Length |  | 11 |  |  |  | 11 |  | 9 | 9 |  |  |  |  |  |  |  |
+| Max # of Words |  | 12 | 3 | 6 | 7 | 12 | 3 | 10 | 10 |  |  |  |  |  |  |  |
+| Stop<Next>Rep |  | 13 | 4 | 7 | 8 |  |  | 11 |  |  |  |  |  |  |  |  |
+| CW Gen Displ |  | 14 | 5 | 8 | 9 |  |  | 12 |  | 7 | 7 |  |  |  |  |  |
+| Randomize File |  |  | 6 |  |  |  | 4 |  |  |  |  |  |  |  |  |  |
+| Each Word 2x |  | 15 | 7 | 9 | 10 |  |  | 13 |  |  |  |  |  |  |  |  |
+| Echo Repeats |  |  |  |  |  | 13 | 5 |  | 11 |  |  |  |  |  |  |  |
+| Echo Prompt |  |  |  |  |  | 14 | 6 |  | 12 |  |  |  |  |  |  |  |
+| Confrm. Tone |  |  |  |  |  | 15 | 7 |  | 13 |  |  |  |  |  |  |  |
+| Tone Shift |  |  | 8 |  |  | 16 | 8 |  | 14 | 8 | 8 |  |  |  |  |  |
+| Adaptv. Speed |  |  |  |  |  | 17 | 9 |  | 15 |  |  |  |  |  |  |  |
+| Echo Speed Max |  |  |  |  |  | 18 | 10 |  | 16 |  |  |  |  |  |  |  |
+| Echo Think T. |  |  |  |  |  | 19 | 11 |  | 17 |  |  |  |  |  |  |  |
+| Key ext TX |  | 16 | 9 | 10 | 11 |  |  | 14 |  | 9 | 9 | 7 |  |  |  |  |
+| Generator Tx |  | 17 | 10 | 11 | 12 |  |  | 15 |  |  |  |  |  |  |  |  |
+| Trx Channel |  | 18 | 11 | 12 | 13 |  |  | 16 |  | 10 | 10 |  |  |  |  |  |
+| Bandwidth |  |  |  |  |  |  |  |  |  |  |  | 8 |  |  |  | 2 |
+| Decoded on IO |  |  |  |  |  |  |  |  |  | 11 | 11 | 9 |  |  |  | 3 |
+| QSO Difficulty |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
+| Contest Type |  |  |  |  | 6 |  |  |  |  |  |  |  |  |  | 2 |  |
+| Rig Delay |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |
+| Rig Limit Kyr |  |  |  |  |  |  |  |  |  |  |  |  |  | 2 |  |  |
+| Rig Limit SK |  |  |  |  |  |  |  |  |  |  |  |  |  | 3 |  |  |
+| Rig 1st Ext |  |  |  |  |  |  |  |  |  |  |  |  |  | 4 |  |  |
+| Rig Hang |  |  |  |  |  |  |  |  |  |  |  |  |  | 5 |  |  |
+| Glitch Filter |  |  |  |  |  |  |  |  |  |  |  |  | 7 |  |  |  |
+| Pass Phrase |  |  |  |  |  |  |  |  |  |  |  |  | 8 |  |  |  |
 
-Offered in no mode (All view only): Invader Orient., Call Sign, Op Name, Reset Scores, Practice Stats
+Offered in no mode (All view only): Invader Orient., WinKeyer Tx, Call Sign, Op Name, Reset Scores, Practice Stats
 
 ## 3. Where each preference is read in the source
 
@@ -176,7 +181,7 @@ through a cached variable; check by hand.
 | Preference | prefPos | read in |
 |---|---|---|
 | Encoder Click | `posClicks` | MorseOutput.cpp ×1 |
-| Tone Pitch | `posPitch` | m32_v6.ino ×2, MorseDecoder.cpp ×1, MorseFoxHunt.cpp ×1, MorseMemoryChain.cpp ×1, MorseMorsel.cpp ×1, MorsePileup.cpp ×1, MorseQsoBot.cpp ×1 |
+| Tone Pitch | `posPitch` | m32_v6.ino ×4, MorseWinKeyer.cpp ×2, MorseDecoder.cpp ×1, MorseFoxHunt.cpp ×1, MorseMemoryChain.cpp ×1, MorseMorsel.cpp ×1, MorsePileup.cpp ×1, MorseQsoBot.cpp ×1 |
 | Tone Softness | `posSidetoneShape` | m32_v6.ino ×1 |
 | Time-out | `posTimeOut` | m32_v6.ino ×2 |
 | Quick Start | `posQuickStart` | m32_v6.ino ×2 |
@@ -188,30 +193,31 @@ through a cached variable; check by hand.
 | Invader Orient. | `posInvaderOrient` | MorseGame.cpp ×1 |
 | Serial Output | `posSerialOut` | m32_v6.ino ×3, MorsePreferences.cpp ×2 |
 | Bluetooth Use | `posBluetoothOut` | MorseBluetooth.cpp ×3, m32_v6.ino ×2, MorseBleSerial.cpp ×1, MorseMenu.cpp ×1, MorsePreferences.cpp ×1 |
-| Paddle Polar. | `posPolarity` | m32_v6.ino ×1 |
+| USB Keying | `posUsbOut` | MorseBluetooth.cpp ×2, MorseUsbIO.cpp ×1 |
+| Paddle Polar. | `posPolarity` | m32_v6.ino ×2, MorseWinKeyer.cpp ×1 |
 | External Pol. | `posExtPddlPolarity` | m32_v6.ino ×2 |
-| Keyer Mode | `posCurtisMode` | m32_v6.ino ×14, MorseKipKeyer.cpp ×2, MorseMenu.cpp ×2, MorseDecoder.cpp ×1 |
+| Keyer Mode | `posCurtisMode` | m32_v6.ino ×14, MorseMenu.cpp ×4, MorseKipKeyer.cpp ×2, MorseDecoder.cpp ×1, MorseUsbIO.cpp ×1, MorseWinKeyer.cpp ×1 |
 | CurtisB DahT% | `posCurtisBDahTiming` | m32_v6.ino ×1 |
 | CurtisB DitT% | `posCurtisBDotTiming` | m32_v6.ino ×1 |
-| AutoChar Spc | `posACS` | m32_v6.ino ×4 |
+| AutoChar Spc | `posACS` | m32_v6.ino ×4, MorseWinKeyer.cpp ×1 |
 | Latency | `posLatency` | m32_v6.ino ×1 |
 | BLT <AR> | `posBluetoothARkey` | MorseBluetooth.cpp ×1 |
 | Koch Sequence | `posKochSeq` | MorsePreferences.cpp ×8 |
 | LICW Carousel | `posCarouselStart` | MorsePreferences.cpp ×1 |
-| Interchar Spc | `posInterCharSpace` | m32_v6.ino ×3, MorsePracticeStats.cpp ×1 |
-| InterWord Spc | `posInterWordSpace` | m32_v6.ino ×2, MorseDecoder.cpp ×1, MorsePracticeStats.cpp ×1 |
+| Interchar Spc | `posInterCharSpace` | m32_v6.ino ×5, MorsePracticeStats.cpp ×1 |
+| InterWord Spc | `posInterWordSpace` | m32_v6.ino ×5, MorseDecoder.cpp ×1, MorsePracticeStats.cpp ×1 |
 | Random Groups | `posRandomOption` | m32_v6.ino ×1 |
 | Length Rnd Gr | `posRandomLength` | m32_v6.ino ×3 |
 | Practice Set | `posPracticeChars` | — |
 | Boost Practice | `posRandomBoost` | MorsePreferences.cpp ×1, m32_v6.ino ×1 |
-| Length Calls | `posCallLength` | m32_v6.ino ×2 |
+| Length Calls | `posCallLength` | m32_v6.ino ×3 |
 | Calls Region | `posCallContinent` | m32_v6.ino ×1 |
 | Call Prefixes | `posCallCommon` | m32_v6.ino ×1 |
 | Length Abbrev | `posAbbrevLength` | m32_v6.ino ×3, MorsePreferences.cpp ×1 |
 | Word Length | `posWordLength` | m32_v6.ino ×3, MorsePreferences.cpp ×1 |
-| Max # of Words | `posMaxSequence` | m32_v6.ino ×2 |
-| Stop<Next>Rep | `posAutoStop` | m32_v6.ino ×7, MorsePreferences.cpp ×2 |
-| CW Gen Displ | `posGeneratorDisplay` | m32_v6.ino ×2 |
+| Max # of Words | `posMaxSequence` | m32_v6.ino ×3 |
+| Stop<Next>Rep | `posAutoStop` | m32_v6.ino ×8, MorsePreferences.cpp ×2 |
+| CW Gen Displ | `posGeneratorDisplay` | m32_v6.ino ×3 |
 | Randomize File | `posRandomFile` | m32_v6.ino ×1 |
 | Each Word 2x | `posWordDoubler` | m32_v6.ino ×7, MorsePreferences.cpp ×2 |
 | Echo Repeats | `posEchoRepeats` | m32_v6.ino ×2 |
@@ -221,13 +227,14 @@ through a cached variable; check by hand.
 | Adaptv. Speed | `posSpeedAdapt` | m32_v6.ino ×1 |
 | Echo Speed Max | `posEchoSpeedMax` | m32_v6.ino ×1 |
 | Echo Think T. | `posEchoThinkTime` | m32_v6.ino ×1 |
-| Key ext TX | `posKeyExternalTx` | m32_v6.ino ×1 |
+| Key ext TX | `posKeyExternalTx` | m32_v6.ino ×2 |
+| WinKeyer Tx | `posWkTarget` | MorseMenu.cpp ×1 |
 | Generator Tx | `posLoraCwTransmit` | m32_v6.ino ×7, MorseMenu.cpp ×1 |
 | Trx Channel | `posLoraChannel` | MorseMenu.cpp ×2, MorsePileup.cpp ×1, MorsePreferences.cpp ×1, m32_v6.ino ×1 |
 | Bandwidth | `posGoertzelBandwidth` | goertzel.cpp ×4 |
 | Decoded on IO | `posExtAudioOnDecode` | m32_v6.ino ×2 |
 | QSO Difficulty | `posQsoBotLevel` | MorseQsoBot.cpp ×1 |
-| Contest Type | `posQsoBotContestType` | MorseQsoBot.cpp ×1 |
+| Contest Type | `posQsoBotContestType` | MorseQsoBot.cpp ×1, m32_v6.ino ×1 |
 | Rig Delay | `posKipPlayout` | MorseKipRig.cpp ×3 |
 | Rig Limit Kyr | `posKipMaxKeyer` | MorseKipRig.cpp ×3 |
 | Rig Limit SK | `posKipMaxManual` | MorseKipRig.cpp ×3 |

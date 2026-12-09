@@ -34,6 +34,7 @@
 #include "abbrev.h"           // common CW abbreviations
 #include "english_words.h"    // common English words
 #include "callsign_prefixes.h" // list of callsign prefixes and their continent
+#include "MorseQsoGen.h"      // Random QSO: the CW Generator listening in on a band
 #include "MorseOutput.h"      // display and sound functions
 #include "MorsePreferences.h" // preferences and persistent storage, snapshots
 #include "MorseMenu.h"        // main menu
@@ -233,6 +234,7 @@ touch_value_t lUntouched = 0;                        // sensor values (in untouc
 touch_value_t rUntouched = 0;
 
 boolean alternatePitch = false;                     // to change pitch in CW generator / file player
+int8_t qsoPitchStep = 0;                            // Random QSO: the station keying the current word, in Pitch steps (fetchQsoWord())
 
 enum AutoStopModes
   {
@@ -1809,6 +1811,10 @@ void cleanStartSettings() {
                                                  // five seconds into the new pass
     startFirst = true;
     autoStop = nextword;                             // for autoStop mode
+    if (generatorMode == RANDOM_QSO) {
+        MorseQsoGen::rewindOver();                   // paused mid-over: hear that over again from its start
+        qsoPitchStep = 0;                            // and the opening vvv<ka> at your own pitch
+    }
     keyOut(false, true, 0, 0);
     updateTopLine();
 }
@@ -2669,6 +2675,17 @@ String getRandomPrefix() {      //// a random prefix (oe3, kd9, vk2): the start 
     pfx[pos] = '\0';
     return String(pfx);
 }
+
+// Random QSO (MorseQsoGen) draws its stations from here, so they follow Length Calls, Calls Region and Call
+// Prefixes like the Call Signs entry; the continent and CQ zone come along for the name, QTH and contest exchange.
+void qsoGenRandomCall(char* out, size_t cap, uint8_t& continent, uint8_t& cqZone) {
+    String call = getRandomCall(MorsePreferences::pliste[posCallLength].value);
+    strlcpy(out, call.c_str(), cap);
+    for (char* p = out; *p; p++)
+        *p = tolower((unsigned char) *p);
+    continent = lastGeneratedCallContinent;
+    cqZone    = lastGeneratedCallCqZone;
+}
   
 /////// generate CW representations from its input string
 /////// CWchars = "abcdefghijklmnopqrstuvwxyz0123456789.,:-/=?@+SANKEäöüH";
@@ -2916,6 +2933,15 @@ unsigned int wordDoublerICS() {
 }
 
 int pitch() {                 // find out which pitch to use for the generated CW tone
+    if (generatorMode == RANDOM_QSO && morseState == morseGenerator && qsoPitchStep != 0) {
+        // Random QSO: you are tuned to the station that holds the frequency, at your Pitch; its partner is one step
+        // away on the same scale - the other way at either end of the table (Willi, 2026-12-08)
+        const int n = sizeof(MorseOutput::notes) / sizeof(MorseOutput::notes[0]);
+        int i = MorsePreferences::pliste[posPitch].value + qsoPitchStep;
+        if (i < 0 || i >= n)
+            i = MorsePreferences::pliste[posPitch].value - qsoPitchStep;
+        return MorseOutput::notes[i];
+    }
     int p = MorseOutput::notes[MorsePreferences::pliste[posPitch].value];
     // The file's tone marker (<t> \t [t]) toggles alternatePitch. No Tone Shift (0) means no change, as the manual
     // says; this used to shift down a half tone for 0 as well as for Down (2).
@@ -3001,6 +3027,52 @@ void dispGeneratedChar() {
     }
 }
  
+// Random QSO (CW Generator): the words come from MorseQsoGen one at a time, and so do the silences between overs,
+// QSOs and stations - as pauses, the way the File Player's <p> makes one. Max # of Words still counts words (a pause
+// is none), but a run never stops in the middle of a QSO (Willi, 2026-12-08): the "+" and the stop come after the
+// QSO in which the limit was reached. With Stop<Next>Rep on there is no limit, as in the other generator modes.
+static void fetchQsoWord() {
+    clearText = "";
+    qsoPitchStep = 0;
+    const uint8_t maxSeq = MorsePreferences::pliste[posMaxSequence].value;
+    if (maxSeq != 0 && !MorsePreferences::pliste[posAutoStop].value && wordCounter >= maxSeq && MorseQsoGen::qsoEnded()) {
+        if (wordCounter == maxSeq) {
+            clearText = "+";                            // the end of the run, as in the other modes
+            frameWordForDisplay = true;
+            wordCounter = maxSeq + 1;
+            MorseQsoGen::settle();                      // starting again goes on with the next QSO
+        }
+        else
+            stopFlag = true;                            // and pause: checkStopFlag() does the rest
+        return;
+    }
+#ifdef CONFIG_QSO_BOT
+    MorseQsoGen::setContestType(MorsePreferences::pliste[posQsoBotContestType].value);
+#endif
+    char word[MorseQsoGen::MAX_WORD];
+    uint16_t pauseMs;
+    int8_t step;
+    bool overStart;
+    if (MorseQsoGen::next(word, sizeof word, pauseMs, step, overStart) == MorseQsoGen::PAUSE) {
+        genTimer = millis() + pauseMs;                  // nothing to key: generateCW() waits, then asks again
+        return;
+    }
+    clearText = word;
+    qsoPitchStep = step;
+    if (wordCounter < maxSeq)
+        ++wordCounter;
+    // Each over on a line of its own, so you can read who said what. Display only, like the word wrap in
+    // dispGeneratedChar(): a "\n" through displayGeneratedMorse() would reach the serial echo and type a Return
+    // over a Bluetooth keyboard. Not on a line that is still empty: the separator blank fetchNewWord() printed
+    // may have wrapped already, and a second break would leave a blank line.
+    if (overStart && MorsePreferences::pliste[posGeneratorDisplay].value != NO_DISPLAY && !practicePlayedHidden()
+            && !MorseOutput::atScrollLineStart())
+        MorseOutput::printToScroll(REGULAR, "\n", true, encoderState == scrollMode);
+#ifdef CONFIG_PRACTICE_STATS
+    MorsePracticeStats::wordPresented(clearText);
+#endif
+}
+
 // IMPROVEMENT: eliminated the static String charString and its .reserve(10)
 // permanent heap allocation. The String construction at the call boundary
 // is a short-lived temporary — much better than a persistent heap object
@@ -3080,6 +3152,10 @@ void fetchNewWord() {
     } else if (morseState == morseGenerator && autoStop == repeatword) {
         clearText = echoTrainerWord;
         autoStop = nextword;
+    } else if (morseState == morseGenerator && generatorMode == RANDOM_QSO) {
+        repeats = 0;
+        fetchQsoWord();                                 // its own source, pauses and run length - see there
+        firstTime = false;
     } else if (morseState == echoTrainer) {
         interWordTimer = 4294967000;                   /// interword timer should not trigger something now
         //DEBUG("echoTrainerState: " + String(echoTrainerState));

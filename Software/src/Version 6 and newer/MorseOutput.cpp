@@ -1187,6 +1187,13 @@ boolean MorseOutput::wordNeedsWrap(uint16_t wordLen) {
   return (scrollScreenPos + wordLen > width);
 }
 
+/// True while nothing has been printed on the scroll's current line - e.g. right after a
+/// wrap, whose separator blank printToScroll_internal() drops. Random QSO starts each over
+/// on a new line with this, without leaving an empty line when the wrap has done it already.
+boolean MorseOutput::atScrollLineStart() {
+  return scrollScreenPos == 0;
+}
+
 
 void MorseOutput::newLine(boolean scroll) {
   //DEBUG("Newline!");

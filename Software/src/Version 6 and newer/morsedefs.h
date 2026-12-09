@@ -319,7 +319,8 @@ enum PROMPT_TYPE                // how we prompt in echo trainer mode
 enum GEN_TYPE                   // the things we can generate in generator mode
   {
       RANDOMS, ABBREVS, WORDS, CALLS, MIXED, PLAYER, KOCH_MIXED, KOCH_LEARN, KOCH_ADAPTIVE, KOCH_PREVIEW,
-      PREFIXES        // call sign prefixes (oe3, kd9) - appended, the menu cases compute the others from menuPtr
+      PREFIXES,       // call sign prefixes (oe3, kd9) - appended, the menu cases compute the others from menuPtr
+      RANDOM_QSO      // Random QSO: listening in on a band (MorseQsoGen) - appended, see PREFIXES
   };
 
 
@@ -408,6 +409,7 @@ const uint8_t menuN = 46
     + 1    // Remote WinKeyer — WinKeyer keying a remote Rig (DESIGN.md §9.1)
 #endif
     + 2    // Prefixes in CW Generator and Echo Trainer
+    + 4    // Random QSO in CW Generator, and its SOTA/POTA, Standard and Contest
     ;
 
 enum menuNo
@@ -465,9 +467,13 @@ enum menuNo
 #endif
         , _genPrefixes  // "Prefixes" - CW Generator, after Call Signs; appended last like the entries above
         , _echoPrefixes // "Prefixes" - Echo Trainer, the same
+        , _genQso           // "Random QSO" - CW Generator, after Mixed; a submenu like the QSO Bot's:
+        , _genQsoSotaPota   //   "SOTA/POTA"
+        , _genQsoStandard   //   "Standard"
+        , _genQsoContest    //   "Contest"
    };
 // menuText[] and menuNav[] are sized by menuN, and a missing initializer there compiles silently
-static_assert(_echoPrefixes + 1 == menuN, "menuN must count every menuNo entry - update the sum above");
+static_assert(_genQsoContest + 1 == menuN, "menuN must count every menuNo entry - update the sum above");
 
 enum loops
   { active_loop, menu_loop, preferences_loop

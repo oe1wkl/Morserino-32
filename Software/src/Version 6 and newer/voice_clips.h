@@ -8,7 +8,7 @@
 // value into the pack as /voice/pack.txt; MorseVoice::clipStoreOk() compares them at
 // boot, so a pack left over from an older firmware is reported instead of silently
 // missing whichever clips changed.
-#define VOICE_PACK_STAMP "cc5a61bc"
+#define VOICE_PACK_STAMP "76208d4e"
 
 struct VoiceEntry { const char* key; const char* id; };
 
@@ -376,6 +376,7 @@ static const VoiceEntry voiceLookup[] = {
   {"RECALLSnapshot", "b72453f6"},
   {"Random", "64663f46"},
   {"Random Groups", "f81f2487"},
+  {"Random QSO", "7b8b0000"},
   {"Random group length", "dcb6a189"},
   {"Randomize File", "185555b7"},
   {"Remote", "f8508f57"},
@@ -502,7 +503,7 @@ static const VoiceEntry voiceLookup[] = {
   {"volts", "98e8d837"},
   {"words per minute", "c76ac660"},
 };
-static const unsigned int voiceLookupCount = 488;
+static const unsigned int voiceLookupCount = 489;
 
 struct VoiceCharEntry { const char* key; unsigned char n; const char* ids[3]; };
 

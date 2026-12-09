@@ -31,6 +31,8 @@ LISTS = [
     ("keyerOptions",       "CW Keyer",             "Keyer"),
     ("generatorOptions",   "CW Generator (Random, Abbrevs, Words, Calls, Mixed, Practice Set)", "Gen"),
     ("playerOptions",      "CW Generator: File Player", "GenFile"),
+    ("qsoGenOptions",      "CW Generator: Random QSO (SOTA/POTA, Standard)", "GenQso"),
+    ("qsoGenContestOptions", "CW Generator: Random QSO (Contest)", "GenQsoC"),
     ("echoTrainerOptions", "Echo Trainer (Random ... Practice Set)", "Echo"),
     ("echoPlayerOptions",  "Echo Trainer: File Player", "EchoFile"),
     ("kochGenOptions",     "Koch Trainer: CW Generator", "KochGen"),

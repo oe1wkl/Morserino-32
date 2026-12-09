@@ -65,6 +65,8 @@ devdocs/
 │   └── PROTOCOL_1.4_DESIGN.md    ·   the bulk preference read, sized and decided
 ├── qso-bot/                      ← QSO Bot behaviour review + improvement backlog
 │   └── IMPROVEMENT_PLAN.md       ·   already-implemented vs. genuine remaining gaps
+├── random-qso/                   ← CW Generator → Random QSO: listening in on a band
+│   └── DESIGN.md                 ·   Willi's decisions, band model, draft texts to review, tests
 ├── sidetone-upstreaming/         ← what of the vendored cw-i2s-sidetone goes to Hari
 │   └── HANDOFF.md                ·   START HERE — the divergence, costs, suggested order
 ├── snapshot-bundles/             ← importing several snapshots at once (deferred)

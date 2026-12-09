@@ -33,14 +33,14 @@
 <div class="title-page">
 <div class="title-blue-band"><h1>Morserino-32</h1></div>
 <div class="title-grey-band"><p>Benutzerhandbuch</p></div>
-<div class="title-version">Version 10.x<br>November 2026</div>
+<div class="title-version">Version 10.x<br>Dezember 2026</div>
 <div class="title-variant">für alle Morserino-32-Modelle</div>
 <div class="title-logo"><img src="images/M32_logo.png" alt="M32 Logo"></div>
 </div>
 
 <div class="edition-page">
 <p><strong>M32 — Benutzerhandbuch</strong></p>
-<p>Ausgabe V 10.x, November 2026 — für alle Morserino-32-Modelle</p>
+<p>Ausgabe V 10.x, Dezember 2026 — für alle Morserino-32-Modelle</p>
 <p>© Copyright 2016–2026 by Willi Kraml, OE1WKL</p>
 <p>Dieses Werk steht unter einer CC BY 4.0-Lizenz. Um eine Kopie dieser Lizenz
 einzusehen, besuche <a href="http://creativecommons.org/licenses/by/4.0/">http://creativecommons.org/licenses/by/4.0/</a></p>
@@ -187,8 +187,13 @@ aus dem englischsprachigen Original übersetzt.</p>
 <p><strong>Wenn dein M32 Pocket noch nicht spricht.</strong> Ein neuer Pocket wird mit der Standard-Edition ausgeliefert, und die ist stumm. Die Firmware, die dieses Handbuch beschreibt, wird von einem Computer aus über USB installiert und ist in wenigen Minuten aufgespielt: siehe <strong>Den M32 Pocket zum Sprechen bringen: die Accessibility Edition installieren</strong>, den ersten Abschnitt des Kapitels <strong>Kurzanleitung zur Benutzung des M32</strong>.</p>
 </div>
 <p>Ich möchte mich bei allen bedanken, die durch Code, Kommentare, Vorschläge, Kritik, Rezensionen, Blogeinträge, YouTube-Videos und andere Beiträge dazu beigetragen haben, den Morserino-32 zu einem erfolgreichen und herausragenden Produkt zu machen. Unter den vielen Mitwirkenden verdient einer besondere Erwähnung: Hari, OE6HKE – ohne ihn gäbe es den M32Pocket nicht!</p>
-<!-- WHATSNEW:BEGIN en=5c5599197525 v=10 -->
+<!-- WHATSNEW:BEGIN en=c52cbf1e9574 v=10 -->
 <p>Was ist neu in Version 10?</p>
+<p><strong>V 10.0.1</strong></p>
+<ul>
+<li>Der <strong>CW Generator</strong> hat einen neuen Eintrag, <strong>Random QSO</strong>: Du hörst einem Band zu. Zwei Stationen arbeiten einander, mit Rapport, Namen, QTH und den üblichen Abkürzungen und Betriebszeichen. Eine von beiden belegt die Frequenz eine Weile, sodass du sie immer wieder hörst, während ihre Partner wechseln, bis sie ankündigt, dass sie geht (<em>qsy</em> oder <em>qrt</em>), und jemand anderer die Frequenz übernimmt, oft erst nach der Frage <em>qrl?</em>. Die Art des Funkverkehrs wählst du im Untermenü: <strong>SOTA/POTA</strong>, <strong>Standard</strong> (die längeren QSOs auch mit Rig, Antenne, Wetter und Alter) oder <strong>Contest</strong> (Austausch wie mit <strong>Contest Type</strong> eingestellt). Die Station, die die Frequenz belegt, hörst du in deiner <strong>Tone Pitch</strong>, ihren Partner einen Schritt höher oder tiefer, und jede Aussendung beginnt auf dem Display in einer neuen Zeile. Für die Rufzeichen gelten <strong>Length Calls</strong>, <strong>Calls Region</strong> und <strong>Call Prefixes</strong>. <strong>Max # of Words</strong> zählt weiterhin Wörter, aber ein Durchgang endet nie mitten in einem QSO: Er endet nach dem QSO, in dem die Grenze erreicht wird.</li>
+</ul>
+<p><strong>V 10.0</strong></p>
 <ul>
 <li>Zwei Morserinos können jetzt über das Netzwerk eine <strong>Tastverbindung in die Ferne</strong> bilden. Du gibst an deinem Betriebsplatz auf dem einen — dem neuen Modus <strong>Remote Keyer</strong> — und der andere, an der Station, tastet über seinen Anschluss „to Tx“ den Sender: der neue Modus <strong>Remote Rig</strong>. Die Station kann im Nebenzimmer stehen oder in einem anderen Land. Was aus dem Sender kommt, ist das, was du gegeben hast, mit deinem eigenen Timing — ob es von den Paddles kam, von einer Handtaste oder von einem Bug. Es ist eine Tastverbindung, keine Audioverbindung: Deinen Mithörton hörst du lokal und sofort, sodass nichts im Netzwerk deinen Gebe-Rhythmus stören kann; was du <em>von</em> der Station hörst, kommt über den Fernsteuer- und Audioweg, den du ohnehin schon benutzt. Die Verbindung läuft über UDP-Port 7374, und die Adresse der Station trägst du im Feld <strong>TRX Peer</strong> unter <strong>Config WiFi</strong> ein — dasselbe Feld, das auch der WiFi-Transceiver verwendet. Beide Seiten sind im Handbuch beschrieben, samt dem, was bei Routern und Firewalls zu beachten ist.</li>
 <li>Das serielle Protokoll, das das Konfigurationsprogramm und andere Programme verwenden, steht jetzt auf <strong>Version 1.6</strong>: Es kann die Einstellungen für die Ferntastung (gemeinsames Passwort und Port) und die Einstellungen von Remote Rig und Remote Keyer lesen und setzen, und es meldet die neuen Befehle in seiner Liste der Fähigkeiten. Außerdem hat es Ereignisse und einen Übungsmodus für Übungsprogramme am Computer. Alles aus Version 1.4 funktioniert unverändert weiter.</li>
@@ -702,6 +707,7 @@ aus dem englischsprachigen Original übersetzt.</p>
 <li><strong>Call Signs</strong>: Generiert Amateurfunk-Rufzeichen (dies sind nicht immer echte Rufzeichen; es werden auch solche generiert, die in der Realität nicht existieren würden, da bestimmte Suffixe möglicherweise noch niemandem zugeteilt wurden). Die maximale Länge kann über eine Einstellung gewählt werden, ebenso – wenn gewünscht – der Kontinent der generierten Rufzeichen sowie ob sehr seltene Präfixe ausgeblendet werden sollen. Die Präfixe und ihre Bezirksziffern folgen Rufzeichen, die tatsächlich auf den Bändern zu hören sind.</li>
 <li><strong>Prefixes</strong>: Generiert Rufzeichen-Präfixe – den Anfang eines Rufzeichens bis einschließlich der Ziffer des Rufzeichenbezirks, etwa OE3, DL1, KD9, VE3, UA9 oder 3B8 –, um den Teil eines Rufzeichens zu üben, der verrät, wo eine Station sitzt. Welche Präfixe vorkommen und wie oft welche Bezirksziffer, folgt Rufzeichen, die tatsächlich auf den Bändern zu hören sind: OE3 kommt häufig, OE0 nie. Die Einstellungen <strong>Calls Region</strong> und <strong>Call Prefixes</strong> gelten auch hier, <strong>Length Calls</strong> nicht – Präfixe sind ohnehin kurz.</li>
 <li><strong>Mixed</strong>: Wählt zufällig aus den oben genannten Möglichkeiten (zufällige Zeichengruppen, Abkürzungen, englische Wörter und Rufzeichen – aber keine Präfixe).</li>
+<li><strong>Random QSO</strong>: Du hörst einem Band zu. Zwei Stationen arbeiten einander, mit Rapport, Namen, QTH und den üblichen Abkürzungen und Betriebszeichen. Eine von beiden belegt die Frequenz eine Weile: Du hörst sie immer wieder, während ihre Partner wechseln, bis sie ankündigt, dass sie geht (<em>qsy</em> oder <em>qrt</em>); nach einer kurzen Stille übernimmt jemand anderer die Frequenz, oft erst nach der Frage <em>qrl?</em>. Die Art des Funkverkehrs wählst du im Untermenü: <strong>SOTA/POTA</strong> (kurze Verbindungen mit einem Aktivierer auf einem Gipfel oder in einem Park), <strong>Standard</strong> (QSOs mit Rapport, Name und QTH, die längeren auch mit Rig, Antenne, Wetter und Alter) oder <strong>Contest</strong> (eine Station ruft CQ und arbeitet einen Anrufer nach dem anderen; der Austausch folgt der Einstellung <strong>Contest Type</strong>: CQ-Zone oder Seriennummer). Die Station, die die Frequenz belegt, hörst du in deiner <strong>Tone Pitch</strong>, ihren Partner einen Schritt höher oder tiefer – wie auf dem Band, wo du auf die Station auf der Frequenz abstimmst und die anrufende ein wenig daneben liegt. Jede Aussendung beginnt auf dem Display in einer neuen Zeile. Die Rufzeichen folgen den Einstellungen <strong>Length Calls</strong>, <strong>Calls Region</strong> und <strong>Call Prefixes</strong>. <strong>Max # of Words</strong> zählt weiterhin Wörter, aber ein Durchgang endet nie mitten in einem QSO: Der Morserino beendet das QSO, in dem die Grenze erreicht wird, und sendet dann das abschließende “+”. Hältst du mitten in einer Aussendung an, beginnt diese Aussendung beim Weitermachen wieder von vorne.</li>
 <li><strong>File Player</strong>: Spielt den Inhalt einer auf den Morserino-32 hochgeladenen Datei im Morsecode ab. Derzeit kann nur eine Datei gespeichert werden; sobald du eine neue hochlädst, wird die alte überschrieben. Deine Datei kann jedoch <strong>bis zu 16 Teile</strong> enthalten (siehe unten zur Kodierung und Erstellung mehrteiliger Dateien), und du kannst auswählen, welchen Teil du verwenden möchtest!<br/> <strong>Das Hochladen</strong> erfolgt <span class="classic pocket">über WLAN von deinem PC (oder Mac, Tablet, Smartphone usw. – Anweisungen dazu findest du im Abschnitt <strong>Hochladen einer Textdatei</strong>), oder</span> mit der unter <strong>Einrichten von M32-Einstellungen über einen Browser</strong> beschriebenen Methode.</li>
 <li><strong>Practice Set</strong>: Generiert zufällige Zeichen aus einem Zeichenvorrat, den du direkt am Gerät selbst zusammenstellst – z.B. genau die wenigen Zeichen, die dir persönlich schwerfallen. Den Vorrat legst du über den Eintrag <strong>Practice Set</strong> im Einstellungsmenü an bzw. änderst ihn dort (siehe <strong>Practice Set</strong> unter <strong>Einstellungen zur CW-Generierung</strong> weiter unten); er wird auf dem Gerät gespeichert und bleibt bestehen, bis du ihn wieder änderst. Das hat nichts mit der <strong>Custom Chars</strong>-Lektion des Koch Trainers zu tun (siehe den Abschnitt <strong>Koch: Select Lesson</strong>, letzter Absatz) – beide Zeichenvorräte werden getrennt gespeichert und bearbeitet.</li>
 </ul>
@@ -751,6 +757,9 @@ aus dem englischsprachigen Original übersetzt.</p>
 <p><strong>Word Length</strong>: Länge der zufällig generierten englischen Wörter: <strong>Unlimited</strong>, eine Höchstlänge (<strong>up to 2</strong> … <strong>up to 6</strong>) oder <strong>4 or more</strong>, um längere Wörter zu üben. Lässt sich im Koch Trainer aus den Zeichen deiner Lektion noch kein Wort mit 4 oder mehr Buchstaben bilden, werden stattdessen Wörter jeder Länge verwendet.</p>
 <p><strong>Each Word 2x</strong>: Jedes „Wort” (Zeichen zwischen Leerzeichen) wird zweimal ausgegeben, um das Kopieren nach Gehör zu erleichtern (ON – auch „Wortverdoppler” genannt). Wenn ein vergrößerter Zeichenabstand gewählt wurde, kann die Wiederholung auch mit kleinerem Abstand (<strong>ON less ICS</strong>) oder ohne Farnsworth-Abstand (<strong>ON true WpM</strong>) erzeugt werden.</p>
 <p>Zu den weniger häufig verwendeten Einstellungen <strong>Key ext TX</strong>, <strong>CW Gen Displ</strong> und <strong>Generator Tx</strong> siehe Abschnitt <strong>Einstellungen zur CW-Generierung</strong>.</p>
+<div class="note">
+<p><strong>Vorsicht mit Key ext TX.</strong> Mit <strong>Keyer &amp; Gen.</strong> oder <strong>Keyer&amp;Gen.&amp;RX</strong> sendet dein Sender alles, was der CW Generator erzeugt – Zufallsgruppen, Wörter, Rufzeichen und, bei <strong>Random QSO</strong>, ganze QSOs zwischen Stationen, die nicht du bist. Generierte Rufzeichen können echten Stationen gehören. Bevor du so etwas aussendest, vergewissere dich, dass deine Lizenz es erlaubt (etwa als Morse-Übungsaussendung, mit deinem eigenen Rufzeichen gekennzeichnet), und lass es nie so hinausgehen, als wäre es echter Funkverkehr. Zum Üben mit einem Sender ist eine Kunstantenne die sichere Wahl.</p>
+</div>
 <h2 data-number="5.3" id="echo-trainer"><span class="header-section-number">5.3</span> Echo Trainer</h2>
 <p>In diesem Modus erzeugt der Morserino-32 ein Wort oder eine Zeichengruppe als Vorgabe. Du hast die gleichen Auswahlmöglichkeiten wie beim CW Generator. Dann wartet er darauf, dass du die Zeichen mit dem Paddle (oder einer Handtaste) wiederholst. Wenn du zu lange wartest oder deine Antwort nicht mit der Vorgabe übereinstimmt, wird ein Fehler auf dem Display und durch einen Ton angezeigt (ein fallendes Tonpaar, während die Bestätigung ansteigt), und die Vorgabe wird wiederholt. Wenn du die richtigen Zeichen eingibst, wird dies akustisch und auf dem Display bestätigt. Dann wird die nächste Vorgabe ausgegeben.</p>
 <div class="note pocket pocket-a11y">
@@ -759,7 +768,7 @@ aus dem englischsprachigen Original übersetzt.</p>
 <p>Ein fertiger Satz von sechs Paaren – eine Fanfare, Handglocken, ein Marimba, ein sanftes Glockenspiel, ein zurückhaltendes Paar „soft &amp; simple“ und ein Paar im Arcade-Stil – ist bereits im Konfigurationswerkzeug enthalten, in passender Lautstärke. Du musst nichts herunterladen: Unter <strong>Files</strong> spielt dir der Abschnitt <strong>Sound Packs</strong> jeden Ton im Browser vor, sodass du ihn vor der Entscheidung hören kannst, überträgt das gewählte Paar mit einem einzigen Klick auf den Morserino und kann beide Dateien auch wieder entfernen, womit die eingebauten Signaltöne zurückkehren. Dieselben Pakete liegen auch im Repository unter <a href="https://github.com/oe1wkl/Morserino-32/tree/master/Documentation/Sound%20Packs">Sound Packs</a>, falls du sie als Ausgangspunkt für eigene Töne verwenden möchtest.</p>
 </div>
 <p>Die Vorgabe wird normalerweise nicht angezeigt; nur deine Antwort ist sichtbar.</p>
-<p>Die Untermenüs sind dieselben wie beim CW Generator: Random, CW Abbrevs, English Words, Call Signs, Prefixes, Mixed, File Player und Practice Set.</p>
+<p>Die Untermenüs sind dieselben wie beim CW Generator, ohne <strong>Random QSO</strong>: Random, CW Abbrevs, English Words, Call Signs, Prefixes, Mixed, File Player und Practice Set.</p>
 <p>Wie beim CW Generator <strong>startest</strong> du diesen Modus <strong>durch Drücken eines Paddles</strong> (oder des ENCODERs oder – bei Verwendung einer – der Handtaste); dann wird die Sequenz „vvv&lt;ka&gt;” als Warnsignal ausgegeben, bevor das Echo-Training beginnt. Du kannst diesen Modus nicht durch Drücken des Paddles oder der Handtaste stoppen, da du diese ja zum Eingeben deiner Antworten verwendest! <strong>Die einzige Möglichkeit, diesen Modus zu stoppen, ist ein Klick auf den ENCODER-Knopf.</strong></p>
 <p>Wenn du während deiner Antwort einen Fehler feststellst, kannst du deine Antwort „zurücksetzen”, indem du das Zeichen für „ERROR” eingibst – d.h. eine Reihe von 8 Dits (manchmal auch als Betriebszeichen &lt;HH&gt; bezeichnet; der Morserino akzeptiert jede Folge von 7 oder mehr aufeinanderfolgenden Dits). &lt;err&gt; wird auf dem Display angezeigt, und du kannst die Eingabe von vorne beginnen.<br/> Der M32 akzeptiert auch eine Folge von viermal dem Buchstaben e („eeee”) als Rücksetzsignal.</p>
 <p>Wie beim CW Generator kannst du auch hier zahlreiche Einstellungen vornehmen. Besonders relevant für den Echo Trainer sind:</p>
@@ -2938,7 +2947,7 @@ aus dem englischsprachigen Original übersetzt.</p>
 </tr>
 <tr>
 <td><strong>Max # of Words</strong></td>
-<td>Wenn die angegebene Anzahl von Wörtern oder Buchstabengruppen generiert wurde, erzeugt der Morserino-32 ein abschließendes AR-Betriebszeichen (“+”), um das Ende dieser Sequenz anzuzeigen, und hält dann an und wartet. Mit einem Paddle-Berühren (oder einem Klick auf den ENCODER-Knopf) fährt er fort und erzeugt die nächste Wortfolge. Dieses abschließende “+” wird, wie das einleitende <em>vvv&lt;ka&gt;</em>, fett auf dem Display dargestellt. <em>(Wenn „Auto Stop” aktiv ist, wird diese Einstellung im Modus CW Generator ignoriert.)</em></td>
+<td>Wenn die angegebene Anzahl von Wörtern oder Buchstabengruppen generiert wurde, erzeugt der Morserino-32 ein abschließendes AR-Betriebszeichen (“+”), um das Ende dieser Sequenz anzuzeigen, und hält dann an und wartet. Mit einem Paddle-Berühren (oder einem Klick auf den ENCODER-Knopf) fährt er fort und erzeugt die nächste Wortfolge. Dieses abschließende “+” wird, wie das einleitende <em>vvv&lt;ka&gt;</em>, fett auf dem Display dargestellt. Bei <strong>Random QSO</strong> werden die Wörter ebenso gezählt, die Sequenz endet aber erst nach dem QSO, in dem die Grenze erreicht wird. <em>(Wenn „Auto Stop” aktiv ist, wird diese Einstellung im Modus CW Generator ignoriert.)</em></td>
 <td><strong>Unlimited</strong> / 5 bis 250 in 5er-Schritten</td>
 </tr>
 <tr>
@@ -3035,7 +3044,7 @@ aus dem englischsprachigen Original übersetzt.</p>
 <tbody>
 <tr>
 <td><strong>Key ext TX</strong></td>
-<td>Legt fest, ob ein angeschlossener Sender getastet werden soll. <strong>Gen</strong> = Generatormodi, <strong>RX</strong> =<span class="classic"> LoRa- oder</span> WiFi-Empfangsmodi. Die Option <strong>Keyer &amp; Gen.</strong> lässt den Morserino einen externen Sender auch im Generatormodus tasten (z.B. für Trainingsübertragungen). Die Option <strong>Keyer&amp;Gen.&amp;RX</strong> ist nützlich, wenn du auf deinem Sender das senden möchtest, was der Morserino über<span class="classic"> LoRa oder</span> WLAN empfangen hat (für Fernbedienung).</td>
+<td>Legt fest, ob ein angeschlossener Sender getastet werden soll. <strong>Gen</strong> = Generatormodi, <strong>RX</strong> =<span class="classic"> LoRa- oder</span> WiFi-Empfangsmodi. Die Option <strong>Keyer &amp; Gen.</strong> lässt den Morserino einen externen Sender auch im Generatormodus tasten (z.B. für Trainingsübertragungen). Die Option <strong>Keyer&amp;Gen.&amp;RX</strong> ist nützlich, wenn du auf deinem Sender das senden möchtest, was der Morserino über<span class="classic"> LoRa oder</span> WLAN empfangen hat (für Fernbedienung). <strong>Vorsicht:</strong> Mit den beiden <strong>Gen</strong>-Optionen geht alles, was der CW Generator erzeugt, in die Luft, auch fremde Rufzeichen und, bei <strong>Random QSO</strong>, ganze QSOs – siehe den Hinweis am Ende des Abschnitts <strong>CW Generator</strong>.</td>
 <td>Never / <strong>CW Keyer only</strong> (gilt auch für Transceiver-Modi) / Keyer &amp; Gen. / Keyer&amp;Gen.&amp;RX</td>
 </tr>
 <tr>
@@ -3070,7 +3079,7 @@ aus dem englischsprachigen Original übersetzt.</p>
 </tr>
 <tr>
 <td><strong>Contest Type</strong></td>
-<td>Nur relevant im <strong>Contest</strong>-Modus des QSO Bots (Abschnitt <strong>QSO Bot</strong>): welcher Contest-Austausch verwendet wird. <strong>CQ WW</strong> sendet 5NN + die CQ-Zone des Bot-Rufzeichens; <strong>WPX/Sprint</strong> sendet 5NN + eine Seriennummer.</td>
+<td>Nur relevant im <strong>Contest</strong>-Modus des QSO Bots (Abschnitt <strong>QSO Bot</strong>) und von <strong>CW Generator → Random QSO</strong>: welcher Contest-Austausch verwendet wird. <strong>CQ WW</strong> sendet 5NN + die CQ-Zone des Rufzeichens der sendenden Station; <strong>WPX/Sprint</strong> sendet 5NN + eine Seriennummer.</td>
 <td><strong>CQ WW</strong> / WPX/Sprint</td>
 </tr>
 </tbody>
@@ -4958,6 +4967,6 @@ click = no</code></pre>
 </tr>
 </tbody>
 </table>
-<!-- MANUALFRESH: lang=de src=e7c7bd93f8a6 -->
+<!-- MANUALFRESH: lang=de src=ad95d7ad0471 -->
 </body>
 </html>
