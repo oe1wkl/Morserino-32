@@ -30,16 +30,17 @@ on-screen text since beta 2). Still owed from the CW timing fix 477f330 (already
 (`MorseCwEngine`, element space now `ditLength - KEYOUT_EDGE_MS`) has not been checked by ear** — listen to Fox
 Hunt / Morse Invaders / Radio Cave on a beta-3 Pocket.
 
-**V10.1 (2026-12-09) = Random QSO**, Willi: "a significant new feature", goes out straight as stable 10.1
-(`BETA false`, `CHANGES V. 10.1`). New CW Generator entry that plays QSOs between random stations as heard on a band
+**V10.1 released 2026-12-09 = Random QSO**, Willi: "a significant new feature", straight as stable 10.1 — tag
+`V10.1` on 765bc12, release run green first time, draft (17 assets) for Willi to publish, installer shows 10.1 for
+all three editions, archive commit f4483e4. **Master is 10.1.1 BETA** (provisional, Willi 2026-12-09; empty
+`CHANGES V. 10.1.1` section open). New CW Generator entry that plays QSOs between random stations as heard on a band
 (SOTA/POTA / Standard / Contest submenu; one station holds the frequency for a run and leaves with qsy/qrt; partner
 one Pitch step off; Max # of Words ends a run only after a complete QSO); every station's name, QTH, weather,
 summit/park and CQ zone fit its call (country, and call area for W/K VE JA VK ZL OE — also in the QSO Bot and the
 M32 Trainer); QSB/QRM/QRN repeat requests. Benched by Willi on both Pocket editions (the "Random QSO" clip is right);
 the last two rounds only on the standard Pocket — Willi waived a11y/Classic re-tests. Branch `random-qso`
 fast-forwarded into master. Still open for Willi's ear: CQ WW `agn?` vs `nr?`, repeat rates. See
-`devdocs/random-qso/DESIGN.md`. **After the release: bump master to a provisional next version (`BETA true`) before
-the next change lands.**
+`devdocs/random-qso/DESIGN.md`.
 
 **Since beta 3 (2026-11-18):** Ultimatic follows SP5DNA's spec rev-2026-11-17 — a re-press of the paddle that is
 sending is never stored (hold dah, tap dit twice → N, not D); 805ddb5, benched on the Pocket, merged to master and
