@@ -36,10 +36,10 @@ und herausragenden Produkt zu machen. Unter den vielen Mitwirkenden
 verdient einer besondere Erwähnung: Hari, OE6HKE – ohne ihn gäbe es den
 M32Pocket nicht!
 
-<!-- WHATSNEW:BEGIN en=e9b6894742bb v=10 -->
+<!-- WHATSNEW:BEGIN en=3f3d8bd6ced8 v=10 -->
 Was ist neu in Version 10?
 
-**V 10.0.1**
+**V 10.1**
 
 -   Der **CW Generator** hat einen neuen Eintrag, **Random QSO**: Du hörst einem Band zu. Zwei Stationen arbeiten einander, mit Rapport, Namen, QTH und den üblichen Abkürzungen und Betriebszeichen. Eine von beiden belegt die Frequenz eine Weile, sodass du sie immer wieder hörst, während ihre Partner wechseln, bis sie ankündigt, dass sie geht (*qsy* oder *qrt*), und jemand anderer die Frequenz übernimmt, oft erst nach der Frage *qrl?*. Die Art des Funkverkehrs wählst du im Untermenü: **SOTA/POTA**, **Standard** (die längeren QSOs auch mit Rig, Antenne, Wetter und Alter) oder **Contest** (Austausch wie mit **Contest Type** eingestellt). Die Station, die die Frequenz belegt, hörst du in deiner **Tone Pitch**, ihren Partner einen Schritt höher oder tiefer, und jede Aussendung beginnt auf dem Display in einer neuen Zeile. Für die Rufzeichen gelten **Length Calls**, **Calls Region** und **Call Prefixes**. **Max \# of Words** zählt weiterhin Wörter, aber ein Durchgang endet nie mitten in einem QSO: Er endet nach dem QSO, in dem die Grenze erreicht wird. Was eine Station über sich sagt, passt zu ihrem Rufzeichen: Name, QTH, Wetter und Gipfel oder Park stammen aus ihrem eigenen Land, bei Rufzeichen aus den USA, Kanada, Japan, Australien, Neuseeland und Österreich aus ihrem Rufzeichenbezirk – eine W6 ist in Kalifornien und sendet CQ-Zone 3, eine OE6 in der Steiermark. Wie auf dem Band geht einer Station manchmal ein Teil einer Aussendung durch QSB, QRM oder QRN verloren, und sie fragt nach – ein halb aufgenommenes Rufzeichen (*dl2?*), Name, QTH oder Rapport (*sri qsb pse rpt ur name*), die ganze Aussendung (*pse agn*), die Contest-Nummer (*nr?*) oder Gipfel bzw. Park (*ref?*) –, und ihr Partner wiederholt es; je schwächer das Signal, desto öfter.
 -   **QSO Bot**: Name, QTH, Wetter und Gipfel oder Park des Bots passen jetzt ebenso zu seinem Rufzeichen – sie stammen aus seinem eigenen Land, bei Rufzeichen aus den USA, Kanada, Japan, Australien, Neuseeland und Österreich aus seinem Rufzeichenbezirk, der in einem CQ-WW-Contest auch seine CQ-Zone bestimmt. Bisher passten sie nur zum Kontinent, sodass ein deutsches Rufzeichen Warschau als QTH nennen und eine Station in Nairobi Schnee melden konnte.

@@ -183,9 +183,9 @@ Flash both images (`-t upload` and `-t uploadfs`).
 
 ## Open
 
-- Willi: bench on Classic + Pocket, hear the "Random QSO" clip.
-- Version: the change log entry sits under 10.0.1 (master's provisional number) — a new
-  feature may want 10.1.
+- ~~Willi: bench on Classic + Pocket, hear the "Random QSO" clip.~~ Done 2026-12-09 (both Pocket editions; later rounds standard Pocket only, Willi waived the rest).
+- Willi's ear: CQ WW `agn?` vs `nr?`; repeat-request rates.
+- Version: **10.1** (Willi, 2026-12-09: a significant new feature), straight as stable.
 
 ## Country coherence (Willi, 2026-12-09)
 

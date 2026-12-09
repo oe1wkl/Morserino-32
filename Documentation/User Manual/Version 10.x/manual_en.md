@@ -34,10 +34,10 @@ comments, suggestions, criticism, reviews, blog entries, Youtube videos
 and other means–to making the Morserino-32 a successful and
 outstanding product. Among the many contributors, one deserves special mention: Hari, OE6HKE — without him the M32 Pocket wouldn't exist!
 
-<!-- WHATSNEW:BEGIN en=e9b6894742bb v=10 -->
+<!-- WHATSNEW:BEGIN en=3f3d8bd6ced8 v=10 -->
 What is new in Version 10?
 
-**V 10.0.1**
+**V 10.1**
 
 -   **CW Generator** has a new entry, **Random QSO**: you listen in on a band. Two stations work each other, with signal reports, names, QTHs and the usual abbreviations and pro signs. One of them holds the frequency for a while, so you hear it again and again while its partners change, until it says that it is leaving (*qsy* or *qrt*) and somebody else takes the frequency, often after asking *qrl?*. Choose the kind of traffic in the submenu: **SOTA/POTA**, **Standard** (the longer QSOs also with rig, antenna, weather and age) or **Contest** (exchange as set with **Contest Type**). The station holding the frequency is heard at your **Tone Pitch**, its partner one step higher or lower, and each transmission starts on a new line of the display. **Length Calls**, **Calls Region** and **Call Prefixes** apply to the call signs. **Max \# of Words** still counts words, but a run never ends in the middle of a QSO: it ends after the QSO in which the limit is reached. What a station says about itself fits its call sign: its name, QTH, weather and summit or park come from its own country, and for US, Canadian, Japanese, Australian, New Zealand and Austrian calls from its call area – a W6 is in California and sends CQ zone 3, an OE6 is in Styria. As on the air, a station sometimes loses part of a transmission to QSB, QRM or QRN and asks for it again – a half-copied call (*dl2?*), the name, QTH or report (*sri qsb pse rpt ur name*), the whole transmission (*pse agn*), the contest number (*nr?*) or the summit or park (*ref?*) – and its partner repeats it; the weaker the signal, the more often.
 -   **QSO Bot**: the bot's name, QTH, weather and summit or park now fit its call sign in the same way – they come from its own country, and for US, Canadian, Japanese, Australian, New Zealand and Austrian calls from its call area, which also gives its CQ zone in a CQ WW contest. Until now they were only matched to the continent, so a German call could give Warsaw as its QTH, and a station in Nairobi could report snow.
