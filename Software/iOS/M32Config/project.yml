@@ -78,7 +78,7 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: cc.kraml.m32config
-        MARKETING_VERSION: "1.3"
+        MARKETING_VERSION: "1.4"
         CURRENT_PROJECT_VERSION: "1"
         # Swift 5 language mode on purpose: Swift 6 strict concurrency turns the
         # CoreBluetooth delegate pattern into a fight that buys this app nothing.

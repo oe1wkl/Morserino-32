@@ -42,6 +42,12 @@ the last two rounds only on the standard Pocket — Willi waived a11y/Classic re
 fast-forwarded into master. Still open for Willi's ear: CQ WW `agn?` vs `nr?`, repeat rates. See
 `devdocs/random-qso/DESIGN.md`.
 
+**iOS app Morserino 1.4 (build 1) prepared 2026-12-14** — content update for V10.1: the Trainer's QSO phrases fit
+the sending station's call sign, Random QSO help texts. No app code changed; simulator + Release builds checked,
+What's New and review notes in `store-listing.md`. **Willi:** bench, archive, upload, submit —
+`devdocs/ios-app/RELEASE_1.4.md`. Decided 2026-12-14: 1.4 (not 1.3.1); review notes point 6 reworded (the Morserino
+can key its owner's transmitter) — replace the Notes in App Store Connect.
+
 **Since beta 3 (2026-11-18):** Ultimatic follows SP5DNA's spec rev-2026-11-17 — a re-press of the paddle that is
 sending is never stored (hold dah, tap dit twice → N, not D); 805ddb5, benched on the Pocket, merged to master and
 pushed. Details: `devdocs/ultimatic/FOLLOWUP_CURTIS_B.md` §10.

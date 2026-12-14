@@ -24,7 +24,12 @@ The web tool is **not forked**. `sync-webtool.sh` copies it out of
 `Software/Utilities/` at build time, so the browser version and the app version
 can never drift apart.
 
-> **Status: 1.3 (build 1) is live in the App Store** (2026-11-29), under the new name **Morserino**:
+> **Status: 1.4 (build 1) prepared 2026-12-14, not yet uploaded** — a content update: the
+> Trainer's QSO phrases fit the sending station's call sign, and the Random QSO help texts
+> (V10.1). No app code changed; checks, bench and upload steps in
+> [`devdocs/ios-app/RELEASE_1.4.md`](../../../devdocs/ios-app/RELEASE_1.4.md).
+>
+> **1.3 (build 1) is live in the App Store** (2026-11-29), under the new name **Morserino**:
 > the Trainer tab, one Bluetooth link shared by both tabs, and no network requests (fonts and
 > libraries bundled in `Resources/Web/vendor`). 1.2 (build 5, snapshot bundle import, working
 > JavaScript dialogs) went before it; its upload steps are in

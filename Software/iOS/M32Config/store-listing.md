@@ -38,7 +38,16 @@ will search by name, and Utilities is where hardware companions live.)
 ("morserino" left out: words of the app name are indexed anyway, so the slot went to
 "trainer,copy,practice".)
 
-## What's New in This Version (4000 max) — next version (1.3), DRAFT
+## What's New in This Version (4000 max) — next version (1.4), DRAFT
+
+    QSO phrases that fit the station
+    In the Trainer's Phrases, names, towns, weather, summits and parks now belong to the station that sends them. A German call comes with a German name and town, a VK call with an Australian one, and a station in the tropics does not report snow. In the US, Canada, Japan, Australia, New Zealand and Austria the call area counts too: a W6 is in California, a VK4 in Queensland. Before, they only matched the station's continent.
+    The app does this itself, so it needs no firmware update.
+
+    Help for Random QSO
+    Firmware 10.1 adds Random QSO to the CW Generator: QSOs between random stations, as if you were listening on a band. The preference help now covers it: Max # of Words and Contest Type say what they do there, and Key ext TX warns that with the Generator options everything the Generator plays goes on the air, a Random QSO included.
+
+## What's New — 1.3, build 1 (live 2026-11-29, kept for reference)
 
     Now called Morserino
     The app is no longer only for settings, so it has a new name. Everything you had stays as it was.
@@ -150,21 +159,28 @@ for word. A later version keeps the structure and updates the facts; the
 opening two lines belonged to the reply and are gone (removed 2026-11-25).
 
 Apple's limit for this field is 4000 **bytes**, not characters, so every
-em-dash costs three. As of 1.3 (2026-11-27): 3,705 bytes (3,697 characters), or
-3,783 if App Store Connect stores CRLF line endings (1.0–1.2: 3,810 / 3,891). This
+em-dash costs three. As of 1.4 (2026-12-14): 3,824 bytes (3,816 characters), or
+3,904 if App Store Connect stores CRLF line endings (1.3: 3,705 / 3,783; 1.0–1.2:
+3,810 / 3,891) — under 100 bytes to spare. Changes from 1.3: point 1 no longer calls
+the Trainer tab "new"; point 6 says the app keys no transmitter *itself* and that the
+Morserino can key its owner's transmitter (Willi, 2026-12-14, because the Key ext TX
+help now says Generator output "goes on the air"), so "no licence" is now "to practise". This
 is the one field where the limit bites, so measure after editing, in bytes,
 rather than estimating.
 
 **Point 1 assumes a new recording is attached for 1.3** (App Review Information →
 Attachment), showing Connect, a setting changed, and a Trainer item played and
 checked. 1.0's two recordings (iPhone 14 Pro screen + camera) went with the reply
-to that review; if no new one is attached, rewrite point 1.
+to that review; if no new one is attached, rewrite point 1. **For 1.4:** the 1.3
+recording still shows everything point 1 describes (the Trainer looks the same), so
+no new one is needed; check in App Store Connect that it is still attached to the
+new version.
 
     1. SCREEN RECORDING
 
     A screen recording on a physical iPhone is attached. It starts at the home
     screen, then shows Connect, granting the connection at the device, settings
-    being changed, and the new Trainer tab: the Morserino plays an item, and the
+    being changed, and the Trainer tab: the Morserino plays an item, and the
     typed answer is checked.
 
     No simulator is involved: the iOS Simulator has no Bluetooth and cannot run
@@ -214,9 +230,11 @@ to that review; if no new one is attached, rewrite point 1.
 
     6. REGULATED INDUSTRY OR THIRD-PARTY MATERIAL
 
-    Neither applies. The app transmits nothing over radio and controls no
-    transmitter: it exchanges settings over Bluetooth with a practice device that
-    produces Morse code as an audio tone. No amateur radio licence is needed.
+    Neither applies. The app transmits nothing over radio and keys no transmitter
+    itself: it exchanges settings over Bluetooth with a practice device that
+    produces Morse code as an audio tone. The Morserino can key a user's own
+    transmitter if its owner sets it up to; the app only edits that setting. No
+    amateur radio licence is needed to practise.
 
     Apart from open-source components used under their licences (pdf.js, mammoth,
     JSZip, the Lato font; listed in Help), it contains no third-party material: the
