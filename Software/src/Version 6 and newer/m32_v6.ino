@@ -2820,7 +2820,7 @@ void generateCW () {          ////// this is called from loop() (frequently!)  a
             }
             l = CWword.length() - CWwordPos;
             if (l<=0)  {                                               // fetch a new word if we have an empty word
-                if (clearText.length() > 0) {                          // this should not be reached at all.... except when display word by word
+                if (clearText.length() > 0) {                          // text is left only when displaying word by word (by char consumes it)
                   //DEBUG("Text left: " + clearText);
 
                 if (MorsePreferences::pliste[posGeneratorDisplay].value == DISPLAY_BY_WORD &&
@@ -2829,7 +2829,10 @@ void generateCW () {          ////// this is called from loop() (frequently!)  a
                       displayGeneratedMorse(
                           (morseState == morseGenerator && !frameWordForDisplay) ? REGULAR : BOLD,
                           cleanUpProSigns(clearText));
-                      //clearText = "";
+                      // The word is shown: consume it. In LoRa/WiFi Trx, fetchNewWord() returns without touching
+                      // clearText while no packet is waiting, so a word left here was shown again on every loop()
+                      // pass - the screen filled with the last received word, silently, until the next packet.
+                      clearText = "";
                   }
                 }
                 fetchNewWord();
