@@ -25,6 +25,7 @@
 #ifdef CONFIG_PRACTICE_STATS
 #include "MorsePracticeStats.h"
 #endif
+#include <new>                 // placement new: shutdownWiFi() rebuilds the web server in place
 
 ////////////////// Variables for file handling and WiFi functions
 
@@ -743,9 +744,15 @@ void MorseWiFi::menuExec(uint8_t command) {
     }
 }
 
+// The WebServer keeps every route registered with server.on() until it is destroyed: stop()/close()
+// do not drop them, and a request goes to the FIRST matching route. Since the WiFi functions stopped
+// restarting the device on exit (V10.0), the routes of one piled up in front of the next - after
+// WiFi Config, Practice Stats served the config form at "/" until a restart - and stale routes kept
+// references to dead locals (configDone, uploadDone). So the server is rebuilt here, in place: the
+// destructor frees all routes, and each WiFi function registers its own on a clean server.
 static void shutdownWiFi() {
-    MorseWiFi::server.stop();
-    MorseWiFi::server.close();
+    MorseWiFi::server.~WebServer();               // closes the socket and frees every registered route
+    new (&MorseWiFi::server) WebServer(80);       // a fresh, empty server for the next WiFi function
     delay(100);
     WiFi.disconnect(true, false);
     delay(100);
@@ -903,8 +910,7 @@ void MorseWiFi::updateFirmware()   {                   /// start wifi client, we
            break;
        }
    }
-   WiFi.disconnect(true, false);
-   WiFi.mode(WIFI_OFF);
+   shutdownWiFi();                                  // aborted or timed out: drop the update routes too
 }
 
 
