@@ -56,9 +56,12 @@ As in [`RELEASE_1.2.md`](RELEASE_1.2.md) §5, with these values:
 3. Screenshots, description, keywords and promotional text carry over unchanged: the Trainer
    looks the same as in 1.3.
 4. App Review Information: **replace the Notes** with the text from `store-listing.md`
-   (3,824 bytes, 3,904 with CRLF — under the 4,000 limit). Two changes from 1.3: point 1
-   no longer calls the Trainer tab "new", and point 6 is reworded (§5). Check that the 1.3
-   screen recording is still attached; it still shows everything point 1 describes.
+   (3,816 bytes, 3,896 with CRLF — under the 4,000 limit). Changes from 1.3: point 1 no
+   longer calls the Trainer tab "new" and says the recording starts in the app (it never
+   showed the home screen), and point 6 is reworded (§5).
+5. **Attach the screen recording again** (App Review Information → Attachment): App Store
+   Connect does not carry it over to a new version (found 2026-12-22). It is the 1.3
+   recording, `~/Documents/My Videos/m32.mp4` (72 s, 133 MB).
 
 ## 5. Points for Willi
 

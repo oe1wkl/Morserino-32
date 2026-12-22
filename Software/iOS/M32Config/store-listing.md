@@ -159,29 +159,31 @@ for word. A later version keeps the structure and updates the facts; the
 opening two lines belonged to the reply and are gone (removed 2026-11-25).
 
 Apple's limit for this field is 4000 **bytes**, not characters, so every
-em-dash costs three. As of 1.4 (2026-12-14): 3,824 bytes (3,816 characters), or
-3,904 if App Store Connect stores CRLF line endings (1.3: 3,705 / 3,783; 1.0–1.2:
-3,810 / 3,891) — under 100 bytes to spare. Changes from 1.3: point 1 no longer calls
-the Trainer tab "new"; point 6 says the app keys no transmitter *itself* and that the
-Morserino can key its owner's transmitter (Willi, 2026-12-14, because the Key ext TX
-help now says Generator output "goes on the air"), so "no licence" is now "to practise". This
-is the one field where the limit bites, so measure after editing, in bytes,
-rather than estimating.
+em-dash costs three. As of 1.4 (2026-12-22): 3,816 bytes (3,808 characters), or
+3,896 if App Store Connect stores CRLF line endings (1.3: 3,705 / 3,783; 1.0–1.2:
+3,810 / 3,891) — about 104 bytes to spare. Changes from 1.3: point 1 no longer calls
+the Trainer tab "new" and says the recording starts in the app; point 6 says the app
+keys no transmitter *itself* and that the Morserino can key its owner's transmitter
+(Willi, 2026-12-14, because the Key ext TX help now says Generator output "goes on the
+air"), so "no licence" is now "to practise". This is the one field where the limit
+bites, so measure after editing, in bytes, rather than estimating.
 
 **Point 1 assumes a new recording is attached for 1.3** (App Review Information →
 Attachment), showing Connect, a setting changed, and a Trainer item played and
 checked. 1.0's two recordings (iPhone 14 Pro screen + camera) went with the reply
 to that review; if no new one is attached, rewrite point 1. **For 1.4:** the 1.3
-recording still shows everything point 1 describes (the Trainer looks the same), so
-no new one is needed; check in App Store Connect that it is still attached to the
-new version.
+recording is used again (the Trainer looks the same). App Store Connect does **not**
+carry the attachment over to a new version: attach it again every time. The file is
+`~/Documents/My Videos/m32.mp4` on Willi's Mac (2026-11-27, 72 s, 133 MB), beside the
+1.0 videos. It starts with the app already open, not at the home screen as point 1 said
+for 1.3.
 
     1. SCREEN RECORDING
 
-    A screen recording on a physical iPhone is attached. It starts at the home
-    screen, then shows Connect, granting the connection at the device, settings
-    being changed, and the Trainer tab: the Morserino plays an item, and the
-    typed answer is checked.
+    A screen recording on a physical iPhone is attached. It starts in the app,
+    then shows Connect, granting the connection at the device, settings being
+    changed, and the Trainer tab: the Morserino plays an item, and the typed
+    answer is checked.
 
     No simulator is involved: the iOS Simulator has no Bluetooth and cannot run
     this app. The app has no accounts, so there is no registration, login or
