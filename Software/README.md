@@ -2,6 +2,8 @@
 ### CHANGES V. 10.1.1
 
 #### Bug Fixes:
+* **LoRa Trx** and **WiFi Trx**: with **Generator Display** set to *Word by word*, the last word received was shown again and again, without any sound, and filled the whole display until the next word came in. It is now shown once.
+* WiFi functions: after **Config WiFi**, **Practice Stats** (M32 Pocket) and the other WiFi functions kept showing the page for entering the WiFi information in the browser, until the Morserino was restarted or had been asleep. In the same way, any WiFi function could get the page of the one used before it. Each function now shows its own page.
 
 ### CHANGES V. 10.1
 

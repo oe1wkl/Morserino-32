@@ -9,7 +9,14 @@ Branches: **`master` = the V10 line (10.0.0 BETA) since 2026-10-22** — `m32kip
 V9.2 folded into 10.0 (9.2 never ships on its own). `m32kip` is retired. **`V9.1` released 2026-10-11** (published,
 in the web installer, binaries archived); a V9 hotfix, if ever needed, goes on a branch from the `V9.1` tag.
 
-## ▶ Where we are — start here (2026-12-09)
+## ▶ Where we are — start here (2026-12-22)
+
+**V10.1.1 prepared 2026-12-22** — bug-fix release (`BETA false`, `CHANGES V. 10.1.1`; no manual changes, no clips
+owed), tag `V10.1.1` not pushed yet. Two user reports, both benched by Willi on 2026-12-22 (standard Pocket):
+Generator Display = Word by word repeated the last received word in LoRa/WiFi Trx (7e0e510; in the code since at
+least 2024), and after Config WiFi the other WiFi functions still served the config page, because the shared
+WebServer never drops its routes (7122b0a; since V8.0, when the restart after Config WiFi was removed - the commit
+message wrongly says V10.0). **After the release: bump master to a provisional next version (`BETA true`).**
 
 **V10.0 released 2026-11-26** — tag `V10.0` on `b64c419` (`BETA false`); release workflow green on attempt 3,
 draft GitHub release with 17 assets **waiting for Willi to publish**; installer (http + https) shows 10.0 for
@@ -31,9 +38,8 @@ on-screen text since beta 2). Still owed from the CW timing fix 477f330 (already
 Hunt / Morse Invaders / Radio Cave on a beta-3 Pocket.
 
 **V10.1 released 2026-12-09 = Random QSO**, Willi: "a significant new feature", straight as stable 10.1 — tag
-`V10.1` on 765bc12, release run green first time, draft (17 assets) for Willi to publish, installer shows 10.1 for
-all three editions, archive commit f4483e4. **Master is 10.1.1 BETA** (provisional, Willi 2026-12-09; empty
-`CHANGES V. 10.1.1` section open). New CW Generator entry that plays QSOs between random stations as heard on a band
+`V10.1` on 765bc12, release run green first time, 17 assets, published, installer shows 10.1 for
+all three editions, archive commit f4483e4. Master was then 10.1.1 BETA (provisional, Willi 2026-12-09). New CW Generator entry that plays QSOs between random stations as heard on a band
 (SOTA/POTA / Standard / Contest submenu; one station holds the frequency for a run and leaves with qsy/qrt; partner
 one Pitch step off; Max # of Words ends a run only after a complete QSO); every station's name, QTH, weather,
 summit/park and CQ zone fit its call (country, and call area for W/K VE JA VK ZL OE — also in the QSO Bot and the

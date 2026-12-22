@@ -746,7 +746,7 @@ void MorseWiFi::menuExec(uint8_t command) {
 
 // The WebServer keeps every route registered with server.on() until it is destroyed: stop()/close()
 // do not drop them, and a request goes to the FIRST matching route. Since the WiFi functions stopped
-// restarting the device on exit (V10.0), the routes of one piled up in front of the next - after
+// restarting the device on exit (V8.0), the routes of one piled up in front of the next - after
 // WiFi Config, Practice Stats served the config form at "/" until a restart - and stale routes kept
 // references to dead locals (configDone, uploadDone). So the server is rebuilt here, in place: the
 // destructor frees all routes, and each WiFi function registers its own on a clean server.
