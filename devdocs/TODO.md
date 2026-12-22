@@ -11,12 +11,13 @@ in the web installer, binaries archived); a V9 hotfix, if ever needed, goes on a
 
 ## ▶ Where we are — start here (2026-12-22)
 
-**V10.1.1 prepared 2026-12-22** — bug-fix release (`BETA false`, `CHANGES V. 10.1.1`; no manual changes, no clips
-owed), tag `V10.1.1` not pushed yet. Two user reports, both benched by Willi on 2026-12-22 (standard Pocket):
+**V10.1.1 released 2026-12-22** — bug-fix release, tag `V10.1.1` on 36b7f9e, release run green first time, draft (17
+assets) for Willi to publish, installer (http + https) shows 10.1.1 for all three editions, archive commit 67cff0b.
+**Master is 10.1.2 BETA** (provisional; empty `CHANGES V. 10.1.2` section open). Two user reports, both benched by Willi on 2026-12-22 (standard Pocket):
 Generator Display = Word by word repeated the last received word in LoRa/WiFi Trx (7e0e510; in the code since at
 least 2024), and after Config WiFi the other WiFi functions still served the config page, because the shared
 WebServer never drops its routes (7122b0a; since V8.0, when the restart after Config WiFi was removed - the commit
-message wrongly says V10.0). **After the release: bump master to a provisional next version (`BETA true`).**
+message wrongly says V10.0).
 
 **V10.0 released 2026-11-26** — tag `V10.0` on `b64c419` (`BETA false`); release workflow green on attempt 3,
 draft GitHub release with 17 assets **waiting for Willi to publish**; installer (http + https) shows 10.0 for
