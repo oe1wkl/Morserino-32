@@ -49,11 +49,10 @@ the last two rounds only on the standard Pocket — Willi waived a11y/Classic re
 fast-forwarded into master. Still open for Willi's ear: CQ WW `agn?` vs `nr?`, repeat rates. See
 `devdocs/random-qso/DESIGN.md`.
 
-**iOS app Morserino 1.4 (build 1) prepared 2026-12-14** — content update for V10.1: the Trainer's QSO phrases fit
-the sending station's call sign, Random QSO help texts. No app code changed; simulator + Release builds checked,
-What's New and review notes in `store-listing.md`. **Willi:** bench, archive, upload, submit —
-`devdocs/ios-app/RELEASE_1.4.md`. Decided 2026-12-14: 1.4 (not 1.3.1); review notes point 6 reworded (the Morserino
-can key its owner's transmitter) — replace the Notes in App Store Connect.
+**iOS app Morserino 1.4 (build 1) submitted for App Review** (Willi, 2026-12-22) — content update for V10.1: the
+Trainer's QSO phrases fit the sending station's call sign, Random QSO help texts; no app code changed. Details:
+`devdocs/ios-app/RELEASE_1.4.md`. **Next:** when it is live, update the status in the iOS README and in §G; if App
+Review sends a letter, answer it **and resubmit** (the 1.0 lesson, iOS README).
 
 **Since beta 3 (2026-11-18):** Ultimatic follows SP5DNA's spec rev-2026-11-17 — a re-press of the paddle that is
 sending is never stored (hold dah, tap dit twice → N, not D); 805ddb5, benched on the Pocket, merged to master and
@@ -402,6 +401,8 @@ without Node via `/System/Library/Frameworks/JavaScriptCore.framework/Versions/A
   App Store 2026-11-29** (submitted 2026-11-27: Morserino name, Trainer tab, bundled libraries 6ba5582, new
   screenshots + recording). Manuals EN+DE now name the app in the M32 Trainer section ("On an iPhone").
   **Name decided 2026-11-25: Morserino** (was M32 Config), done in the repo.
+- **1.4 (build 1) — submitted for App Review 2026-12-22** (Willi): the V10.1 Trainer content and help texts. The
+  screen recording had to be attached again; App Store Connect does not carry it over to a new version.
 - Re-encoded demo videos are in `~/Documents/My Videos`; the 207 MB master screen recording
   is still in Downloads (Willi's call whether to keep).
 
