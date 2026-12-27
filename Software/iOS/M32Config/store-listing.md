@@ -38,7 +38,7 @@ will search by name, and Utilities is where hardware companions live.)
 ("morserino" left out: words of the app name are indexed anyway, so the slot went to
 "trainer,copy,practice".)
 
-## What's New in This Version (4000 max) — next version (1.4), DRAFT
+## What's New in This Version (4000 max) — 1.4, build 1 (live 2026-12-23)
 
     QSO phrases that fit the station
     In the Trainer's Phrases, names, towns, weather, summits and parks now belong to the station that sends them. A German call comes with a German name and town, a VK call with an Australian one, and a station in the tropics does not report snow. In the US, Canada, Japan, Australia, New Zealand and Austria the call area counts too: a W6 is in California, a VK4 in Queensland. Before, they only matched the station's continent.

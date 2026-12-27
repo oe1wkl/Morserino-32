@@ -9,7 +9,7 @@ Branches: **`master` = the V10 line (10.0.0 BETA) since 2026-10-22** — `m32kip
 V9.2 folded into 10.0 (9.2 never ships on its own). `m32kip` is retired. **`V9.1` released 2026-10-11** (published,
 in the web installer, binaries archived); a V9 hotfix, if ever needed, goes on a branch from the `V9.1` tag.
 
-## ▶ Where we are — start here (2026-12-22)
+## ▶ Where we are — start here (2026-12-23)
 
 **V10.1.1 released 2026-12-22** — bug-fix release, tag `V10.1.1` on 36b7f9e, release run green first time, draft (17
 assets) for Willi to publish, installer (http + https) shows 10.1.1 for all three editions, archive commit 67cff0b.
@@ -49,10 +49,9 @@ the last two rounds only on the standard Pocket — Willi waived a11y/Classic re
 fast-forwarded into master. Still open for Willi's ear: CQ WW `agn?` vs `nr?`, repeat rates. See
 `devdocs/random-qso/DESIGN.md`.
 
-**iOS app Morserino 1.4 (build 1) submitted for App Review** (Willi, 2026-12-22) — content update for V10.1: the
-Trainer's QSO phrases fit the sending station's call sign, Random QSO help texts; no app code changed. Details:
-`devdocs/ios-app/RELEASE_1.4.md`. **Next:** when it is live, update the status in the iOS README and in §G; if App
-Review sends a letter, answer it **and resubmit** (the 1.0 lesson, iOS README).
+**iOS app Morserino 1.4 (build 1) live in the App Store 2026-12-23** (submitted 2026-12-22) — content update for
+V10.1: the Trainer's QSO phrases fit the sending station's call sign, Random QSO help texts; no app code changed.
+Details: `devdocs/ios-app/RELEASE_1.4.md`.
 
 **Since beta 3 (2026-11-18):** Ultimatic follows SP5DNA's spec rev-2026-11-17 — a re-press of the paddle that is
 sending is never stored (hold dah, tap dit twice → N, not D); 805ddb5, benched on the Pocket, merged to master and
@@ -401,8 +400,8 @@ without Node via `/System/Library/Frameworks/JavaScriptCore.framework/Versions/A
   App Store 2026-11-29** (submitted 2026-11-27: Morserino name, Trainer tab, bundled libraries 6ba5582, new
   screenshots + recording). Manuals EN+DE now name the app in the M32 Trainer section ("On an iPhone").
   **Name decided 2026-11-25: Morserino** (was M32 Config), done in the repo.
-- **1.4 (build 1) — submitted for App Review 2026-12-22** (Willi): the V10.1 Trainer content and help texts. The
-  screen recording had to be attached again; App Store Connect does not carry it over to a new version.
+- **1.4 (build 1) live in the App Store 2026-12-23** (submitted 2026-12-22): the V10.1 Trainer content and help
+  texts. The screen recording had to be attached again; App Store Connect does not carry it over to a new version.
 - Re-encoded demo videos are in `~/Documents/My Videos`; the 207 MB master screen recording
   is still in Downloads (Willi's call whether to keep).
 

@@ -1,6 +1,8 @@
 # Morserino 1.4 (build 1) — what it brings, checks, upload steps
 
-*Prepared 2026-12-14. App 1.3 (build 1) is live in the App Store since 2026-11-29. 1.4 is a
+**Live in the App Store since 2026-12-23** (submitted 2026-12-22).
+
+*Prepared 2026-12-14, when 1.3 (build 1, live 2026-11-29) was the current version. 1.4 is a
 content update: it carries the M32 Trainer and the Config Tool help texts as they are on master
 after the V10.1 release (Random QSO). Not a line of Swift or of the two bridges changed. Willi
 archives, uploads and submits; the routine is [`RELEASE_1.2.md`](RELEASE_1.2.md) §5.*
